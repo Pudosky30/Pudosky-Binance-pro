@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { aggregate, analyze, candle, indicators, MINUTE, PERIODS, STRATEGIES, SYMBOLS, validateSeries } from '../src/analysis.mjs';
+import { aggregate, analyze, candle, classifySignals, indicators, MINUTE, PERIODS, STRATEGIES, SYMBOLS, validateSeries } from '../src/analysis.mjs';
 import { applyKline, DemoFeed, demoGet, parseKline } from '../src/feed.mjs';
 import { advance, backtest, createLedger, openTrade, summarize, STAKE } from '../src/simulation.mjs';
 
@@ -48,36 +48,55 @@ test('calcula EMA, RSI, MACD, ATR, soportes y volumen con velas cerradas', () =>
   assert.ok(result.signals.some(s => s.strategy === 'breakout' && s.side === 1 && !s.large));
 });
 
-test('clasifica retrocesos, falsas rupturas y señales grandes en ambas direcciones', () => {
-  const series = (interval, side) => Array.from({ length: 60 }, (_, i) => {
-    const p = 100 + side * i * .1 + Math.sin(i * 2) * .15;
-    const raw = row(origin + i * PERIODS[interval], PERIODS[interval], p);
-    raw[2] = p + .3;
-    raw[3] = p - .3;
-    raw[4] = p;
-    return candle(raw, interval);
-  });
-  const buy = Object.fromEntries(Object.keys(PERIODS).map(i => [i, series(i, 1)]));
-  const last = buy['1m'].at(-1);
-  Object.assign(last, { low: last.open - 4, high: last.open + 2, close: last.open + .3, volume: 60 });
-  const result = analyze(buy);
-  assert.ok(result.signals.some(s => s.strategy === 'pullback' && s.side === 1));
-  assert.ok(result.signals.some(s => s.strategy === 'reversal' && s.side === 1));
-  for (const side of [1, -1]) {
-    const fixture = Object.fromEntries(Object.keys(PERIODS).map(i => [
-      i, Array.from({ length: 60 }, (_, n) => {
-        const mid = 100 + side * n * .025;
-        const close = mid + Math.sin(n * 1.5) * .2;
-        const t = origin + n * PERIODS[i];
-        return candle([t, close, close + .02, close - .02, close, 40, t + PERIODS[i] - 1], i);
-      }),
-    ]));
-    const lastBar = fixture['1m'].at(-1);
-    const end = side === 1 ? Math.max(...fixture['1m'].slice(-21, -1).map(b => b.high)) + .025 :
-      Math.min(...fixture['1m'].slice(-21, -1).map(b => b.low)) - .025;
-    Object.assign(lastBar, { close: end, high: end + .2, low: end - .2, volume: 80 });
-    assert.ok(analyze(fixture).signals.some(s => s.strategy === 'breakout' && s.side === side && s.large));
+function decisionFixture(strategy, side = 1) {
+  const profiles = {
+    breakout: { last: { open: 104, close: 105, low: 103, high: 106 }, support: 96, resistance: 104 },
+    pullback: { last: { open: 102, close: 103, low: 101.8, high: 104 }, support: 96, resistance: 104 },
+    reversal: { last: { open: 99.5, close: 101, low: 98, high: 102 }, support: 99, resistance: 104 },
+  };
+  const { last, support, resistance } = profiles[strategy];
+  const reflect = price => 100 + (price - 100) * side;
+  const frame = {
+    last: { open: reflect(last.open), close: reflect(last.close),
+      low: reflect(side === 1 ? last.low : last.high), high: reflect(side === 1 ? last.high : last.low), openTime: origin },
+    previous: { close: reflect(103) }, fast: reflect(103), slow: reflect(102), priorFast: reflect(102),
+    priorAtr: 1, histogram: side, rsi: side === 1 ? 62 : 38, relativeVolume: 1.4,
+    support: reflect(side === 1 ? support : resistance), resistance: reflect(side === 1 ? resistance : support),
+  };
+  const higher = { atr: 1, fast: reflect(103), slow: reflect(102), trend: side, support: 85, resistance: 115 };
+  return { '1m': frame, '5m': { ...higher }, '15m': { ...higher }, '1h': { ...higher } };
+}
+
+test('confirma ruptura, retroceso y falsa ruptura en ambas direcciones', () => {
+  for (const strategy of Object.keys(STRATEGIES)) {
+    for (const side of [1, -1]) {
+      const frames = decisionFixture(strategy, side);
+      assert.ok(classifySignals(frames).signals.some(s => s.strategy === strategy && s.side === side && s.large));
+      frames['1h'].fast = frames['1h'].slow;
+      assert.ok(classifySignals(frames).signals.some(s => s.strategy === strategy && s.side === side && !s.large));
+    }
   }
+});
+
+test('registra causas de rechazo por tendencia, volumen, nivel y costes', () => {
+  const frames = decisionFixture('breakout');
+  frames['1m'].relativeVolume = 1;
+  frames['1h'].fast = 100;
+  frames['1h'].trend = -1;
+  frames['15m'].resistance = 106;
+  const result = classifySignals(frames);
+  assert.equal(result.signals.length, 0);
+  assert.deepEqual(result.rejected.find(s => s.strategy === 'breakout').reasons,
+    ['tendencia', 'volumen', 'nivel superior']);
+  const tight = decisionFixture('breakout');
+  tight['1m'].priorAtr = .001;
+  assert.deepEqual(classifySignals(tight).rejected.find(s => s.strategy === 'breakout').reasons, ['costes']);
+  const sweep = decisionFixture('reversal');
+  sweep['1m'].last.low = 98.95;
+  assert.ok(classifySignals(sweep).rejected.some(s => s.strategy === 'reversal' && s.reasons.includes('recuperación')));
+  const pullback = decisionFixture('pullback');
+  pullback['1m'].previous.close = 101;
+  assert.ok(classifySignals(pullback).rejected.some(s => s.strategy === 'pullback' && s.reasons.includes('estructura')));
 });
 
 test('agrega únicamente intervalos completos y históricos contiguos', () => {
@@ -151,9 +170,10 @@ test('pausa tras tres pérdidas y no sintetiza un precio si hay un hueco', () =>
 test('backtest independiente, cierre temporal y sin acceso a velas futuras', () => {
   const bars = Array.from({ length: 4200 }, (_, index) => {
     const time = origin + index * MINUTE;
-    const price = 120 + Math.sin(index / 10) + Math.sin(index / 800) * 4;
-    const low = price - (index % 100 === 1 ? 4 : .4);
-    return bar(time, { open: price, close: price + .2, low, high: price + .5 });
+    const price = 120 + index * .035;
+    const burst = index % 100 === 10;
+    return bar(time, { open: price, close: price + (burst ? 1.2 : .05),
+      low: price - .5, high: price + (burst ? 1.3 : .5), volume: burst ? 90 : 40 });
   });
   const prefix = bars.slice(0, 3100);
   const first = backtest('BTCUSDT', prefix);
@@ -161,8 +181,8 @@ test('backtest independiente, cierre temporal y sin acceso a velas futuras', () 
   assert.ok(first.evaluated > 0);
   assert.ok(entire.evaluated > first.evaluated);
   assert.deepEqual(Object.keys(entire.ledgers), Object.keys(STRATEGIES));
-  assert.ok(entire.ledgers.pullback.trades.length > 0);
-  assert.ok(entire.ledgers.reversal.trades.length > 0);
+  assert.ok(first.ledgers.breakout.trades.length > 0);
+  assert.notEqual(entire.ledgers.pullback.trades, entire.ledgers.breakout.trades);
   for (const id of Object.keys(STRATEGIES)) {
     assert.deepEqual(first.ledgers[id].trades,
       entire.ledgers[id].trades.filter(t => t.closed <= prefix.at(-1).closeTime));

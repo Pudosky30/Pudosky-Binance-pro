@@ -22,7 +22,8 @@ REST_URL = "https://demo-api.binance.com/api/v3/time"
 FILES = {
     "/index.html", "/diagnostico.html", "/styles.css",
     "/src/analysis.mjs", "/src/app.mjs", "/src/chart.mjs", "/src/feed.mjs",
-    "/src/history-worker.mjs", "/src/simulation.mjs", "/src/diagnostic.mjs",
+    "/src/history-worker.mjs", "/src/history-audit.mjs", "/src/execution.mjs",
+    "/src/simulation.mjs", "/src/diagnostic.mjs",
 }
 
 

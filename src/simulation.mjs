@@ -1,13 +1,12 @@
-import { analyze, aggregate, validateSeries, MINUTE, PERIODS, STRATEGIES } from './analysis.mjs';
+import { aggregate, classifySignals, indicators, validateSeries, MINUTE, PERIODS, STRATEGIES } from './analysis.mjs';
+import { coversCosts, levels, settlement, SLIPPAGE, MAX_BARS } from './execution.mjs';
 
-export const STAKE = 10;
+export { STAKE } from './execution.mjs';
+
 export const EMERGENCY_KEY = 'pudosky-v93-emergency';
-const FEE = 0.001;
-const SLIPPAGE = 0.0002;
-const MAX_BARS = 20;
 
 export function createLedger() {
-  return { open: {}, lastSignal: {}, trades: [], losses: 0, halt: null };
+  return { open: {}, lastSignal: {}, trades: [], losses: 0, halt: null, entries: 0, entryRejected: 0 };
 }
 
 export function openTrade(ledger, symbol, signal) {
@@ -26,74 +25,112 @@ export function advance(ledger, symbol, bar) {
   }
   const { side, atr } = position;
   if (position.entry === null) {
-    position.entry = bar.open * (1 + side * SLIPPAGE);
-    position.stop = position.entry - side * 1.5 * atr;
-    position.target = position.entry + side * 3 * atr;
-    position.openTime = bar.openTime;
+    const prices = levels(bar.open, side, atr);
+    if (!coversCosts(prices, side)) {
+      ledger.entryRejected = (ledger.entryRejected ?? 0) + 1;
+      delete ledger.open[symbol];
+      return;
+    }
+    Object.assign(position, prices, { entryReference: bar.open, openTime: bar.openTime });
+    ledger.entries = (ledger.entries ?? 0) + 1;
   }
   position.last = bar.openTime;
   const { entry, stop, target } = position;
   const adverse = side === 1 ? bar.low : bar.high;
   const favorable = side === 1 ? bar.high : bar.low;
+  const hitStop = (adverse - stop) * side <= 0;
+  const hitTarget = (favorable - target) * side >= 0;
   let price = null;
   let reason = 'Tiempo máximo';
+  let limit = false;
+  let ambiguous = false;
   if ((bar.open - stop) * side <= 0) {
     price = bar.open;
     reason = 'Stop con salto de precio';
-  } else if ((adverse - stop) * side <= 0) {
+  } else if ((bar.open - target) * side >= 0) {
+    price = target;
+    reason = 'Objetivo con salto de precio';
+    limit = true;
+  } else if (hitStop) {
     price = stop;
     reason = 'Stop';
-  } else if ((favorable - target) * side >= 0) {
+    ambiguous = hitTarget;
+  } else if (hitTarget) {
     price = target;
     reason = 'Objetivo';
+    limit = true;
   } else if (bar.openTime - position.openTime >= (MAX_BARS - 1) * MINUTE) {
     price = bar.close;
   }
   if (price === null) return;
-  const exit = price * (1 - side * SLIPPAGE);
-  const gross = STAKE * side * (exit / entry - 1);
-  const fee = STAKE * FEE * (1 + exit / entry);
-  const net = gross - fee;
-  ledger.trades.push({ ...position, exit, gross, fee, net, reason, closed: bar.closeTime });
+  const exit = limit ? price : price * (1 - side * SLIPPAGE);
+  const amounts = settlement(entry, exit, side);
+  const { net } = amounts;
+  ledger.trades.push({ ...position, exit, exitReference: price, ...amounts, reason, ambiguous, closed: bar.closeTime });
   delete ledger.open[symbol];
   ledger.losses = net < 0 ? ledger.losses + 1 : 0;
   if (ledger.losses >= 3) ledger.halt ??= 'Tres pérdidas consecutivas';
 }
 
-export function backtest(symbol, bars) {
+export function backtest(symbol, bars, { from = 0, until = Infinity } = {}) {
   validateSeries(bars, '1m');
-  const frames = Object.fromEntries(Object.keys(PERIODS).map(interval => [interval, aggregate(bars, interval)]));
+  const frames = Object.fromEntries(Object.keys(PERIODS).map(interval => [
+    interval, interval === '1m' ? bars : aggregate(bars, interval),
+  ]));
   const cursors = Object.fromEntries(Object.keys(PERIODS).map(interval => [interval, 0]));
+  const cached = {};
   const ledgers = Object.fromEntries(Object.keys(STRATEGIES).map(strategy => [strategy, createLedger()]));
+  const audit = Object.fromEntries(Object.keys(STRATEGIES).map(strategy => [
+    strategy, { confirmed: 0, halted: 0, occupied: 0, rejected: 0, filters: {} },
+  ]));
   let evaluated = 0;
   for (const bar of bars) {
-    const series = {};
+    if (bar.openTime < from) continue;
+    if (bar.openTime >= until) break;
+    const confirmedFrames = {};
     for (const [interval, history] of Object.entries(frames)) {
-      let end = cursors[interval];
+      const start = cursors[interval];
+      let end = start;
       while (end < history.length && history[end].closeTime <= bar.closeTime) end++;
       cursors[interval] = end;
-      series[interval] = history.slice(Math.max(0, end - 120), end);
+      if (end !== start || !(interval in cached)) {
+        cached[interval] = indicators(history.slice(Math.max(0, end - 120), end));
+      }
+      confirmedFrames[interval] = cached[interval];
     }
-    const result = analyze(series);
-    if (!result) continue;
+    if (Object.values(confirmedFrames).some(frame => !frame)) continue;
+    const { signals, rejected } = classifySignals(confirmedFrames);
     evaluated++;
+
     for (const [strategy, ledger] of Object.entries(ledgers)) {
       advance(ledger, symbol, bar);
-      const signal = result.signals.find(candidate => candidate.strategy === strategy);
-      if (signal) openTrade(ledger, symbol, signal);
+      const signal = signals.find(candidate => candidate.strategy === strategy);
+      if (!signal) continue;
+      const count = audit[strategy];
+      count.confirmed++;
+      if (ledger.halt) count.halted++;
+      else if (ledger.open[symbol]) count.occupied++;
+      else openTrade(ledger, symbol, signal);
+    }
+    for (const { strategy, reasons } of rejected) {
+      const count = audit[strategy];
+      count.rejected++;
+      for (const reason of reasons) count.filters[reason] = (count.filters[reason] ?? 0) + 1;
     }
   }
   if (!evaluated) throw new Error('Historial insuficiente. Se requieren al menos 40 velas completas de una hora.');
-  return { evaluated, ledgers };
+  return { evaluated, ledgers, audit };
 }
 
 export function summarize(trades) {
   return trades.reduce((summary, trade) => {
     summary.net += trade.net;
     summary.fees += trade.fee;
+    summary.gross += trade.gross;
+    if (trade.ambiguous) summary.ambiguous++;
     if (trade.net > 0) summary.wins++;
     else if (trade.net < 0) summary.losses++;
     else summary.even++;
     return summary;
-  }, { net: 0, fees: 0, wins: 0, losses: 0, even: 0 });
+  }, { net: 0, gross: 0, fees: 0, wins: 0, losses: 0, even: 0, ambiguous: 0 });
 }

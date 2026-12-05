@@ -16,6 +16,7 @@ let storageAvailable = true;
 let ledger = createLedger();
 let audio, worker, frameRequest;
 let historicalTrades = [];
+let historicalReport;
 const alerted = new Map();
 const analysisCache = {};
 const processed = {};
@@ -246,10 +247,19 @@ window.addEventListener('pagehide', () => {
   feed.stop();
 });
 function exportTrades(trades, filename) {
-  const header = 'cierre_utc,mercado,estrategia,direccion,motivo,importe_usdt,bruto_usdt,comision_usdt,neto_usdt';
+  const header = 'cierre_utc,mercado,estrategia,direccion,motivo,importe_usdt,bruto_usdt,comision_usdt,neto_usdt,' +
+    'tramo,senal_cierre_utc,entrada_utc,entrada_referencia,entrada_ejecutada,salida_referencia,salida_ejecutada,' +
+    'cantidad_btc_o_activo,comision_entrada,comision_salida,stop,objetivo,vela_ambigua';
   const values = trades.map(trade => [new Date(trade.closed).toISOString(), trade.symbol, trade.strategy,
-    trade.side === 1 ? 'compra' : 'venta', trade.reason, STAKE, trade.gross, trade.fee, trade.net].join(','));
-  const url = URL.createObjectURL(new Blob([[header, ...values].join('\n')], { type: 'text/csv;charset=utf-8' }));
+    trade.side === 1 ? 'compra' : 'venta', trade.reason, STAKE, trade.gross, trade.fee, trade.net,
+    trade.segment, new Date(trade.time + MINUTE - 1).toISOString(), new Date(trade.openTime).toISOString(),
+    trade.entryReference, trade.entry, trade.exitReference, trade.exit, trade.quantity, trade.entryFee,
+    trade.exitFee, trade.stop, trade.target, trade.ambiguous].join(','));
+  downloadFile([header, ...values].join('\n'), 'text/csv;charset=utf-8', filename);
+}
+
+function downloadFile(content, type, filename) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
   const download = document.createElement('a');
   download.href = url;
   download.download = filename;
@@ -259,6 +269,8 @@ function exportTrades(trades, filename) {
 
 get('export').onclick = () => exportTrades(ledger.trades, 'pudosky-v93-simulacion.csv');
 get('export-history').onclick = () => exportTrades(historicalTrades, 'pudosky-v93-evaluacion.csv');
+get('export-audit').onclick = () =>
+  downloadFile(JSON.stringify(historicalReport, null, 2), 'application/json', 'pudosky-v93-auditoria.json');
 
 function finishHistory(message) {
   worker?.terminate();
@@ -273,32 +285,44 @@ get('backtest').onclick = () => {
   get('backtest').disabled = true;
   get('historical-details').hidden = true;
   historicalTrades = [];
+  historicalReport = null;
   setText('historical-status', 'Descargando historial DEMO de ' + label(symbol) + '…');
-  rows('historical', [], 7, 'Evaluación en curso.');
+  rows('historical', [], 8, 'Evaluación en curso.');
   try {
     worker = new Worker(new URL('./history-worker.mjs', import.meta.url), { type: 'module' });
     worker.onmessage = ({ data }) => {
+      if (data.progress) {
+        const { downloaded, total } = data.progress;
+        setText('historical-status', downloaded === total ? 'Evaluando tramos y verificando el historial…' :
+          'Descargando historial DEMO de ' + label(symbol) + ' · ' + downloaded + ' / ' + total + ' velas');
+        return;
+      }
       if (data.error) {
-        rows('historical', [], 7, 'Evaluación sin resultados.');
+        rows('historical', [], 8, 'Evaluación sin resultados.');
         finishHistory(data.error);
         return;
       }
-      rows('historical', Object.entries(data.stats).map(([name, s]) => [STRATEGIES[name], s.wins, s.losses, s.even,
-        fmt(s.fees), fmt(s.net), [s.halt, s.open ? 'Posición sin cierre' : ''].filter(Boolean).join(' · ') || 'Completada',
-      ]), 7, '');
-      historicalTrades = data.trades;
+      historicalReport = data.report;
+      const { segments, bars, start, end } = historicalReport;
+      rows('historical', segments.flatMap(segment => Object.entries(segment.stats).map(([name, s]) => [
+        segment.id, STRATEGIES[name], s.wins, s.losses, s.even, fmt(s.fees), fmt(s.net),
+        [s.halt, s.unsettled ? 'Posición sin cierre' : '', s.confirmed === 0 ? 'Sin señales confirmadas' : '']
+          .filter(Boolean).join(' · ') || 'Completada',
+      ])), 8, '');
+      historicalTrades = segments.flatMap(segment => segment.trades.map(trade => ({ ...trade, segment: segment.id })));
       rows('historical-trades', tradeRows(historicalTrades), 8, 'No hubo operaciones cerradas en el periodo.');
       get('historical-details').hidden = false;
-      finishHistory(label(symbol) + ' · ' + data.bars + ' velas · ' + data.evaluated +
-        ' evaluadas · ' + date.format(data.start) + ' a ' + date.format(data.end) + ' COL');
+      const evaluated = segments.reduce((sum, segment) => sum + segment.evaluated, 0);
+      finishHistory(label(symbol) + ' · ' + bars + ' velas · ' + evaluated +
+        ' evaluadas · ' + date.format(start) + ' a ' + date.format(end - 1) + ' COL');
     };
     worker.onerror = () => {
-      rows('historical', [], 7, 'Evaluación sin resultados.');
+      rows('historical', [], 8, 'Evaluación sin resultados.');
       finishHistory('No se pudo iniciar la evaluación.');
     };
-    worker.postMessage({ symbol, days: Number(get('days').value) });
+    worker.postMessage({ symbol, days: Number(get('days').value), endDate: get('history-end').value });
   } catch {
-    rows('historical', [], 7, 'Evaluación sin resultados.');
+    rows('historical', [], 8, 'Evaluación sin resultados.');
     finishHistory('No se pudo iniciar la evaluación.');
   }
 };

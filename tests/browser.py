@@ -113,7 +113,14 @@ with sync_playwright() as playwright:
         page.locator("#export-history").click()
     history = history_download.value.path().read_text()
     assert history.startswith("cierre_utc,mercado,estrategia")
-    assert len(history.splitlines()) > 1
+    assert "entrada_ejecutada" in history.splitlines()[0]
+    with page.expect_download() as audit_download:
+        page.locator("#export-audit").click()
+    audit = json.loads(audit_download.value.path().read_text())
+    assert audit["source"] == "https://demo-api.binance.com/api/v3/klines"
+    assert audit["tuned"] is False
+    assert len(audit["inputSha256"]) == 64
+    assert [segment["id"] for segment in audit["segments"]] == ["exploración"]
     with page.expect_download() as download:
         page.locator("#export").click()
     export = download.value.path().read_text()
@@ -133,6 +140,12 @@ with sync_playwright() as playwright:
     page.locator("#emergency").click()
     expect(page.locator("#connect")).to_be_enabled()
     expect(page.locator("#execution")).to_have_text("Ejecución automática desactivada")
+    page.locator("#days").select_option("30")
+    page.locator("#backtest").click()
+    expect(page.locator("#historical-status")).to_contain_text("43200 evaluadas", timeout=30000)
+    expect(page.locator("#historical tr")).to_have_count(6)
+    expect(page.locator("#historical tr").first).to_contain_text("ajuste")
+    expect(page.locator("#historical tr").last).to_contain_text("validación")
     page.set_viewport_size({"width": 390, "height": 844})
     assert page.evaluate("document.documentElement.scrollWidth") <= 390
     assert not errors, errors

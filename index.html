@@ -59,15 +59,16 @@
     </div>
     <section class="panel" aria-labelledby="backtest-title">
       <div class="chart-header">
-        <div><h2 id="backtest-title">Evaluación histórica</h2><p>El historial DEMO se evalúa por estrategia y solo con velas cerradas.</p></div>
+        <div><h2 id="backtest-title">Evaluación histórica</h2><p>Las pruebas de 30 y 90 días separan el tramo de ajuste de la validación fuera de muestra.</p></div>
         <div class="fields">
-          <label>Días <select id="days"><option>2</option><option>3</option><option selected>7</option></select></label>
+          <label>Días <select id="days"><option>2</option><option>3</option><option>7</option><option selected>30</option><option>90</option></select></label>
+          <label>Corte UTC opcional <input type="date" id="history-end"></label>
           <button type="button" id="backtest">Evaluar mercado seleccionado</button>
         </div>
       </div>
       <p id="historical-status" role="status">Selecciona un mercado para evaluar.</p>
       <div class="scroll"><table>
-        <thead><tr><th>Estrategia</th><th>Ganadas</th><th>Perdidas</th><th>Empates</th><th>Comisiones</th><th>Neto USDT</th><th>Estado</th></tr></thead>
+        <thead><tr><th>Tramo</th><th>Estrategia</th><th>Ganadas</th><th>Perdidas</th><th>Empates</th><th>Comisiones</th><th>Neto USDT</th><th>Estado</th></tr></thead>
         <tbody id="historical"></tbody>
       </table></div>
       <details id="historical-details" hidden>
@@ -76,7 +77,8 @@
           <thead><tr><th>Cierre</th><th>Mercado</th><th>Estrategia</th><th>Dirección</th><th>Motivo</th><th>Bruto</th><th>Comisión</th><th>Neto USDT</th></tr></thead>
           <tbody id="historical-trades"></tbody>
         </table></div>
-        <button type="button" id="export-history">Exportar evaluación en CSV</button>
+        <button type="button" id="export-history">Exportar operaciones CSV</button>
+        <button type="button" id="export-audit">Descargar informe de auditoría JSON</button>
       </details>
     </section>
     <section class="panel" aria-labelledby="ledger-title">

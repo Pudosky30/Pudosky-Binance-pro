@@ -259,24 +259,38 @@ export class DemoFeed {
   }
 }
 
-export async function historicalDemo(symbol, days, signal) {
-  if (!SYMBOLS.includes(symbol) || !Number.isInteger(days) || days < 2 || days > 7) {
-    throw new Error('Selecciona entre 2 y 7 días de historial DEMO');
+export const HISTORY_DAYS = Object.freeze([2, 3, 7, 30, 90]);
+export const DAY = 1440 * MINUTE;
+
+export async function historicalDemo(symbol, days, { endDate, onProgress, signal, request = demoGet } = {}) {
+  if (!SYMBOLS.includes(symbol) || !HISTORY_DAYS.includes(days)) {
+    throw new Error('Selecciona un periodo DEMO de 2, 3, 7, 30 o 90 días');
   }
-  const clock = await syncClock(demoGet, signal);
-  const end = Math.floor(clock.now() / MINUTE) * MINUTE;
-  let start = end - days * 1440 * MINUTE;
+  const clock = await syncClock(request, signal);
+  const dayEnd = Math.floor(clock.now() / DAY) * DAY;
+  const end = endDate ? Date.parse(endDate + 'T00:00:00Z')
+    : days >= 30 ? dayEnd : Math.floor(clock.now() / MINUTE) * MINUTE;
+  if (endDate && (!/^\d{4}-\d{2}-\d{2}$/.test(endDate) || !Number.isFinite(end) ||
+      new Date(end).toISOString().slice(0, 10) !== endDate || end > dayEnd)) {
+    throw new Error('Selecciona una fecha de corte UTC válida, hasta el día actual');
+  }
+  const evaluatedFrom = end - days * DAY;
+  const start = evaluatedFrom - (days >= 30 ? 5 * DAY : 0);
+  if (start < 0) throw new Error('Fecha de corte demasiado antigua para este periodo');
   const bars = [];
-  while (start < end) {
-    const rows = await demoGet('/api/v3/klines', {
-      symbol, interval: '1m', startTime: start, endTime: end - 1, limit: 1000,
+  let cursor = start;
+  while (cursor < end) {
+    const rows = await request('/api/v3/klines', {
+      symbol, interval: '1m', startTime: cursor, endTime: end - 1, limit: 1000,
     }, signal);
     const page = rows.map(row => candle(row, '1m'));
-    if (!page.length || page[0].openTime !== start || page.at(-1).closeTime >= end) {
-      throw new Error('Historial paginado incompleto o fuera del rango solicitado');
+    if (!page.length || page.length > 1000 || page[0].openTime !== cursor || page.at(-1).closeTime >= end) {
+      throw new Error('Binance DEMO no entregó historial continuo para todo el periodo solicitado');
     }
+    validateSeries(page, '1m');
     bars.push(...page);
-    start = page.at(-1).openTime + MINUTE;
+    cursor = page.at(-1).closeTime + 1;
+    onProgress?.(bars.length, (end - start) / MINUTE);
   }
-  return validateSeries(bars, '1m');
+  return { bars, evaluatedFrom, end };
 }

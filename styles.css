@@ -35,7 +35,7 @@ p, dt, footer { color: var(--muted); }
 p { margin-top: 7px; }
 .intro, .chart-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
 .actions, .fields { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; }
-button, select, .button-link { background: #1a2637; color: inherit; border: 1px solid #46566f; border-radius: 8px; padding: 9px 12px; font: inherit; }
+button, select, input[type="date"], .button-link { background: #1a2637; color: inherit; border: 1px solid #46566f; border-radius: 8px; padding: 9px 12px; font: inherit; }
 .button-link { text-decoration: none; }
 button { cursor: pointer; }
 button:hover:not(:disabled) { border-color: var(--teal); }

@@ -1,3 +1,5 @@
+import { coversCosts, levels } from './execution.mjs';
+
 export const MINUTE = 60_000;
 export const PERIODS = Object.freeze({ '1m': MINUTE, '5m': 5 * MINUTE, '15m': 15 * MINUTE, '1h': 60 * MINUTE });
 export const SYMBOLS = Object.freeze(['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'BNBUSDT']);
@@ -34,10 +36,13 @@ export function indicators(bars) {
   const first = bars[0];
   let fast = first.close, slow = fast, ema12 = fast, ema26 = fast;
   let signal = 0, gain = 0, loss = 0, atr = first.high - first.low;
+  let priorFast, priorAtr;
   for (let index = 1; index < bars.length; index++) {
     const bar = bars[index];
     const previous = bars[index - 1];
     const delta = bar.close - previous.close;
+    priorFast = fast;
+    priorAtr = atr;
     fast += (bar.close - fast) * 2 / 10;
     slow += (bar.close - slow) * 2 / 22;
     ema12 += (bar.close - ema12) * 2 / 13;
@@ -52,7 +57,7 @@ export function indicators(bars) {
   const range = bars.slice(-21, -1);
   const avgVolume = range.reduce((sum, bar) => sum + bar.volume, 0) / range.length;
   return {
-    last, fast, slow, macd: ema12 - ema26, histogram: ema12 - ema26 - signal,
+    last, previous: bars.at(-2), fast, slow, priorFast, priorAtr, macd: ema12 - ema26, histogram: ema12 - ema26 - signal,
     rsi: loss ? 100 - 100 / (1 + gain / loss) : gain ? 100 : 50,
     atr, trend: Math.sign(fast - slow), relativeVolume: avgVolume ? last.volume / avgVolume : 0,
     support: Math.min(...range.map(bar => bar.low)), resistance: Math.max(...range.map(bar => bar.high)),
@@ -62,31 +67,77 @@ export function indicators(bars) {
 export function analyze(series) {
   const frames = Object.fromEntries(Object.keys(PERIODS).map(interval => [interval, indicators(series[interval])]));
   if (Object.values(frames).some(frame => !frame)) return null;
-  const { last, fast, slow, support, resistance, rsi, histogram, atr, relativeVolume } = frames['1m'];
-  const votes = ['5m', '15m', '1h'].map(interval => frames[interval].trend);
+  return classifySignals(frames);
+}
+
+export const AUDIT_RULESET = 'v9.3-auditoria-1';
+export const FILTERS = Object.freeze({
+  trendSpreadATR: 0.1, breakoutATR: 0.15, reversalWickATR: 0.2, reclaimATR: 0.1,
+  breakoutVolume: 1.2, pullbackVolume: 1, reversalVolume: 1.15,
+});
+
+export function classifySignals(frames) {
+  const { last, previous, fast, slow, priorFast, priorAtr: atr, support, resistance, rsi, histogram,
+    relativeVolume } = frames['1m'];
+  const higher = [frames['5m'], frames['15m'], frames['1h']];
+  const trends = higher.map(frame => frame.atr > 0 &&
+    Math.abs(frame.fast - frame.slow) >= FILTERS.trendSpreadATR * frame.atr ? frame.trend : 0);
   const signals = [];
-  if (atr <= 0) return { frames, signals };
+  const rejected = [];
+  if (!(atr > 0)) return { frames, signals, rejected };
+
   for (const side of [1, -1]) {
     const bullish = side === 1;
     const trigger = bullish ? resistance : support;
-    const opposite = bullish ? support : resistance;
+    const swept = bullish ? support : resistance;
     const extreme = bullish ? last.low : last.high;
-    const aligned = votes.filter(vote => vote === side).length;
+    const body = (last.close - last.open) * side;
+    const directional = (fast - slow) * side > 0;
     const momentum = histogram * side > 0;
-    const large = aligned === 3 && momentum && relativeVolume >= 1.2 &&
-      (bullish ? rsi >= 52 && rsi <= 75 : rsi >= 25 && rsi <= 48);
-    const candidates = {
-      breakout: (last.close - trigger) * side > 0 && momentum && relativeVolume >= 1,
-      pullback: aligned >= 2 && (fast - slow) * side > 0 && (extreme - fast) * side <= 0 &&
-        (last.close - fast) * side > 0 && (last.close - last.open) * side > 0,
-      reversal: (extreme - opposite) * side < 0 && (last.close - opposite) * side > 0 &&
-        (last.close - last.open) * side > 0,
+    const trend = trends[0] === side && trends[1] === side && trends[2] !== -side;
+    const reversalTrend = trends[1] === side && trends[2] !== -side && trends[0] !== -side;
+    const barriers = higher.map(frame => (bullish ? frame.resistance : frame.support))
+      .filter(level => (level - last.close) * side > 0);
+    const room = barriers.length ? Math.min(...barriers.map(level => (level - last.close) * side)) : null;
+    const prices = levels(last.close, side, atr);
+    const enoughRoom = room === null || room >= (prices.target - last.close) * side;
+    const checks = {
+      breakout: (last.close - trigger) * side > 0 && [
+        ['tendencia', trend], ['impulso', momentum && body > 0],
+        ['cruce', (previous.close - trigger) * side <= 0 && (last.close - trigger) * side >= FILTERS.breakoutATR * atr],
+        ['volumen', relativeVolume >= FILTERS.breakoutVolume],
+      ],
+      pullback: (extreme - priorFast) * side <= 0 && (last.close - priorFast) * side > 0 && [
+        ['tendencia', trend && directional], ['estructura', (previous.close - priorFast) * side > 0 &&
+          (extreme - swept) * side > 0 && body > 0],
+        ['recuperación', (last.close - priorFast) * side >= FILTERS.reclaimATR * atr],
+        ['volumen', relativeVolume >= FILTERS.pullbackVolume],
+      ],
+      reversal: (extreme - swept) * side < 0 && (last.close - swept) * side > 0 && [
+        ['tendencia', reversalTrend],
+        ['recuperación', (swept - extreme) * side >= FILTERS.reversalWickATR * atr &&
+          (last.close - swept) * side >= FILTERS.reclaimATR * atr && (last.close - trigger) * side < 0 && body > 0],
+        ['volumen', relativeVolume >= FILTERS.reversalVolume],
+      ],
     };
-    for (const strategy of Object.keys(STRATEGIES)) {
-      if (candidates[strategy]) signals.push({ strategy, side, large, atr, time: last.openTime });
+
+    for (const [strategy, conditions] of Object.entries(checks)) {
+      if (!conditions) continue;
+      const reasons = [...conditions, ['nivel superior', enoughRoom], ['costes', coversCosts(prices, side)]]
+        .filter(([, passed]) => !passed).map(([reason]) => reason);
+      if (reasons.length) {
+        rejected.push({ strategy, reasons });
+        continue;
+      }
+      const large = trends.every(vote => vote === side) && momentum && relativeVolume >= 1.2 &&
+        (bullish ? rsi >= 52 && rsi <= 75 : rsi >= 25 && rsi <= 48);
+      signals.push({ strategy, side, large, atr, time: last.openTime, evidence: {
+        trend5m: trends[0], trend15m: trends[1], trend1h: trends[2], relativeVolume,
+        support, resistance, priorFast, room, rsi, histogram, referenceClose: last.close,
+      } });
     }
   }
-  return { frames, signals };
+  return { frames, signals, rejected };
 }
 
 export function aggregate(bars, interval) {
