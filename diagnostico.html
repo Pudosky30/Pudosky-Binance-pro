@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://demo-api.binance.com wss://demo-stream.binance.com; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Diagnóstico · PUDOSKY BINANCE PRO V9.3</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/diagnostic.mjs"></script>
+</head>
+<body>
+  <header class="mast">
+    <div><strong class="wordmark">PUDOSKY</strong> <span>BINANCE PRO</span><small>V9.3</small></div>
+    <div class="environment"><span class="dot"></span> BINANCE SPOT DEMO</div>
+  </header>
+  <main>
+    <section class="intro">
+      <div><h1>Diagnóstico local</h1><p id="progress" role="status">Para iniciar, abre esta página con JavaScript en un navegador actualizado.</p></div>
+      <div class="actions">
+        <button type="button" id="run" class="primary" disabled>Ejecutar diagnóstico</button>
+        <button type="button" id="cancel" disabled>Cancelar</button>
+        <button type="button" id="download" disabled>Descargar informe JSON</button>
+        <a class="button-link" href="./index.html">Volver al monitor</a>
+      </div>
+    </section>
+    <aside class="guard"><strong>Pruebas de solo lectura</strong><span>Ejecución automática desactivada</span></aside>
+    <section class="panel">
+      <h2>Resultados de esta sesión</h2>
+      <div class="scroll"><table class="diagnostic">
+        <thead><tr><th>Comprobación</th><th>Estado</th><th>Resultado y acción</th></tr></thead>
+        <tbody id="checks"></tbody>
+      </table></div>
+    </section>
+    <footer>El informe se guarda en este equipo al descargarlo. Incluye métricas de conexión y datos de versión del sistema, Python y navegador.</footer>
+  </main>
+</body>
+</html>
