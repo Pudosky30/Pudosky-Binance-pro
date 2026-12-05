@@ -17,6 +17,7 @@ let ledger = createLedger();
 let audio, worker, frameRequest;
 let historicalTrades = [];
 let historicalReport;
+let labReport;
 const alerted = new Map();
 const analysisCache = {};
 const processed = {};
@@ -158,6 +159,7 @@ function render() {
   get('connect').disabled = feed.started || emergency;
   get('disconnect').disabled = !feed.started;
   get('backtest').disabled = emergency || Boolean(worker);
+  get('lab-run').disabled = emergency || Boolean(worker);
   get('emergency').textContent = emergency ? 'Restablecer monitor DEMO' : 'Parada de emergencia';
 
   drawChart(get('chart'), slot, healthy);
@@ -272,22 +274,61 @@ get('export-history').onclick = () => exportTrades(historicalTrades, 'pudosky-v9
 get('export-audit').onclick = () =>
   downloadFile(JSON.stringify(historicalReport, null, 2), 'application/json', 'pudosky-v93-auditoria.json');
 
+function renderLab() {
+  const segment = labReport.segments[Number(get('lab-segment').value)];
+  const side = get('lab-side').value;
+  const condition = get('lab-regime').value;
+  setText('lab-range', label(labReport.symbol) + ' · ' + segment.evaluated + ' velas evaluadas · ' +
+    new Date(segment.from).toISOString().slice(0, 16) + ' a ' +
+    new Date(segment.until).toISOString().slice(0, 16) + ' UTC (corte excluido)');
+  const verdicts = Object.fromEntries(labReport.decisions.map(decision => [decision.key, decision.status]));
+  const comparison = labReport.models.filter(model => model.mode === side).map(model => {
+    const overall = segment.runs[model.key];
+    const s = condition ? overall.byRegime[condition] : overall;
+    return [model.name, model.interval, s?.count ?? 0, fmt(s?.net), s ? fmt(s.returnPct) + ' %' : '—', fmt(s?.fees),
+      fmt(s?.maxDrawdown), s?.profitFactorStatus === 'sin pérdidas' ? 'Sin pérdidas' : fmt(s?.profitFactor),
+      s?.winRatePct == null ? '—' : fmt(s.winRatePct) + ' %', verdicts[model.key]];
+  });
+  if (!condition && side === 'spot') {
+    for (const [title, s] of [['Referencia · Efectivo', segment.benchmarks.cash],
+      ['Referencia · Comprar y mantener', segment.benchmarks.buyAndHold]]) {
+      comparison.push([title, '—', '—', fmt(s.net), fmt(s.returnPct) + ' %', fmt(s.fees),
+        fmt(s.maxDrawdown), '—', '—', 'Referencia']);
+    }
+  }
+  rows('lab-rows', comparison, 10, 'Sin resultados para esta selección.');
+}
+
+for (const id of ['lab-segment', 'lab-side', 'lab-regime']) get(id).onchange = renderLab;
+get('export-lab').onclick = () =>
+  downloadFile(JSON.stringify(labReport, null, 2), 'application/json', 'pudosky-laboratorio-demo.json');
+
 function finishHistory(message) {
   worker?.terminate();
   worker = null;
   get('backtest').disabled = emergency;
+  get('lab-run').disabled = emergency;
   setText('historical-status', message);
 }
 
-get('backtest').onclick = () => {
+get('backtest').onclick = () => runHistory(false);
+get('lab-run').onclick = () => runHistory(true);
+
+function runHistory(laboratory) {
   if (emergency || worker) return;
   const symbol = get('symbol').value;
   get('backtest').disabled = true;
-  get('historical-details').hidden = true;
-  historicalTrades = [];
-  historicalReport = null;
+  get('lab-run').disabled = true;
+  if (laboratory) {
+    get('lab-panel').hidden = true;
+    labReport = null;
+  } else {
+    get('historical-details').hidden = true;
+    historicalTrades = [];
+    historicalReport = null;
+    rows('historical', [], 8, 'Evaluación en curso.');
+  }
   setText('historical-status', 'Descargando historial DEMO de ' + label(symbol) + '…');
-  rows('historical', [], 8, 'Evaluación en curso.');
   try {
     worker = new Worker(new URL('./history-worker.mjs', import.meta.url), { type: 'module' });
     worker.onmessage = ({ data }) => {
@@ -298,8 +339,22 @@ get('backtest').onclick = () => {
         return;
       }
       if (data.error) {
-        rows('historical', [], 8, 'Evaluación sin resultados.');
+        if (!laboratory) rows('historical', [], 8, 'Evaluación sin resultados.');
         finishHistory(data.error);
+        return;
+      }
+      if (data.labReport) {
+        labReport = data.labReport;
+        get('lab-segment').replaceChildren(...labReport.segments.map((part, index) => new Option(part.id, index)));
+        get('lab-segment').selectedIndex = labReport.segments.length - 1;
+        const regimes = new Set(labReport.segments.flatMap(part =>
+          Object.values(part.runs).flatMap(run => Object.keys(run.byRegime))));
+        get('lab-regime').replaceChildren(new Option('Todas', ''), ...[...regimes].sort().map(regime =>
+          new Option(regime.replace(':', ' · ').replace('-', ' '), regime)));
+        get('lab-side').value = 'spot';
+        get('lab-panel').hidden = false;
+        renderLab();
+        finishHistory(label(symbol) + ' · Laboratorio DEMO · ' + labReport.segments[0].evaluated + ' velas evaluadas');
         return;
       }
       historicalReport = data.report;
@@ -317,15 +372,15 @@ get('backtest').onclick = () => {
         ' evaluadas · ' + date.format(start) + ' a ' + date.format(end - 1) + ' COL');
     };
     worker.onerror = () => {
-      rows('historical', [], 8, 'Evaluación sin resultados.');
+      if (!laboratory) rows('historical', [], 8, 'Evaluación sin resultados.');
       finishHistory('No se pudo iniciar la evaluación.');
     };
-    worker.postMessage({ symbol, days: Number(get('days').value), endDate: get('history-end').value });
+    worker.postMessage({ symbol, days: Number(get('days').value), endDate: get('history-end').value, laboratory });
   } catch {
-    rows('historical', [], 8, 'Evaluación sin resultados.');
+    if (!laboratory) rows('historical', [], 8, 'Evaluación sin resultados.');
     finishHistory('No se pudo iniciar la evaluación.');
   }
-};
+}
 
 setInterval(schedule, 1000);
 renderLedger();

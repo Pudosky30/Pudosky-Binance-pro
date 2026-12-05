@@ -32,11 +32,7 @@ export async function historicalAudit(symbol, history, days) {
     const trades = Object.values(ledgers).flatMap(ledger => ledger.trades).sort((a, b) => a.closed - b.closed);
     return { ...window, evaluated, stats, trades };
   });
-  const sourceRows = bars.map(bar =>
-    [bar.openTime, bar.open, bar.high, bar.low, bar.close, bar.volume, bar.closeTime]);
-  const canonical = new TextEncoder().encode(JSON.stringify(sourceRows));
-  const digest = await crypto.subtle.digest('SHA-256', canonical);
-  const sha256 = [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+  const sha256 = await candleDigest(bars);
   return {
     schema: 1, rules: AUDIT_RULESET, source: 'https://demo-api.binance.com/api/v3/klines', symbol, days,
     bars: (end - evaluatedFrom) / MINUTE, warmupBars: (evaluatedFrom - bars[0].openTime) / MINUTE,
@@ -45,4 +41,12 @@ export async function historicalAudit(symbol, history, days) {
       maxBars: MAX_BARS, requirePositiveNetTarget: true, maxConsecutiveLosses: 3 },
     tuned: false, segments,
   };
+}
+
+export async function candleDigest(bars) {
+  const sourceRows = bars.map(bar =>
+    [bar.openTime, bar.open, bar.high, bar.low, bar.close, bar.volume, bar.closeTime]);
+  const canonical = new TextEncoder().encode(JSON.stringify(sourceRows));
+  const digest = await crypto.subtle.digest('SHA-256', canonical);
+  return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
 }

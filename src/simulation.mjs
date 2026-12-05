@@ -17,6 +17,13 @@ export function openTrade(ledger, symbol, signal) {
 }
 
 export function advance(ledger, symbol, bar) {
+  const trade = advanceResearch(ledger, symbol, bar);
+  if (!trade) return;
+  ledger.losses = trade.net < 0 ? ledger.losses + 1 : 0;
+  if (ledger.losses >= 3) ledger.halt ??= 'Tres pérdidas consecutivas';
+}
+
+export function advanceResearch(ledger, symbol, bar) {
   const position = ledger.open[symbol];
   if (!position || bar.openTime <= position.last) return;
   if (bar.openTime !== position.last + MINUTE) {
@@ -59,17 +66,15 @@ export function advance(ledger, symbol, bar) {
     price = target;
     reason = 'Objetivo';
     limit = true;
-  } else if (bar.openTime - position.openTime >= (MAX_BARS - 1) * MINUTE) {
+  } else if (bar.openTime - position.openTime >= ((position.maxBars ?? MAX_BARS) - 1) * MINUTE) {
     price = bar.close;
   }
   if (price === null) return;
   const exit = limit ? price : price * (1 - side * SLIPPAGE);
-  const amounts = settlement(entry, exit, side);
-  const { net } = amounts;
-  ledger.trades.push({ ...position, exit, exitReference: price, ...amounts, reason, ambiguous, closed: bar.closeTime });
+  const trade = { ...position, exit, exitReference: price, ...settlement(entry, exit, side), reason, ambiguous, closed: bar.closeTime };
+  ledger.trades.push(trade);
   delete ledger.open[symbol];
-  ledger.losses = net < 0 ? ledger.losses + 1 : 0;
-  if (ledger.losses >= 3) ledger.halt ??= 'Tres pérdidas consecutivas';
+  return trade;
 }
 
 export function backtest(symbol, bars, { from = 0, until = Infinity } = {}) {

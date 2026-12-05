@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://demo-api.binance.com wss://demo-stream.binance.com; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-  <title>PUDOSKY BINANCE PRO V9.3.1</title>
+  <title>PUDOSKY BINANCE PRO V9.3.2</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./src/app.mjs"></script>
 </head>
 <body>
   <header class="mast">
-    <div><strong class="wordmark">PUDOSKY</strong> <span>BINANCE PRO</span><small>V9.3.1</small></div>
+    <div><strong class="wordmark">PUDOSKY</strong> <span>BINANCE PRO</span><small>V9.3.2</small></div>
     <div class="environment"><span class="dot"></span> BINANCE SPOT DEMO</div>
   </header>
   <main>
@@ -64,6 +64,7 @@
           <label>Días <select id="days"><option>2</option><option>3</option><option>7</option><option selected>30</option><option>90</option></select></label>
           <label>Corte UTC opcional <input type="date" id="history-end"></label>
           <button type="button" id="backtest">Evaluar mercado seleccionado</button>
+          <button type="button" id="lab-run">Ejecutar laboratorio</button>
         </div>
       </div>
       <p id="historical-status" role="status">Selecciona un mercado para evaluar.</p>
@@ -80,6 +81,22 @@
         <button type="button" id="export-history">Exportar operaciones CSV</button>
         <button type="button" id="export-audit">Descargar informe de auditoría JSON</button>
       </details>
+    </section>
+    <section class="panel" id="lab-panel" aria-labelledby="lab-title" hidden>
+      <div class="chart-header">
+        <div><h2 id="lab-title">Laboratorio de estrategias DEMO</h2><p id="lab-range" role="status"></p></div>
+        <div class="fields">
+          <label>Tramo <select id="lab-segment"></select></label>
+          <label>Operación <select id="lab-side"><option value="spot">Compras compatibles con Spot</option><option value="venta-hipotética">Ventas hipotéticas</option></select></label>
+          <label>Condición de mercado <select id="lab-regime"><option value="">Todas</option></select></label>
+          <button type="button" id="export-lab">Descargar informe JSON</button>
+        </div>
+      </div>
+      <p>El laboratorio recorre todo el historial. El cribado usa los dos tramos de validación y las referencias de efectivo y comprar y mantener.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Estrategia</th><th>Marco</th><th>Operaciones</th><th>Neto USDT</th><th>Rentabilidad</th><th>Comisiones</th><th>Caída máx. USDT</th><th>Factor de beneficio</th><th>Efectividad</th><th>Dictamen</th></tr></thead>
+        <tbody id="lab-rows"></tbody>
+      </table></div>
     </section>
     <section class="panel" aria-labelledby="ledger-title">
       <div class="chart-header"><div><h2 id="ledger-title">Registro de simulación</h2><p id="totals"></p></div><button type="button" id="export">Exportar CSV</button></div>

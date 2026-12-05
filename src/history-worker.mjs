@@ -1,12 +1,14 @@
 import { historicalDemo } from './feed.mjs';
 import { historicalAudit } from './history-audit.mjs';
+import { runStrategyLab } from './strategy-lab.mjs';
 
-self.onmessage = async ({ data: { symbol, days, endDate } }) => {
+self.onmessage = async ({ data: { symbol, days, endDate, laboratory } }) => {
   try {
     const history = await historicalDemo(symbol, days, {
-      endDate, onProgress: (downloaded, total) => self.postMessage({ progress: { downloaded, total } }),
+      endDate, warmupDays: laboratory ? 5 : undefined, onProgress: (downloaded, total) => self.postMessage({ progress: { downloaded, total } }),
     });
-    self.postMessage({ report: await historicalAudit(symbol, history, days) });
+    if (laboratory) self.postMessage({ labReport: await runStrategyLab(symbol, history, days) });
+    else self.postMessage({ report: await historicalAudit(symbol, history, days) });
   } catch (error) {
     self.postMessage({ error: error.message });
   }

@@ -83,7 +83,7 @@ with sync_playwright() as playwright:
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     assert page.goto(URL).status == 200
-    expect(page.locator("header small")).to_have_text("V9.3.1")
+    expect(page.locator("header small")).to_have_text("V9.3.2")
     assert page.locator("#days option").all_text_contents() == ["2", "3", "7", "30", "90"]
     expect(page.locator("#execution")).to_have_text("Ejecución automática desactivada")
     expect(page.locator("#status")).to_have_text("Desconectado")
@@ -153,6 +153,21 @@ with sync_playwright() as playwright:
     page.locator("#backtest").click()
     expect(page.locator("#historical-status")).to_contain_text("129600 evaluadas", timeout=60000)
     expect(page.locator("#historical tr")).to_have_count(6)
+    page.locator("#days").select_option("30")
+    page.locator("#lab-run").click()
+    expect(page.locator("#historical-status")).to_contain_text("Laboratorio DEMO · 43200 velas evaluadas", timeout=60000)
+    expect(page.locator("#lab-panel")).to_be_visible()
+    expect(page.locator("#lab-rows tr")).to_have_count(20)
+    expect(page.locator("#lab-rows")).to_contain_text("Comprar y mantener")
+    page.locator("#lab-side").select_option("venta-hipotética")
+    expect(page.locator("#lab-rows tr")).to_have_count(18)
+    expect(page.locator("#lab-rows").first).to_contain_text("fuera de Spot")
+    with page.expect_download() as lab_download:
+        page.locator("#export-lab").click()
+    lab = json.loads(lab_download.value.path().read_text())
+    assert lab["model"]["researchLossPause"] is False and lab["model"]["liveLossPause"] == 3
+    assert [part["id"] for part in lab["segments"]] == ["historial completo", "desarrollo", "validación 1", "validación 2"]
+    assert len(lab["segments"][0]["runs"]) == 36
     page.set_viewport_size({"width": 390, "height": 844})
     assert page.evaluate("document.documentElement.scrollWidth") <= 390
     assert not errors, errors
@@ -179,7 +194,7 @@ with sync_playwright() as playwright:
     with page.expect_download() as download:
         page.locator("#download").click()
     report = json.loads(download.value.path().read_text())
-    assert report["version"] == "9.3.1"
+    assert report["version"] == "9.3.2"
     assert report["execution"] == "disabled"
     assert report["checks"]["native"]["state"] == "blocked"
     assert report["checks"]["socket"]["state"] == "skipped"

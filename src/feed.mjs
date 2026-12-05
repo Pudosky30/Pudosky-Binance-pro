@@ -262,7 +262,9 @@ export class DemoFeed {
 export const HISTORY_DAYS = Object.freeze([2, 3, 7, 30, 90]);
 export const DAY = 1440 * MINUTE;
 
-export async function historicalDemo(symbol, days, { endDate, onProgress, signal, request = demoGet } = {}) {
+export async function historicalDemo(symbol, days, {
+  endDate, onProgress, signal, request = demoGet, warmupDays = days >= 30 ? 5 : 0,
+} = {}) {
   if (!SYMBOLS.includes(symbol) || !HISTORY_DAYS.includes(days)) {
     throw new Error('Selecciona un periodo DEMO de 2, 3, 7, 30 o 90 días');
   }
@@ -275,7 +277,7 @@ export async function historicalDemo(symbol, days, { endDate, onProgress, signal
     throw new Error('Selecciona una fecha de corte UTC válida, hasta el día actual');
   }
   const evaluatedFrom = end - days * DAY;
-  const start = evaluatedFrom - (days >= 30 ? 5 * DAY : 0);
+  const start = evaluatedFrom - warmupDays * DAY;
   if (start < 0) throw new Error('Fecha de corte demasiado antigua para este periodo');
   const bars = [];
   let cursor = start;
