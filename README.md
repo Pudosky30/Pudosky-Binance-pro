@@ -1,4 +1,4 @@
-# PUDOSKY BINANCE PRO V9.3
+# PUDOSKY BINANCE PRO V9.3.1
 
 Monitor en español para Binance Spot DEMO. Admite BTC/USDT, ETH/USDT, SOL/USDT y BNB/USDT con velas de 1m, 5m, 15m y 1h. La conexión pública consulta solo `demo-api.binance.com` y `demo-stream.binance.com`, sin credenciales ni envío de órdenes. La ejecución automática de la simulación está desactivada en esta versión.
 
@@ -11,7 +11,9 @@ Monitor en español para Binance Spot DEMO. Admite BTC/USDT, ETH/USDT, SOL/USDT 
 3. Abre **Diagnosticar-Pudosky.cmd** para ejecutar las comprobaciones, o usa el botón **Diagnóstico** del monitor. Mantén visible la pestaña hasta que termine. El diagnóstico espera hasta 70 segundos para observar un cierre de 1m por mercado. La prueba de reconexión realiza un cierre controlado de su propia sesión de lectura y exige recuperar los 16 canales.
 4. Pulsa **Descargar informe JSON**. El informe identifica los pasos aprobados, fallidos y sin comprobar, e incluye la compilación del sistema, las versiones, el resultado HTTP y las métricas observadas. Repite solo el diagnóstico después de corregir un problema.
 
-Si el puerto 3000 ya lo usa otro programa, el iniciador lo informa. Cierra ese programa y vuelve a ejecutar el iniciador. Si el diagnóstico muestra un problema de certificados, comprueba el reloj, las actualizaciones de Windows y la configuración administrada de red con tu equipo de TI. Si falla únicamente el WebSocket, revisa que la red permita la conexión saliente segura a `demo-stream.binance.com:443`. Un **HTTP 451** indica una restricción de acceso del servicio para la conexión utilizada. El diagnóstico detiene las comprobaciones de red al reconocerlo. Consulta la disponibilidad oficial de Binance DEMO desde tu ubicación.
+Para actualizar, extrae `Pudosky-V9.3.1-Windows.zip` en una carpeta nueva. Si el puerto 3000 ya está ocupado por PUDOSKY de otra versión o carpeta, pulsa **Ctrl+C** en la ventana del iniciador anterior y abre **Iniciar-Pudosky.cmd** desde la carpeta nueva. Comprueba que el encabezado diga **V9.3.1** y que el menú **Días** muestre **2, 3, 7, 30 y 90**. El iniciador solo reutiliza un servidor de la misma versión y carpeta.
+
+Si el diagnóstico muestra un problema de certificados, comprueba el reloj, las actualizaciones de Windows y la configuración administrada de red con tu equipo de TI. Si falla el WebSocket, revisa que la red permita la conexión saliente segura a `demo-stream.binance.com:443`. Un **HTTP 451** indica una restricción de acceso del servicio para la conexión utilizada. El diagnóstico detiene las comprobaciones de red al reconocerlo. Consulta la disponibilidad oficial de Binance DEMO desde tu ubicación.
 
 El sondeo local de REST permite registrar un estado HTTP aunque el navegador solo muestre un error genérico. El informe se descarga en el equipo y no se envía a terceros. La aplicación usa consultas públicas de solo lectura.
 

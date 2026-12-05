@@ -83,6 +83,8 @@ with sync_playwright() as playwright:
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     assert page.goto(URL).status == 200
+    expect(page.locator("header small")).to_have_text("V9.3.1")
+    assert page.locator("#days option").all_text_contents() == ["2", "3", "7", "30", "90"]
     expect(page.locator("#execution")).to_have_text("Ejecución automática desactivada")
     expect(page.locator("#status")).to_have_text("Desconectado")
     assert not sockets
@@ -146,6 +148,11 @@ with sync_playwright() as playwright:
     expect(page.locator("#historical tr")).to_have_count(6)
     expect(page.locator("#historical tr").first).to_contain_text("ajuste")
     expect(page.locator("#historical tr").last).to_contain_text("validación")
+    page.locator("#days").select_option("90")
+    expect(page.locator("#days")).to_have_value("90")
+    page.locator("#backtest").click()
+    expect(page.locator("#historical-status")).to_contain_text("129600 evaluadas", timeout=60000)
+    expect(page.locator("#historical tr")).to_have_count(6)
     page.set_viewport_size({"width": 390, "height": 844})
     assert page.evaluate("document.documentElement.scrollWidth") <= 390
     assert not errors, errors
@@ -172,6 +179,7 @@ with sync_playwright() as playwright:
     with page.expect_download() as download:
         page.locator("#download").click()
     report = json.loads(download.value.path().read_text())
+    assert report["version"] == "9.3.1"
     assert report["execution"] == "disabled"
     assert report["checks"]["native"]["state"] == "blocked"
     assert report["checks"]["socket"]["state"] == "skipped"

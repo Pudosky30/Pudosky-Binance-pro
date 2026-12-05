@@ -6,10 +6,11 @@ from http.client import HTTPConnection
 from http.server import ThreadingHTTPServer
 from threading import Thread
 import unittest
+from contextlib import redirect_stdout
 from unittest.mock import Mock, patch
 from urllib.error import HTTPError, URLError
 
-from windows_launcher import HOST, LocalHandler, REST_URL, RejectRedirects, rest_probe
+from windows_launcher import HEALTH, HOST, VERSION, LocalHandler, LocalServer, REST_URL, RejectRedirects, main, rest_probe
 
 
 class RestProbeTest(unittest.TestCase):
@@ -53,7 +54,7 @@ class RestProbeTest(unittest.TestCase):
 
 class LocalServerTest(unittest.TestCase):
     def setUp(self):
-        self.server = ThreadingHTTPServer((HOST, 0), LocalHandler)
+        self.server = LocalServer((HOST, 0), LocalHandler)
         thread = Thread(target=self.server.serve_forever, daemon=True)
         thread.start()
         self.addCleanup(self.server.server_close)
@@ -70,7 +71,10 @@ class LocalServerTest(unittest.TestCase):
             connection.close()
 
     def test_monitor_assets_and_mime(self):
-        self.assertEqual(self.request("/")[0], 200)
+        status, _, monitor = self.request("/")
+        self.assertEqual(status, 200)
+        self.assertIn(b"<small>V9.3.1</small>", monitor)
+        self.assertIn(b"<option selected>30</option><option>90</option>", monitor)
         self.assertEqual(self.request("/diagnostico.html?auto=1")[0], 200)
         status, headers, _ = self.request("/src/diagnostic.mjs")
         self.assertEqual(status, 200)
@@ -88,8 +92,46 @@ class LocalServerTest(unittest.TestCase):
     def test_diagnostic_status_is_reported_separately(self, probe):
         status, _, payload = self.request("/local/health")
         self.assertEqual(status, 200)
-        self.assertEqual(json.loads(payload)["app"], "pudosky-v93-local")
+        self.assertEqual(json.loads(payload)["version"], VERSION)
+        self.assertEqual(json.loads(payload)["directoryId"], HEALTH["directoryId"])
         status, _, payload = self.request("/local/rest-probe", {"Sec-Fetch-Site": "same-origin"})
         self.assertEqual(status, 200)
         self.assertEqual(json.loads(payload)["status"], 451)
         probe.assert_called_once_with()
+
+    def test_reuses_only_current_version_from_current_directory(self):
+        with patch("windows_launcher.PORT", self.server.server_port), patch("windows_launcher.browser_open") as opened:
+            with redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(main(["--diagnostico"]), 0)
+            self.assertIn("V9.3.1 de esta carpeta", output.getvalue())
+            opened.assert_called_once_with(f"http://{HOST}:{self.server.server_port}/diagnostico.html?auto=1")
+
+    def test_rejects_old_version_and_other_directory_without_opening_browser(self):
+        class OtherLauncher(LocalHandler):
+            def do_GET(self):
+                self.reply_json(self.server.launcher_identity)
+
+        for identity in (
+            {"app": HEALTH["app"]},
+            {**HEALTH, "version": "9.3"},
+            {**HEALTH, "directoryId": "other-installation"},
+        ):
+            with self.subTest(identity=identity), ThreadingHTTPServer((HOST, 0), OtherLauncher) as occupied:
+                occupied.launcher_identity = identity
+                worker = Thread(target=occupied.serve_forever, daemon=True)
+                worker.start()
+                try:
+                    with patch("windows_launcher.PORT", occupied.server_port), patch("windows_launcher.browser_open") as opened:
+                        with redirect_stdout(io.StringIO()) as output:
+                            self.assertEqual(main([]), 1)
+                        self.assertIn("Ctrl+C", output.getvalue())
+                        opened.assert_not_called()
+                    connection = HTTPConnection(HOST, occupied.server_port, timeout=3)
+                    try:
+                        connection.request("GET", "/local/health")
+                        self.assertEqual(json.loads(connection.getresponse().read()), identity)
+                    finally:
+                        connection.close()
+                finally:
+                    occupied.shutdown()
+                    worker.join()

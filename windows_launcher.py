@@ -1,8 +1,10 @@
-"""Servidor PUDOSKY V9.3 para el navegador local, sin dependencias de Python."""
+"""Servidor PUDOSKY para el navegador local, sin dependencias de Python."""
 import argparse
+from hashlib import sha256
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from http.client import HTTPConnection, HTTPException
 import json
+import os
 from pathlib import Path
 import platform
 import socket
@@ -17,7 +19,12 @@ import webbrowser
 ROOT = Path(__file__).resolve().parent
 HOST = "127.0.0.1"
 PORT = 3000
-HEALTH = {"app": "pudosky-v93-local"}
+VERSION = "9.3.1"
+HEALTH = {
+    "app": "pudosky-v93-local",
+    "version": VERSION,
+    "directoryId": sha256(os.fsencode(os.path.normcase(ROOT))).hexdigest(),
+}
 REST_URL = "https://demo-api.binance.com/api/v3/time"
 FILES = {
     "/index.html", "/diagnostico.html", "/styles.css",
@@ -125,6 +132,17 @@ class LocalHandler(SimpleHTTPRequestHandler):
         pass
 
 
+class LocalServer(ThreadingHTTPServer):
+    allow_reuse_port = False
+
+    def server_bind(self):
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            # Winsock must reject a second listener even if the old launcher allowed address reuse.
+            self.allow_reuse_address = False
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
 def browser_open(url):
     print(f"Abre esta direccion en Microsoft Edge, Chrome o Firefox actualizado: {url}", flush=True)
     try:
@@ -133,34 +151,40 @@ def browser_open(url):
         pass
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Iniciador local PUDOSKY V9.3")
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=f"Iniciador local PUDOSKY V{VERSION}")
     parser.add_argument("--diagnostico", action="store_true", help="abre y ejecuta el diagnostico de lectura")
     parser.add_argument("--no-browser", action="store_true", help="sirve sin abrir el navegador")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     base = f"http://{HOST}:{PORT}"
     url = base + ("/diagnostico.html?auto=1" if args.diagnostico else "/index.html")
     try:
-        server = ThreadingHTTPServer((HOST, PORT), LocalHandler)
+        server = LocalServer((HOST, PORT), LocalHandler)
     except OSError:
         connection = HTTPConnection(HOST, PORT, timeout=2)
+        active = {}
         try:
             connection.request("GET", "/local/health")
             with connection.getresponse() as response:
-                active = json.loads(response.read(1024))
+                if response.status == 200:
+                    active = json.loads(response.read(1024))
         except (OSError, HTTPException, ValueError):
-            active = {}
+            pass
         finally:
             connection.close()
-        if isinstance(active, dict) and active.get("app") == HEALTH["app"]:
-            print("Se reutilizara el servidor PUDOSKY que ya esta abierto.")
+        if isinstance(active, dict) and all(active.get(key) == value for key, value in HEALTH.items()):
+            print(f"Se reutilizara PUDOSKY V{VERSION} de esta carpeta.", flush=True)
             if not args.no_browser:
                 browser_open(url)
             return 0
+        if isinstance(active, dict) and active.get("app") == HEALTH["app"]:
+            print(f"PUDOSKY V{VERSION} necesita el puerto {PORT}. Otra version o carpeta de PUDOSKY lo esta usando.")
+            print("Pulsa Ctrl+C en la ventana del iniciador anterior y vuelve a abrir este archivo.")
+            return 1
         print(f"No se pudo abrir el puerto local {PORT}. Cierra la aplicacion que lo usa y reintenta.")
         return 1
     with server:
-        print("PUDOSKY V9.3 DEMO. Deja esta ventana abierta. Ctrl+C detiene el servidor.", flush=True)
+        print(f"PUDOSKY V{VERSION} DEMO. Deja esta ventana abierta. Ctrl+C detiene el servidor.", flush=True)
         if not args.no_browser:
             browser_open(url)
         else:
