@@ -1,5 +1,5 @@
 import { aggregate, classifySignals, indicators, validateSeries, MINUTE, PERIODS, STRATEGIES } from './analysis.mjs';
-import { coversCosts, levels, settlement, SLIPPAGE, MAX_BARS } from './execution.mjs';
+import { coversCosts, FEE_RATE, levels, measureLongFill, settlement, SLIPPAGE, STAKE, structuralEntry, MAX_BARS } from './execution.mjs';
 
 export { STAKE } from './execution.mjs';
 
@@ -23,7 +23,7 @@ export function advance(ledger, symbol, bar) {
   if (ledger.losses >= 3) ledger.halt ??= 'Tres pérdidas consecutivas';
 }
 
-export function advanceResearch(ledger, symbol, bar) {
+export function advanceResearch(ledger, symbol, bar, freeCash = Infinity) {
   const position = ledger.open[symbol];
   if (!position || bar.openTime <= position.last) return;
   if (bar.openTime !== position.last + MINUTE) {
@@ -32,9 +32,18 @@ export function advanceResearch(ledger, symbol, bar) {
   }
   const { side, atr } = position;
   if (position.entry === null) {
-    const prices = levels(bar.open, side, atr);
-    if (!coversCosts(prices, side)) {
+    const prices = position.plan ? structuralEntry(bar.open, position.plan) : levels(bar.open, side, atr);
+    if (position.plan && freeCash + 1e-9 < STAKE * (1 + FEE_RATE)) {
+      ledger.capitalRejected = (ledger.capitalRejected ?? 0) + 1;
+      delete ledger.open[symbol];
+      return;
+    }
+    if (position.plan ? !prices || prices.stressedTargetNet <= 0 : !coversCosts(prices, side)) {
       ledger.entryRejected = (ledger.entryRejected ?? 0) + 1;
+      if (position.plan) {
+        ledger.lastRejected = { openTime: bar.openTime, open: bar.open, signalTime: position.time,
+          regime: position.regime, plan: position.plan, prices, reason: prices ? 'costes' : 'apertura fuera del rango' };
+      }
       delete ledger.open[symbol];
       return;
     }
@@ -69,9 +78,19 @@ export function advanceResearch(ledger, symbol, bar) {
   } else if (bar.openTime - position.openTime >= ((position.maxBars ?? MAX_BARS) - 1) * MINUTE) {
     price = bar.close;
   }
-  if (price === null) return;
+  if (price === null) {
+    if (position.plan) {
+      const favorableNet = settlement(entry, bar.high * (1 - SLIPPAGE), 1).net;
+      const adverseNet = settlement(entry, bar.low * (1 - SLIPPAGE), 1).net;
+      position.mfeNet = Math.max(position.mfeNet ?? -Infinity, favorableNet);
+      position.maeNet = Math.min(position.maeNet ?? Infinity, adverseNet);
+      position.excursionBars = (position.excursionBars ?? 0) + 1;
+    }
+    return;
+  }
   const exit = limit ? price : price * (1 - side * SLIPPAGE);
   const trade = { ...position, exit, exitReference: price, ...settlement(entry, exit, side), reason, ambiguous, closed: bar.closeTime };
+  if (position.plan) Object.assign(trade, measureLongFill(position, price, exit, !limit));
   ledger.trades.push(trade);
   delete ledger.open[symbol];
   return trade;

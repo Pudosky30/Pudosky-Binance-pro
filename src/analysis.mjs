@@ -141,7 +141,7 @@ export function classifySignals(frames) {
 }
 
 export function aggregate(bars, interval) {
-  const period = PERIODS[interval];
+  const period = typeof interval === 'number' ? interval : PERIODS[interval];
   const result = [];
   for (let index = 0; index < bars.length;) {
     const start = bars[index].openTime;

@@ -263,7 +263,7 @@ export const HISTORY_DAYS = Object.freeze([2, 3, 7, 30, 90]);
 export const DAY = 1440 * MINUTE;
 
 export async function historicalDemo(symbol, days, {
-  endDate, onProgress, signal, request = demoGet, warmupDays = days >= 30 ? 5 : 0,
+  endDate, onProgress, signal, request = demoGet, warmupDays = days >= 30 ? 5 : 0, earliestEvaluation,
 } = {}) {
   if (!SYMBOLS.includes(symbol) || !HISTORY_DAYS.includes(days)) {
     throw new Error('Selecciona un periodo DEMO de 2, 3, 7, 30 o 90 días');
@@ -277,6 +277,9 @@ export async function historicalDemo(symbol, days, {
     throw new Error('Selecciona una fecha de corte UTC válida, hasta el día actual');
   }
   const evaluatedFrom = end - days * DAY;
+  if (earliestEvaluation !== undefined && evaluatedFrom < earliestEvaluation) {
+    throw new Error('El historial nuevo no alcanza para ese horizonte después del corte anterior. Elige un corte posterior cuando existan suficientes velas DEMO.');
+  }
   const start = evaluatedFrom - warmupDays * DAY;
   if (start < 0) throw new Error('Fecha de corte demasiado antigua para este periodo');
   const bars = [];

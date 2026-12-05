@@ -160,6 +160,7 @@ function render() {
   get('disconnect').disabled = !feed.started;
   get('backtest').disabled = emergency || Boolean(worker);
   get('lab-run').disabled = emergency || Boolean(worker);
+  get('research-run').disabled = emergency || Boolean(worker);
   get('emergency').textContent = emergency ? 'Restablecer monitor DEMO' : 'Parada de emergencia';
 
   drawChart(get('chart'), slot, healthy);
@@ -278,14 +279,22 @@ function renderLab() {
   const segment = labReport.segments[Number(get('lab-segment').value)];
   const side = get('lab-side').value;
   const condition = get('lab-regime').value;
+  const structural = labReport.previousCutoff != null;
+  get('lab-slippage').hidden = !structural;
+  get('lab-stress').hidden = !structural;
+  setText('lab-method', structural ?
+    'Estudio Spot posterior al corte anterior. El escenario de costes elevados conserva las referencias de ejecución.' :
+    'El cribado usa dos tramos de validación y las referencias de efectivo y comprar y mantener.');
   setText('lab-range', label(labReport.symbol) + ' · ' + segment.evaluated + ' velas evaluadas · ' +
     new Date(segment.from).toISOString().slice(0, 16) + ' a ' +
-    new Date(segment.until).toISOString().slice(0, 16) + ' UTC (corte excluido)');
+    new Date(segment.until).toISOString().slice(0, 16) + ' UTC (corte excluido)' +
+    (structural && condition ? ' · ' + (segment.regimeMinutes[condition] ?? 0) + ' min en ' + condition : ''));
   const verdicts = Object.fromEntries(labReport.decisions.map(decision => [decision.key, decision.status]));
   const comparison = labReport.models.filter(model => model.mode === side).map(model => {
     const overall = segment.runs[model.key];
     const s = condition ? overall.byRegime[condition] : overall;
     return [model.name, model.interval, s?.count ?? 0, fmt(s?.net), s ? fmt(s.returnPct) + ' %' : '—', fmt(s?.fees),
+      ...(structural ? [fmt(s?.slippageCost), fmt(s?.stressNet)] : []),
       fmt(s?.maxDrawdown), s?.profitFactorStatus === 'sin pérdidas' ? 'Sin pérdidas' : fmt(s?.profitFactor),
       s?.winRatePct == null ? '—' : fmt(s.winRatePct) + ' %', verdicts[model.key]];
   });
@@ -293,32 +302,37 @@ function renderLab() {
     for (const [title, s] of [['Referencia · Efectivo', segment.benchmarks.cash],
       ['Referencia · Comprar y mantener', segment.benchmarks.buyAndHold]]) {
       comparison.push([title, '—', '—', fmt(s.net), fmt(s.returnPct) + ' %', fmt(s.fees),
+        ...(structural ? [fmt(s.slippageCost ?? 0), fmt(s.stressNet ?? 0)] : []),
         fmt(s.maxDrawdown), '—', '—', 'Referencia']);
     }
   }
-  rows('lab-rows', comparison, 10, 'Sin resultados para esta selección.');
+  rows('lab-rows', comparison, structural ? 12 : 10, 'Sin resultados para esta selección.');
 }
 
 for (const id of ['lab-segment', 'lab-side', 'lab-regime']) get(id).onchange = renderLab;
 get('export-lab').onclick = () =>
-  downloadFile(JSON.stringify(labReport, null, 2), 'application/json', 'pudosky-laboratorio-demo.json');
+  downloadFile(JSON.stringify(labReport, null, 2), 'application/json',
+    labReport.previousCutoff == null ? 'pudosky-laboratorio-demo.json' : 'pudosky-estudio-15m-1h-demo.json');
 
 function finishHistory(message) {
   worker?.terminate();
   worker = null;
   get('backtest').disabled = emergency;
   get('lab-run').disabled = emergency;
+  get('research-run').disabled = emergency;
   setText('historical-status', message);
 }
 
 get('backtest').onclick = () => runHistory(false);
 get('lab-run').onclick = () => runHistory(true);
+get('research-run').onclick = () => runHistory(true, true);
 
-function runHistory(laboratory) {
+function runHistory(laboratory, structural = false) {
   if (emergency || worker) return;
   const symbol = get('symbol').value;
   get('backtest').disabled = true;
   get('lab-run').disabled = true;
+  get('research-run').disabled = true;
   if (laboratory) {
     get('lab-panel').hidden = true;
     labReport = null;
@@ -347,14 +361,16 @@ function runHistory(laboratory) {
         labReport = data.labReport;
         get('lab-segment').replaceChildren(...labReport.segments.map((part, index) => new Option(part.id, index)));
         get('lab-segment').selectedIndex = labReport.segments.length - 1;
-        const regimes = new Set(labReport.segments.flatMap(part =>
+        const regimes = structural ? new Set(['alcista', 'bajista', 'lateral']) : new Set(labReport.segments.flatMap(part =>
           Object.values(part.runs).flatMap(run => Object.keys(run.byRegime))));
         get('lab-regime').replaceChildren(new Option('Todas', ''), ...[...regimes].sort().map(regime =>
           new Option(regime.replace(':', ' · ').replace('-', ' '), regime)));
         get('lab-side').value = 'spot';
+        get('lab-side').disabled = structural;
         get('lab-panel').hidden = false;
         renderLab();
-        finishHistory(label(symbol) + ' · Laboratorio DEMO · ' + labReport.segments[0].evaluated + ' velas evaluadas');
+        finishHistory(label(symbol) + (structural ? ' · Investigación 15m y 1h · ' : ' · Laboratorio DEMO · ') +
+          labReport.segments[0].evaluated + ' velas evaluadas');
         return;
       }
       historicalReport = data.report;
@@ -375,7 +391,7 @@ function runHistory(laboratory) {
       if (!laboratory) rows('historical', [], 8, 'Evaluación sin resultados.');
       finishHistory('No se pudo iniciar la evaluación.');
     };
-    worker.postMessage({ symbol, days: Number(get('days').value), endDate: get('history-end').value, laboratory });
+    worker.postMessage({ symbol, days: Number(get('days').value), endDate: get('history-end').value, laboratory, structural, priorCutoffDate: get('research-prior').value });
   } catch {
     if (!laboratory) rows('historical', [], 8, 'Evaluación sin resultados.');
     finishHistory('No se pudo iniciar la evaluación.');

@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://demo-api.binance.com wss://demo-stream.binance.com; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-  <title>PUDOSKY BINANCE PRO V9.3.2</title>
+  <title>PUDOSKY BINANCE PRO V9.3.3</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./src/app.mjs"></script>
 </head>
 <body>
   <header class="mast">
-    <div><strong class="wordmark">PUDOSKY</strong> <span>BINANCE PRO</span><small>V9.3.2</small></div>
+    <div><strong class="wordmark">PUDOSKY</strong> <span>BINANCE PRO</span><small>V9.3.3</small></div>
     <div class="environment"><span class="dot"></span> BINANCE SPOT DEMO</div>
   </header>
   <main>
@@ -65,6 +65,8 @@
           <label>Corte UTC opcional <input type="date" id="history-end"></label>
           <button type="button" id="backtest">Evaluar mercado seleccionado</button>
           <button type="button" id="lab-run">Ejecutar laboratorio</button>
+          <label>Corte anterior UTC <input type="date" id="research-prior"></label>
+          <button type="button" id="research-run">Investigar 15m y 1h</button>
         </div>
       </div>
       <p id="historical-status" role="status">Selecciona un mercado para evaluar.</p>
@@ -92,9 +94,9 @@
           <button type="button" id="export-lab">Descargar informe JSON</button>
         </div>
       </div>
-      <p>El laboratorio recorre todo el historial. El cribado usa los dos tramos de validación y las referencias de efectivo y comprar y mantener.</p>
+      <p id="lab-method"></p>
       <div class="scroll"><table>
-        <thead><tr><th>Estrategia</th><th>Marco</th><th>Operaciones</th><th>Neto USDT</th><th>Rentabilidad</th><th>Comisiones</th><th>Caída máx. USDT</th><th>Factor de beneficio</th><th>Efectividad</th><th>Dictamen</th></tr></thead>
+        <thead><tr><th>Estrategia</th><th>Marco</th><th>Operaciones</th><th>Neto USDT</th><th>Rentabilidad</th><th>Comisiones</th><th id="lab-slippage" hidden>Deslizamiento USDT</th><th id="lab-stress" hidden>Neto con costes elevados</th><th>Caída máx. USDT</th><th>Factor de beneficio</th><th>Efectividad</th><th>Dictamen</th></tr></thead>
         <tbody id="lab-rows"></tbody>
       </table></div>
     </section>

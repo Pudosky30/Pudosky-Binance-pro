@@ -5,6 +5,7 @@ import math
 import os
 import re
 import time
+from datetime import datetime, timedelta, timezone
 from urllib.parse import parse_qs, urlparse
 
 from playwright.sync_api import expect, sync_playwright
@@ -83,7 +84,7 @@ with sync_playwright() as playwright:
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     assert page.goto(URL).status == 200
-    expect(page.locator("header small")).to_have_text("V9.3.2")
+    expect(page.locator("header small")).to_have_text("V9.3.3")
     assert page.locator("#days option").all_text_contents() == ["2", "3", "7", "30", "90"]
     expect(page.locator("#execution")).to_have_text("Ejecución automática desactivada")
     expect(page.locator("#status")).to_have_text("Desconectado")
@@ -168,6 +169,27 @@ with sync_playwright() as playwright:
     assert lab["model"]["researchLossPause"] is False and lab["model"]["liveLossPause"] == 3
     assert [part["id"] for part in lab["segments"]] == ["historial completo", "desarrollo", "validación 1", "validación 2"]
     assert len(lab["segments"][0]["runs"]) == 36
+    today = datetime.fromtimestamp(clock() / 1000, timezone.utc).date()
+    page.locator("#research-prior").fill((today - timedelta(days=29)).isoformat())
+    page.locator("#research-run").click()
+    expect(page.locator("#historical-status")).to_contain_text("después del corte anterior")
+    page.locator("#research-prior").fill((today - timedelta(days=30)).isoformat())
+    page.locator("#research-run").click()
+    expect(page.locator("#historical-status")).to_contain_text("Investigación 15m y 1h · 43200 velas", timeout=60000)
+    expect(page.locator("#lab-rows tr")).to_have_count(8)
+    expect(page.locator("#lab-stress")).to_be_visible()
+    expect(page.locator("#lab-side")).to_be_disabled()
+    page.locator("#lab-regime").select_option("bajista")
+    expect(page.locator("#lab-rows tr")).to_have_count(6)
+    expect(page.locator("#lab-range")).to_contain_text("min en bajista")
+    with page.expect_download() as study_download:
+        page.locator("#export-lab").click()
+    study = json.loads(study_download.value.path().read_text())
+    assert study["start"] == study["previousCutoff"]
+    assert study["capital"] == 100 and study["model"]["stake"] == 10
+    assert [part["evaluated"] for part in study["segments"]] == [43200, 21600, 21600]
+    assert {model["interval"] for model in study["models"]} == {"15m", "1h"}
+    expect(page.locator("#execution")).to_have_text("Ejecución automática desactivada")
     page.set_viewport_size({"width": 390, "height": 844})
     assert page.evaluate("document.documentElement.scrollWidth") <= 390
     assert not errors, errors
@@ -194,7 +216,7 @@ with sync_playwright() as playwright:
     with page.expect_download() as download:
         page.locator("#download").click()
     report = json.loads(download.value.path().read_text())
-    assert report["version"] == "9.3.2"
+    assert report["version"] == "9.3.3"
     assert report["execution"] == "disabled"
     assert report["checks"]["native"]["state"] == "blocked"
     assert report["checks"]["socket"]["state"] == "skipped"

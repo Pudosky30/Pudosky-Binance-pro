@@ -73,7 +73,7 @@ function latencyStats(samples) {
 
 export async function runDiagnostic({ signal, publish, connectMs = 24_000, qualityMs = 70_000 }) {
   const report = {
-    version: '9.3.2', schema: 1, startedUtc: new Date().toISOString(),
+    version: '9.3.3', schema: 1, startedUtc: new Date().toISOString(),
     environment: 'Binance Spot DEMO', execution: 'disabled', system: null,
     browser: navigator.userAgent, markets: SYMBOLS, intervals: Object.keys(PERIODS),
     checks: Object.fromEntries(Object.keys(CHECKS).map(key => [key, { state: 'pending' }])),

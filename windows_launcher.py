@@ -19,7 +19,7 @@ import webbrowser
 ROOT = Path(__file__).resolve().parent
 HOST = "127.0.0.1"
 PORT = 3000
-VERSION = "9.3.2"
+VERSION = "9.3.3"
 HEALTH = {
     "app": "pudosky-v93-local",
     "version": VERSION,
@@ -30,7 +30,7 @@ FILES = {
     "/index.html", "/diagnostico.html", "/styles.css",
     "/src/analysis.mjs", "/src/app.mjs", "/src/chart.mjs", "/src/feed.mjs",
     "/src/history-worker.mjs", "/src/history-audit.mjs", "/src/execution.mjs",
-    "/src/simulation.mjs", "/src/diagnostic.mjs", "/src/strategy-lab.mjs",
+    "/src/simulation.mjs", "/src/diagnostic.mjs", "/src/strategy-lab.mjs", "/src/structure-study.mjs",
 }
 
 
