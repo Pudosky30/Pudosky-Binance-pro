@@ -161,6 +161,7 @@ function render() {
   get('backtest').disabled = emergency || Boolean(worker);
   get('lab-run').disabled = emergency || Boolean(worker);
   get('research-run').disabled = emergency || Boolean(worker);
+  get('archive-run').disabled = emergency || Boolean(worker);
   get('emergency').textContent = emergency ? 'Restablecer monitor DEMO' : 'Parada de emergencia';
 
   drawChart(get('chart'), slot, healthy);
@@ -279,10 +280,11 @@ function renderLab() {
   const segment = labReport.segments[Number(get('lab-segment').value)];
   const side = get('lab-side').value;
   const condition = get('lab-regime').value;
-  const structural = labReport.previousCutoff != null;
+  const structural = Boolean(labReport.structuralRules);
   get('lab-slippage').hidden = !structural;
   get('lab-stress').hidden = !structural;
-  setText('lab-method', structural ?
+  setText('lab-method', labReport.archive ?
+    'Estudio Spot previo al 5 de septiembre de 2026. Se excluyeron los periodos declarados y se verificó la continuidad.' : structural ?
     'Estudio Spot posterior al corte anterior. El escenario de costes elevados conserva las referencias de ejecución.' :
     'El cribado usa dos tramos de validación y las referencias de efectivo y comprar y mantener.');
   setText('lab-range', label(labReport.symbol) + ' · ' + segment.evaluated + ' velas evaluadas · ' +
@@ -312,7 +314,8 @@ function renderLab() {
 for (const id of ['lab-segment', 'lab-side', 'lab-regime']) get(id).onchange = renderLab;
 get('export-lab').onclick = () =>
   downloadFile(JSON.stringify(labReport, null, 2), 'application/json',
-    labReport.previousCutoff == null ? 'pudosky-laboratorio-demo.json' : 'pudosky-estudio-15m-1h-demo.json');
+    labReport.archive ? 'pudosky-archivo-demo.json' : labReport.structuralRules ?
+      'pudosky-estudio-15m-1h-demo.json' : 'pudosky-laboratorio-demo.json');
 
 function finishHistory(message) {
   worker?.terminate();
@@ -320,19 +323,26 @@ function finishHistory(message) {
   get('backtest').disabled = emergency;
   get('lab-run').disabled = emergency;
   get('research-run').disabled = emergency;
+  get('archive-run').disabled = emergency;
   setText('historical-status', message);
 }
 
 get('backtest').onclick = () => runHistory(false);
 get('lab-run').onclick = () => runHistory(true);
 get('research-run').onclick = () => runHistory(true, true);
+get('archive-run').onclick = () => runHistory(true, true, {
+  confirmed: get('archive-complete').checked,
+  files: [...get('archive-files').files],
+  manual: get('archive-manual').value,
+});
 
-function runHistory(laboratory, structural = false) {
+function runHistory(laboratory, structural = false, archiveSearch) {
   if (emergency || worker) return;
   const symbol = get('symbol').value;
   get('backtest').disabled = true;
   get('lab-run').disabled = true;
   get('research-run').disabled = true;
+  get('archive-run').disabled = true;
   if (laboratory) {
     get('lab-panel').hidden = true;
     labReport = null;
@@ -346,6 +356,13 @@ function runHistory(laboratory, structural = false) {
   try {
     worker = new Worker(new URL('./history-worker.mjs', import.meta.url), { type: 'module' });
     worker.onmessage = ({ data }) => {
+      if (data.progress?.candidate) {
+        const { candidate, attempt } = data.progress;
+        setText('historical-status', 'Verificando ventana DEMO ' + attempt + ' · ' +
+          new Date(candidate.from).toISOString().slice(0, 10) + ' a ' +
+          new Date(candidate.until).toISOString().slice(0, 10) + ' UTC');
+        return;
+      }
       if (data.progress) {
         const { downloaded, total } = data.progress;
         setText('historical-status', downloaded === total ? 'Evaluando tramos y verificando el historial…' :
@@ -369,7 +386,8 @@ function runHistory(laboratory, structural = false) {
         get('lab-side').disabled = structural;
         get('lab-panel').hidden = false;
         renderLab();
-        finishHistory(label(symbol) + (structural ? ' · Investigación 15m y 1h · ' : ' · Laboratorio DEMO · ') +
+        finishHistory(label(symbol) + (archiveSearch ? ' · Archivo DEMO · ' :
+          structural ? ' · Investigación 15m y 1h · ' : ' · Laboratorio DEMO · ') +
           labReport.segments[0].evaluated + ' velas evaluadas');
         return;
       }
@@ -391,7 +409,7 @@ function runHistory(laboratory, structural = false) {
       if (!laboratory) rows('historical', [], 8, 'Evaluación sin resultados.');
       finishHistory('No se pudo iniciar la evaluación.');
     };
-    worker.postMessage({ symbol, days: Number(get('days').value), endDate: get('history-end').value, laboratory, structural, priorCutoffDate: get('research-prior').value });
+    worker.postMessage({ symbol, days: Number(get('days').value), endDate: get('history-end').value, laboratory, structural, priorCutoffDate: get('research-prior').value, archiveSearch });
   } catch {
     if (!laboratory) rows('historical', [], 8, 'Evaluación sin resultados.');
     finishHistory('No se pudo iniciar la evaluación.');

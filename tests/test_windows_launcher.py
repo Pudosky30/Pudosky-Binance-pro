@@ -73,7 +73,7 @@ class LocalServerTest(unittest.TestCase):
     def test_monitor_assets_and_mime(self):
         status, _, monitor = self.request("/")
         self.assertEqual(status, 200)
-        self.assertIn(b"<small>V9.3.3</small>", monitor)
+        self.assertIn(b"<small>V9.3.4</small>", monitor)
         self.assertIn(b"<option selected>30</option><option>90</option>", monitor)
         self.assertEqual(self.request("/diagnostico.html?auto=1")[0], 200)
         status, headers, _ = self.request("/src/diagnostic.mjs")
@@ -103,7 +103,7 @@ class LocalServerTest(unittest.TestCase):
         with patch("windows_launcher.PORT", self.server.server_port), patch("windows_launcher.browser_open") as opened:
             with redirect_stdout(io.StringIO()) as output:
                 self.assertEqual(main(["--diagnostico"]), 0)
-            self.assertIn("V9.3.3 de esta carpeta", output.getvalue())
+            self.assertIn("V9.3.4 de esta carpeta", output.getvalue())
             opened.assert_called_once_with(f"http://{HOST}:{self.server.server_port}/diagnostico.html?auto=1")
 
     def test_rejects_old_version_and_other_directory_without_opening_browser(self):
@@ -113,7 +113,7 @@ class LocalServerTest(unittest.TestCase):
 
         for identity in (
             {"app": HEALTH["app"]},
-            {**HEALTH, "version": "9.3.2"},
+            {**HEALTH, "version": "9.3.3"},
             {**HEALTH, "directoryId": "other-installation"},
         ):
             with self.subTest(identity=identity), ThreadingHTTPServer((HOST, 0), OtherLauncher) as occupied:

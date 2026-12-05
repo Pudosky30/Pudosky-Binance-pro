@@ -42,8 +42,9 @@ def intercept_rest(route):
         current = clock() // period * period
         start = int(query["startTime"][0]) if "startTime" in query else current - 120 * period
         end = int(query["endTime"][0]) + 1 if "endTime" in query else current + period
+        limit = int(query.get("limit", ["1000"])[0])
         base = 100 + SYMBOLS.index(symbol) * 20
-        data = [fixture(t, period, base) for t in range(start, min(end, start + 1000 * period), period)]
+        data = [fixture(t, period, base) for t in range(start, min(end, start + limit * period), period)]
     route.fulfill(json=data, headers={"Access-Control-Allow-Origin": "*"})
 
 
@@ -84,7 +85,7 @@ with sync_playwright() as playwright:
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     assert page.goto(URL).status == 200
-    expect(page.locator("header small")).to_have_text("V9.3.3")
+    expect(page.locator("header small")).to_have_text("V9.3.4")
     assert page.locator("#days option").all_text_contents() == ["2", "3", "7", "30", "90"]
     expect(page.locator("#execution")).to_have_text("Ejecución automática desactivada")
     expect(page.locator("#status")).to_have_text("Desconectado")
@@ -190,6 +191,29 @@ with sync_playwright() as playwright:
     assert [part["evaluated"] for part in study["segments"]] == [43200, 21600, 21600]
     assert {model["interval"] for model in study["models"]} == {"15m", "1h"}
     expect(page.locator("#execution")).to_have_text("Ejecución automática desactivada")
+    page.get_by_text("Buscar historial anterior al 5 de septiembre de 2026", exact=True).click()
+    archive_start = int(datetime(2026, 7, 1, tzinfo=timezone.utc).timestamp() * 1000)
+    archive_end = int(datetime(2026, 8, 15, tzinfo=timezone.utc).timestamp() * 1000)
+    previous = {"source": "https://demo-api.binance.com/api/v3/klines", "symbol": "BTCUSDT",
+                "lab": "estructura-demospot-1", "start": archive_start, "end": archive_end, "warmupDays": 5}
+    page.locator("#archive-files").set_input_files({
+        "name": "anterior.json", "mimeType": "application/json", "buffer": json.dumps(previous).encode(),
+    })
+    page.locator("#archive-run").click()
+    expect(page.locator("#historical-status")).to_contain_text("Confirma que incluiste")
+    page.locator("#archive-complete").check()
+    page.locator("#archive-run").click()
+    expect(page.locator("#historical-status")).to_contain_text("Archivo DEMO · 43200 velas", timeout=60000)
+    expect(page.locator("#lab-rows tr")).to_have_count(16)
+    expect(page.locator("#lab-rows")).to_contain_text("Ruptura directa")
+    with page.expect_download() as archive_download:
+        page.locator("#export-lab").click()
+    archive = json.loads(archive_download.value.path().read_text())
+    assert archive["archive"]["selected"]["until"] == archive_start - 5 * 1440 * MINUTE
+    assert len(archive["models"]) == 14
+    assert archive["archive"]["declaredRanges"][0]["source"] == "anterior.json"
+    expect(page.locator("#execution")).to_have_text("Ejecución automática desactivada")
+    page.get_by_text("Buscar historial anterior al 5 de septiembre de 2026", exact=True).click()
     page.set_viewport_size({"width": 390, "height": 844})
     assert page.evaluate("document.documentElement.scrollWidth") <= 390
     assert not errors, errors
@@ -216,7 +240,7 @@ with sync_playwright() as playwright:
     with page.expect_download() as download:
         page.locator("#download").click()
     report = json.loads(download.value.path().read_text())
-    assert report["version"] == "9.3.3"
+    assert report["version"] == "9.3.4"
     assert report["execution"] == "disabled"
     assert report["checks"]["native"]["state"] == "blocked"
     assert report["checks"]["socket"]["state"] == "skipped"

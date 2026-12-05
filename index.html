@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://demo-api.binance.com wss://demo-stream.binance.com; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-  <title>PUDOSKY BINANCE PRO V9.3.3</title>
+  <title>PUDOSKY BINANCE PRO V9.3.4</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./src/app.mjs"></script>
 </head>
 <body>
   <header class="mast">
-    <div><strong class="wordmark">PUDOSKY</strong> <span>BINANCE PRO</span><small>V9.3.3</small></div>
+    <div><strong class="wordmark">PUDOSKY</strong> <span>BINANCE PRO</span><small>V9.3.4</small></div>
     <div class="environment"><span class="dot"></span> BINANCE SPOT DEMO</div>
   </header>
   <main>
@@ -69,6 +69,16 @@
           <button type="button" id="research-run">Investigar 15m y 1h</button>
         </div>
       </div>
+      <details>
+        <summary>Buscar historial anterior al 5 de septiembre de 2026</summary>
+        <div class="fields">
+          <label>Informes DEMO anteriores <input id="archive-files" type="file" accept=".json,application/json" multiple></label>
+          <label>Intervalos adicionales UTC <textarea id="archive-manual" rows="2" placeholder="AAAA-MM-DD,AAAA-MM-DD"></textarea></label>
+          <label><span><input id="archive-complete" type="checkbox"> Incluí todos los periodos usados que conozco</span></label>
+          <button type="button" id="archive-run">Buscar y comparar</button>
+        </div>
+        <p>Selecciona 30 o 90 días. En los intervalos manuales usa una línea por periodo, con el fin excluido. Incluye también las fechas de calentamiento que hayas usado.</p>
+      </details>
       <p id="historical-status" role="status">Selecciona un mercado para evaluar.</p>
       <div class="scroll"><table>
         <thead><tr><th>Tramo</th><th>Estrategia</th><th>Ganadas</th><th>Perdidas</th><th>Empates</th><th>Comisiones</th><th>Neto USDT</th><th>Estado</th></tr></thead>

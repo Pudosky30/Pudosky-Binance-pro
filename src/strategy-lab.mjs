@@ -2,9 +2,10 @@ import { aggregate, classifySignals, FILTERS, indicators, MINUTE, PERIODS, STRAT
 import { COST_STRESS, FEE_RATE, MAX_BARS, measureLongFill, settlement, SLIPPAGE, STAKE, STOP_ATR, TARGET_ATR } from './execution.mjs';
 import { DAY } from './feed.mjs';
 import { candleDigest } from './history-audit.mjs';
+import { ARCHIVE_CUTOFF, unusedGaps } from './historical-windows.mjs';
 import { advanceResearch, createLedger, openTrade, summarize } from './simulation.mjs';
 import { STUDY_CAPITAL, STUDY_CONTEXT, STUDY_INTERVALS, STUDY_RULES, STUDY_WARMUP_DAYS, STRUCTURAL_MODELS,
-  structuralRegime, structuralSignals, structuralWindows } from './structure-study.mjs';
+  ARCHIVE_MODELS, ARCHIVE_RULES, structuralRegime, structuralSignals, structuralWindows } from './structure-study.mjs';
 
 const LAB = 'laboratorio-demospot-1';
 const FRAMES = Object.freeze({ '1m': '5m', '5m': '15m', '15m': '1h' });
@@ -283,16 +284,22 @@ function decisions(windows, models, research) {
   return reports;
 }
 
-export async function runStrategyLab(symbol, { bars, evaluatedFrom, end }, days, { previousCutoff } = {}) {
-  const research = previousCutoff !== undefined;
-  const selectedModels = research ? STRUCTURAL_MODELS : models;
+export async function runStrategyLab(symbol, { bars, evaluatedFrom, end }, days, { previousCutoff, archive } = {}) {
+  const research = previousCutoff !== undefined || archive !== undefined;
+  const selectedModels = archive ? ARCHIVE_MODELS : research ? STRUCTURAL_MODELS : models;
   const warmupDays = research ? STUDY_WARMUP_DAYS : 5;
   validateSeries(bars, '1m');
   if (end - evaluatedFrom !== days * DAY || bars[0]?.openTime !== evaluatedFrom - warmupDays * DAY ||
       bars.at(-1)?.closeTime !== end - 1) {
     throw new Error('Historial DEMO insuficiente para el periodo y el calentamiento requeridos');
   }
-  const definitions = research ? structuralWindows(evaluatedFrom, end, days, previousCutoff) :
+  if (archive && (archive.cutoff !== ARCHIVE_CUTOFF || archive.selected?.from !== evaluatedFrom ||
+      archive.selected?.until !== end || archive.selected?.warmupFrom !== bars[0].openTime ||
+      !archive.declaredRanges?.length || !unusedGaps(archive.declaredRanges, archive.firstOpen).some(gap =>
+        gap.from <= bars[0].openTime && gap.until >= end))) {
+    throw new Error('La evaluación de archivo no coincide con una ventana DEMO libre antes del corte');
+  }
+  const definitions = research ? structuralWindows(evaluatedFrom, end, days, archive ? evaluatedFrom : previousCutoff) :
     labWindows(evaluatedFrom, end, days);
   const windows = definitions.map(window => makeWindow(window, selectedModels, research));
   const calculate = closedVectors(bars, research);
@@ -307,7 +314,8 @@ export async function runStrategyLab(symbol, { bars, evaluatedFrom, end }, days,
     if (research) {
       for (const interval of STUDY_INTERVALS) {
         if (!changed.has(interval)) continue;
-        for (const signal of structuralSignals(current[interval], context, interval, condition, bar.openTime)) {
+        for (const signal of structuralSignals(current[interval], context, interval, condition, bar.openTime,
+          archive ? prior[interval] : undefined)) {
           signals.set(interval + ':' + signal.strategy + ':1', signal);
         }
       }
@@ -330,11 +338,13 @@ export async function runStrategyLab(symbol, { bars, evaluatedFrom, end }, days,
     }
   }
   const segments = windows.map(window => results(window, selectedModels));
-  return { schema: 1, lab: research ? 'estructura-demospot-1' : LAB, source: 'https://demo-api.binance.com/api/v3/klines', symbol, days,
+  return { schema: 1, lab: archive ? 'archivo-demospot-1' : research ? 'estructura-demospot-1' : LAB,
+    source: 'https://demo-api.binance.com/api/v3/klines', symbol, days,
     start: evaluatedFrom, end, inputSha256: await candleDigest(bars), rules: RULES, originalFilters: FILTERS,
     model: { stake: STAKE, feeRate: FEE_RATE, slippage: SLIPPAGE, stopATR: STOP_ATR,
       targetATR: TARGET_ATR, maxSignalBars: MAX_BARS, researchLossPause: false, liveLossPause: 3 },
     ...(research ? { previousCutoff, warmupDays, structuralRules: STUDY_RULES, stress: COST_STRESS,
       capital: STUDY_CAPITAL, stressUsesSameReferenceFills: true } : {}),
+    ...(archive ? { archive, archiveRules: ARCHIVE_RULES } : {}),
     models: selectedModels, segments, decisions: decisions(segments, selectedModels, research), tuned: false };
 }

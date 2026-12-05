@@ -262,6 +262,13 @@ export class DemoFeed {
 export const HISTORY_DAYS = Object.freeze([2, 3, 7, 30, 90]);
 export const DAY = 1440 * MINUTE;
 
+export class HistoryCoverageError extends Error {
+  constructor(missingAt) {
+    super('Binance DEMO no entregó historial continuo para todo el periodo solicitado (huecos de cobertura)');
+    this.missingAt = missingAt;
+  }
+}
+
 export async function historicalDemo(symbol, days, {
   endDate, onProgress, signal, request = demoGet, warmupDays = days >= 30 ? 5 : 0, earliestEvaluation,
 } = {}) {
@@ -289,10 +296,15 @@ export async function historicalDemo(symbol, days, {
       symbol, interval: '1m', startTime: cursor, endTime: end - 1, limit: 1000,
     }, signal);
     const page = rows.map(row => candle(row, '1m'));
-    if (!page.length || page.length > 1000 || page[0].openTime !== cursor || page.at(-1).closeTime >= end) {
-      throw new Error('Binance DEMO no entregó historial continuo para todo el periodo solicitado');
+    if (!page.length || page[0].openTime > cursor) throw new HistoryCoverageError(cursor);
+    if (page.length > 1000 || page[0].openTime < cursor || page.at(-1).closeTime >= end) {
+      throw new Error('Binance DEMO devolvió velas fuera del rango solicitado');
     }
-    validateSeries(page, '1m');
+    for (let index = 1; index < page.length; index++) {
+      const expected = page[index - 1].openTime + MINUTE;
+      if (page[index].openTime > expected) throw new HistoryCoverageError(expected);
+      if (page[index].openTime < expected) throw new Error('Historial con duplicados o velas fuera de orden');
+    }
     bars.push(...page);
     cursor = page.at(-1).closeTime + 1;
     onProgress?.(bars.length, (end - start) / MINUTE);
