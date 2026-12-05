@@ -60,26 +60,27 @@ test('coste de equilibrio y estrés, capital fijo y excursión sin la vela de sa
 
   const ledger = createLedger();
   function schedule(time, target, cash) {
-    openTrade(ledger, SYMBOL, { time, side: 1, atr: 1, strategy: 'support', plan: { stop: 98, target } });
+    openTrade(ledger, SYMBOL, { time, side: 1, atr: 1, strategy: 'support',
+      plan: { stop: 98, target, confirmationPrice: 99.9 } });
     advanceResearch(ledger, SYMBOL, { openTime: time + MINUTE, closeTime: time + 2 * MINUTE - 1,
       open: 100, low: 99, high: 100.1, close: 100 }, cash);
   }
   schedule(CUT, 102, STAKE);
   assert.equal(ledger.capitalRejected, 1);
   schedule(CUT + 2 * MINUTE, 100.27, STUDY_CAPITAL);
-  assert.equal(ledger.lastRejected.reason, 'costes');
+  assert.equal(ledger.lastRejected.reason, 'beneficio/riesgo neto inferior a 2:1');
   assert.equal(ledger.entries, 0);
 
   const committed = STAKE * (1 + FEE_RATE);
-  schedule(CUT + 4 * MINUTE, 102, committed);
+  schedule(CUT + 4 * MINUTE, 105, committed);
   assert.equal(ledger.entries, 1);
   const exit = advanceResearch(ledger, SYMBOL, { openTime: CUT + 6 * MINUTE, closeTime: CUT + 7 * MINUTE - 1,
     open: 100, low: 99, high: 180, close: 150 }, 0);
   closeTo(exit.quantity * exit.entry, STAKE);
-  closeTo(exit.exit, 102);
-  closeTo(exit.fee, .01 + exit.quantity * 102 * FEE_RATE);
+  closeTo(exit.exit, 105);
+  closeTo(exit.fee, .01 + exit.quantity * 105 * FEE_RATE);
   closeTo(exit.referenceGross - exit.slippageCost - exit.fee, exit.net);
-  closeTo(exit.stressNet, settlement(100 * (1 + COST_STRESS.slippage), 102, 1, COST_STRESS.feeRate).net);
+  closeTo(exit.stressNet, settlement(100 * (1 + COST_STRESS.slippage), 105, 1, COST_STRESS.feeRate).net);
   assert.ok(exit.stressNet < exit.net);
   assert.equal(exit.excursionBars, 1);
   closeTo(exit.mfeNet, settlement(exit.entry, 100.1 * (1 - .0002), 1).net);

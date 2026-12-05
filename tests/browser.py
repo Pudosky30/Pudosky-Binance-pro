@@ -40,9 +40,9 @@ def intercept_rest(route):
         symbol = query["symbol"][0]
         period = PERIODS[query["interval"][0]]
         current = clock() // period * period
-        start = int(query["startTime"][0]) if "startTime" in query else current - 120 * period
-        end = int(query["endTime"][0]) + 1 if "endTime" in query else current + period
         limit = int(query.get("limit", ["1000"])[0])
+        start = int(query["startTime"][0]) if "startTime" in query else current - (limit - 1) * period
+        end = int(query["endTime"][0]) + 1 if "endTime" in query else current + period
         base = 100 + SYMBOLS.index(symbol) * 20
         data = [fixture(t, period, base) for t in range(start, min(end, start + limit * period), period)]
     route.fulfill(json=data, headers={"Access-Control-Allow-Origin": "*"})
@@ -85,7 +85,7 @@ with sync_playwright() as playwright:
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     assert page.goto(URL).status == 200
-    expect(page.locator("header small")).to_have_text("V9.3.4")
+    expect(page.locator("header small")).to_have_text("V9.3.5")
     assert page.locator("#days option").all_text_contents() == ["2", "3", "7", "30", "90"]
     expect(page.locator("#execution")).to_have_text("Ejecución automática desactivada")
     expect(page.locator("#status")).to_have_text("Desconectado")
@@ -93,6 +93,13 @@ with sync_playwright() as playwright:
     page.locator("#connect").click()
     expect(page.locator("#quality")).to_have_text("4 intervalos verificados")
     expect(page.locator("#price")).to_contain_text("USDT")
+    expect(page.locator("#entry-decision")).to_contain_text("4h")
+    with page.expect_download() as live_download:
+        page.locator("#export-live-candles").click()
+    live = json.loads(live_download.value.path().read_text())
+    assert not live["automatic"] and live["records"]
+    assert len(live["records"][-1]["candles"]["1h"]) >= 480
+    assert live["records"][-1]["candles"]["1h"][0]["transport"] == "rest"
     previous = page.locator("#price").inner_text()
     stream_updates(sockets[-1], bump=1)
     expect(page.locator("#price")).not_to_have_text(previous)
@@ -132,6 +139,7 @@ with sync_playwright() as playwright:
     assert len(export.splitlines()) == 1
     expect(page.locator("#quality")).to_have_text("Sin verificar", timeout=12000)
     expect(page.locator("#price")).to_have_text("—")
+    expect(page.locator("#entry-decision")).to_contain_text("datos sin verificar o atrasados")
     stream_updates(sockets[-1], bump=2)
     expect(page.locator("#quality")).to_have_text("4 intervalos verificados")
     page.locator("#emergency").click()
@@ -209,9 +217,18 @@ with sync_playwright() as playwright:
     with page.expect_download() as archive_download:
         page.locator("#export-lab").click()
     archive = json.loads(archive_download.value.path().read_text())
-    assert archive["archive"]["selected"]["until"] == archive_start - 5 * 1440 * MINUTE
+    audited_from = int(datetime(2026, 5, 14, tzinfo=timezone.utc).timestamp() * 1000)
+    assert archive["archive"]["selected"]["until"] == audited_from
     assert len(archive["models"]) == 14
     assert archive["archive"]["declaredRanges"][0]["source"] == "anterior.json"
+    assert archive["minimumNetRewardRisk"] == 2
+    with page.expect_download() as candles_download:
+        page.locator("#export-candles").click()
+    candles = json.loads(candles_download.value.path().read_text())
+    assert candles["inputSha256"] == archive["inputSha256"]
+    assert candles["rows"][0][0] == candles["warmupFrom"]
+    assert len(candles["rows"]) == 50 * 1440
+    expect(page.locator("#horizon-panel")).to_be_visible()
     expect(page.locator("#execution")).to_have_text("Ejecución automática desactivada")
     page.get_by_text("Buscar historial anterior al 5 de septiembre de 2026", exact=True).click()
     page.set_viewport_size({"width": 390, "height": 844})
@@ -240,7 +257,7 @@ with sync_playwright() as playwright:
     with page.expect_download() as download:
         page.locator("#download").click()
     report = json.loads(download.value.path().read_text())
-    assert report["version"] == "9.3.4"
+    assert report["version"] == "9.3.5"
     assert report["execution"] == "disabled"
     assert report["checks"]["native"]["state"] == "blocked"
     assert report["checks"]["socket"]["state"] == "skipped"

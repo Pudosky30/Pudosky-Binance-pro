@@ -140,7 +140,7 @@ export function classifySignals(frames) {
   return { frames, signals, rejected };
 }
 
-export function aggregate(bars, interval) {
+export function aggregate(bars, interval, sourcePeriod = MINUTE) {
   const period = typeof interval === 'number' ? interval : PERIODS[interval];
   const result = [];
   for (let index = 0; index < bars.length;) {
@@ -149,7 +149,7 @@ export function aggregate(bars, interval) {
       index++;
       continue;
     }
-    const count = period / MINUTE;
+    const count = period / sourcePeriod;
     const group = bars.slice(index, index + count);
     if (group.length < count) break;
     const first = group[0];

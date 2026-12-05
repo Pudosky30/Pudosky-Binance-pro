@@ -1,9 +1,9 @@
 import { aggregate, classifySignals, FILTERS, indicators, MINUTE, PERIODS, STRATEGIES, validateSeries } from './analysis.mjs';
-import { COST_STRESS, FEE_RATE, MAX_BARS, measureLongFill, settlement, SLIPPAGE, STAKE, STOP_ATR, TARGET_ATR } from './execution.mjs';
+import { COST_STRESS, FEE_RATE, MAX_BARS, MIN_NET_REWARD_RISK, measureLongFill, settlement, SLIPPAGE, STAKE, STOP_ATR, TARGET_ATR } from './execution.mjs';
 import { DAY } from './feed.mjs';
 import { candleDigest } from './history-audit.mjs';
 import { ARCHIVE_CUTOFF, unusedGaps } from './historical-windows.mjs';
-import { advanceResearch, createLedger, openTrade, summarize } from './simulation.mjs';
+import { advanceResearch, createLedger, exitForBar, openTrade, summarize } from './simulation.mjs';
 import { STUDY_CAPITAL, STUDY_CONTEXT, STUDY_INTERVALS, STUDY_RULES, STUDY_WARMUP_DAYS, STRUCTURAL_MODELS,
   ARCHIVE_MODELS, ARCHIVE_RULES, structuralRegime, structuralSignals, structuralWindows } from './structure-study.mjs';
 
@@ -206,7 +206,33 @@ function structuralQuality(trades) {
     meanMaeNet: excursionTrades ? mae / excursionTrades : null, exits };
 }
 
-function results(window, models) {
+export function compareHorizons(trades, bars, until) {
+  const start = bars[0].openTime;
+  const paired = [];
+  for (const trade of trades) {
+    if (trade.openTime + 240 * MINUTE > until) continue;
+    const first = (trade.openTime - start) / MINUTE;
+    const compare = minutes => {
+      for (let index = first; index < first + minutes; index++) {
+        const bar = bars[index];
+        const fill = exitForBar(trade, bar, minutes);
+        if (fill) return { closed: bar.closeTime, ...fill,
+          ...settlement(trade.entry, fill.exit, trade.side),
+          ...measureLongFill(trade, fill.exitReference, fill.exit, !fill.limit) };
+      }
+    };
+    paired.push({ entry: trade.openTime, entryPrice: trade.entry, stop: trade.stop, target: trade.target,
+      '1h': compare(60), '4h': compare(240) });
+  }
+  const totals = key => ({
+    net: paired.reduce((sum, pair) => sum + pair[key].net, 0),
+    stressedNet: paired.reduce((sum, pair) => sum + pair[key].stressNet, 0),
+  });
+  return { count: paired.length, excludedAtCutoff: trades.length - paired.length,
+    '1h': totals('1h'), '4h': totals('4h'), paired };
+}
+
+function results(window, models, bars) {
   const { id, from, until, capital, research, evaluated, hold, holdDays, states, regimeMinutes } = window;
   const describe = trades => ({ ...metrics(trades, capital), ...(research ? structuralQuality(trades) : {}) });
   const runs = Object.fromEntries(models.map(model => {
@@ -218,7 +244,8 @@ function results(window, models) {
     maxDrawdown: state.maxDrawdown, maxDrawdownPct: state.maxDrawdownPct, dailyNet: state.days,
     opportunities: state.opportunities, occupied: state.occupied, rejectedAtEntry: state.ledger.entryRejected,
     ...(research ? { rejectedForCapital: state.ledger.capitalRejected ?? 0, minFreeCash: state.minCash,
-      maxCommitted: state.maxCommitted, endingCash: capital + state.netClosed, rejected: state.rejected } : {}),
+      maxCommitted: state.maxCommitted, endingCash: capital + state.netClosed, rejected: state.rejected,
+      horizons: compareHorizons(trades, bars, until) } : {}),
     trades }];
   }));
   return { id, from, until, evaluated, ...(research ? { regimeMinutes } : {}), benchmarks: {
@@ -337,14 +364,17 @@ export async function runStrategyLab(symbol, { bars, evaluatedFrom, end }, days,
       if (bar.openTime >= window.from && bar.openTime < window.until) researchStep(window, symbol, bar, signals, selectedModels, condition);
     }
   }
-  const segments = windows.map(window => results(window, selectedModels));
+  const segments = windows.map(window => results(window, selectedModels, bars));
   return { schema: 1, lab: archive ? 'archivo-demospot-1' : research ? 'estructura-demospot-1' : LAB,
     source: 'https://demo-api.binance.com/api/v3/klines', symbol, days,
     start: evaluatedFrom, end, inputSha256: await candleDigest(bars), rules: RULES, originalFilters: FILTERS,
     model: { stake: STAKE, feeRate: FEE_RATE, slippage: SLIPPAGE, stopATR: STOP_ATR,
       targetATR: TARGET_ATR, maxSignalBars: MAX_BARS, researchLossPause: false, liveLossPause: 3 },
     ...(research ? { previousCutoff, warmupDays, structuralRules: STUDY_RULES, stress: COST_STRESS,
-      capital: STUDY_CAPITAL, stressUsesSameReferenceFills: true } : {}),
+      capital: STUDY_CAPITAL, minimumNetRewardRisk: MIN_NET_REWARD_RISK, stressUsesSameReferenceFills: true,
+      horizonProtocol: 'Mismas entradas y costes, stops y objetivos fijos, 60 o 240 minutos; sin cartera contrafactual.',
+      validationEvidence: archive ? 'Ventana excluida de los informes anteriores declarados' :
+        'Inicio igual o posterior al corte anterior declarado por el usuario' } : {}),
     ...(archive ? { archive, archiveRules: ARCHIVE_RULES } : {}),
     models: selectedModels, segments, decisions: decisions(segments, selectedModels, research), tuned: false };
 }

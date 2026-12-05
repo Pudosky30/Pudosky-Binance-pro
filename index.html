@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://demo-api.binance.com wss://demo-stream.binance.com; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-  <title>PUDOSKY BINANCE PRO V9.3.4</title>
+  <title>PUDOSKY BINANCE PRO V9.3.5</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./src/app.mjs"></script>
 </head>
 <body>
   <header class="mast">
-    <div><strong class="wordmark">PUDOSKY</strong> <span>BINANCE PRO</span><small>V9.3.4</small></div>
+    <div><strong class="wordmark">PUDOSKY</strong> <span>BINANCE PRO</span><small>V9.3.5</small></div>
     <div class="environment"><span class="dot"></span> BINANCE SPOT DEMO</div>
   </header>
   <main>
@@ -43,6 +43,8 @@
     <div class="grid">
       <section class="panel">
         <h2>Señales al cierre</h2>
+        <p id="entry-decision" role="status"></p>
+        <button type="button" id="export-live-candles" disabled>Exportar velas y decisiones en vivo</button>
         <div id="signals" class="signal-list">Sin señales verificadas.</div>
         <h3>Alerta anticipada</h3>
         <p id="early" role="status">Esperando datos verificados.</p>
@@ -80,6 +82,7 @@
         <p>Selecciona 30 o 90 días. En los intervalos manuales usa una línea por periodo, con el fin excluido. Incluye también las fechas de calentamiento que hayas usado.</p>
       </details>
       <p id="historical-status" role="status">Selecciona un mercado para evaluar.</p>
+      <button type="button" id="export-candles" disabled>Descargar velas originales del estudio</button>
       <div class="scroll"><table>
         <thead><tr><th>Tramo</th><th>Estrategia</th><th>Ganadas</th><th>Perdidas</th><th>Empates</th><th>Comisiones</th><th>Neto USDT</th><th>Estado</th></tr></thead>
         <tbody id="historical"></tbody>
@@ -109,6 +112,14 @@
         <thead><tr><th>Estrategia</th><th>Marco</th><th>Operaciones</th><th>Neto USDT</th><th>Rentabilidad</th><th>Comisiones</th><th id="lab-slippage" hidden>Deslizamiento USDT</th><th id="lab-stress" hidden>Neto con costes elevados</th><th>Caída máx. USDT</th><th>Factor de beneficio</th><th>Efectividad</th><th>Dictamen</th></tr></thead>
         <tbody id="lab-rows"></tbody>
       </table></div>
+      <details id="horizon-panel" hidden>
+        <summary>Comparar cierres máximos de 1h y 4h</summary>
+        <p>Mismas entradas, stops, objetivos y costes en cada par. El cálculo es por entrada.</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Estrategia</th><th>Marco</th><th>Pares</th><th>Excluidas por corte</th><th>Neto 1h</th><th>Neto 4h</th></tr></thead>
+          <tbody id="horizon-rows"></tbody>
+        </table></div>
+      </details>
     </section>
     <section class="panel" aria-labelledby="ledger-title">
       <div class="chart-header"><div><h2 id="ledger-title">Registro de simulación</h2><p id="totals"></p></div><button type="button" id="export">Exportar CSV</button></div>

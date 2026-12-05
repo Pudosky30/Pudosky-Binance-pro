@@ -1,7 +1,9 @@
 import { analyze, MINUTE, PERIODS, SYMBOLS, STRATEGIES } from './analysis.mjs';
 import { DemoFeed } from './feed.mjs';
-import { advance, createLedger, EMERGENCY_KEY, openTrade, STAKE, summarize } from './simulation.mjs';
+import { createLedger, EMERGENCY_KEY, STAKE, summarize } from './simulation.mjs';
 import { drawChart } from './chart.mjs';
+import { aligned, assessLive, livePlans } from './live-decisions.mjs';
+import { ARCHIVE_MODELS } from './structure-study.mjs';
 
 const get = id => document.getElementById(id);
 const label = symbol => symbol.replace('USDT', '/USDT');
@@ -18,9 +20,11 @@ let audio, worker, frameRequest;
 let historicalTrades = [];
 let historicalReport;
 let labReport;
+let historicalCandles;
 const alerted = new Map();
 const analysisCache = {};
-const processed = {};
+const decisions = new Map();
+const liveModels = Object.fromEntries(ARCHIVE_MODELS.map(model => [model.strategy, model.name]));
 
 try {
   emergency = localStorage.getItem(EMERGENCY_KEY) === '1';
@@ -38,8 +42,6 @@ for (const symbol of SYMBOLS) get('symbol').add(new Option(label(symbol), symbol
 for (const interval of Object.keys(PERIODS)) get('interval').add(new Option(interval, interval));
 const feed = new DemoFeed({ onChange: schedule, onClose: update => {
   delete analysisCache[update.symbol];
-  if (!EXECUTION_AUTHORIZED || emergency || !storageAvailable || !navigator.locks) return;
-  void simulate(update.symbol);
 } });
 
 function seriesFor(symbol) {
@@ -47,35 +49,38 @@ function seriesFor(symbol) {
   return Object.fromEntries(Object.entries(slots).map(([interval, slot]) => [interval, slot.closed]));
 }
 
-function aligned(series) {
-  const close = series['1m'].at(-1)?.closeTime + 1;
-  return Object.entries(series).every(([interval, bars]) =>
-    bars.at(-1)?.closeTime + 1 === Math.floor(close / PERIODS[interval]) * PERIODS[interval]);
-}
-
-async function simulate(symbol) {
-  try {
-    await navigator.locks.request(LEDGER_KEY, () => {
-      if (emergency || localStorage.getItem(EMERGENCY_KEY) === '1' || !feed.healthy(symbol)) return;
-      const series = seriesFor(symbol);
-      if (!aligned(series)) return;
-      const bar = series['1m'].at(-1);
-      if ((processed[symbol] ?? -1) >= bar.openTime) return;
-      const saved = localStorage.getItem(LEDGER_KEY);
-      const next = saved ? JSON.parse(saved) : createLedger();
-      advance(next, symbol, bar);
-      const result = analyze(series);
-      const signal = result?.signals.find(candidate => candidate.large) ?? result?.signals[0];
-      if (signal) openTrade(next, symbol, signal);
-      localStorage.setItem(LEDGER_KEY, JSON.stringify(next));
-      processed[symbol] = bar.openTime;
-      ledger = next;
-      renderLedger();
-    });
-  } catch {
-    storageAvailable = false;
-    schedule();
+function assessMarket(symbol, series) {
+  const minute = series['1m'].at(-1);
+  const key = minute?.closeTime;
+  const sessions = decisions.get(symbol) ?? [];
+  if (!decisions.has(symbol)) decisions.set(symbol, sessions);
+  let record = sessions.at(-1);
+  if (record?.key !== key || record?.session !== feed.session) {
+    const assessment = livePlans(series);
+    if (!assessment) return 'Esperando cierres sincronizados y contexto de 4h.';
+    record = { key, session: feed.session, regime: assessment.regime,
+      previousRegime: assessment.previousRegime, plans: assessment.plans,
+      candles: Object.fromEntries(Object.entries(series).map(([interval, bars]) =>
+        [interval, bars.map(bar => bar.original)])), reviews: [] };
+    sessions.push(record);
+    if (sessions.length > 5) sessions.shift();
   }
+  const context = record.previousRegime && record.previousRegime !== record.regime ?
+    '4h · cambio de ' + record.previousRegime + ' a ' + record.regime : 'Contexto ' + record.regime + ' de 4h';
+  if (!record.plans.length) return context + ' · sin plan confirmado en este cierre.';
+  const quote = feed.entryQuote(symbol);
+  const risk = emergency || Boolean(ledger.halt) || !storageAvailable;
+  const reviews = record.plans.map(plan => ({
+    strategy: plan.strategy, interval: plan.interval, ...assessLive(plan, quote, risk),
+  }));
+  const last = record.reviews.at(-1);
+  if (!last || last.quote?.eventTime !== quote?.eventTime || last.riskBlocked !== risk) {
+    record.reviews.push({ quote, riskBlocked: risk, reviews });
+    if (record.reviews.length > 40) record.reviews.shift();
+  }
+  return context + ' | ' + reviews.map(item => liveModels[item.strategy] + ' ' + item.interval + ' · ' +
+    (item.allowed ? fmt(item.prices.netRewardRisk) + ':1 neto · stop ' + fmt(item.prices.stop) +
+      ' · objetivo ' + fmt(item.prices.target) + ' · apto para estudio' : item.reason)).join(' | ');
 }
 
 function schedule() {
@@ -95,7 +100,8 @@ function resultFor(symbol) {
   const series = seriesFor(symbol);
   const key = Object.values(series).map(bars => bars.at(-1)?.openTime).join('/');
   if (analysisCache[symbol]?.key !== key || analysisCache[symbol]?.series !== series['1m']) {
-    analysisCache[symbol] = { key, series: series['1m'], result: aligned(series) ? analyze(series) : null };
+    const indicatorWindows = Object.fromEntries(Object.entries(series).map(([interval, bars]) => [interval, bars.slice(-120)]));
+    analysisCache[symbol] = { key, series: series['1m'], result: aligned(series) ? analyze(indicatorWindows) : null };
   }
   return analysisCache[symbol].result;
 }
@@ -147,6 +153,9 @@ function render() {
   setText('pair', label(symbol));
   setText('price', healthy && current ? fmt(current.close) + ' USDT' : '—');
   setText('quality', healthy ? '4 intervalos verificados' : 'Sin verificar');
+  setText('entry-decision', emergency ? 'Parada de emergencia activa.' :
+    healthy ? assessMarket(symbol, seriesFor(symbol)) : 'Entrada bloqueada · datos sin verificar o atrasados.');
+  get('export-live-candles').disabled = !decisions.get(symbol)?.length;
   setText('delay', latency ? latency.delay + ' ms' : '—');
   setText('rtt', latency ? latency.rtt + ' ms' : '—');
   const now = feed.session?.clock?.now();
@@ -271,6 +280,18 @@ function downloadFile(content, type, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+get('export-live-candles').onclick = () => {
+  const symbol = get('symbol').value;
+  const records = (decisions.get(symbol) ?? []).map(({ session, ...record }) => record);
+  downloadFile(JSON.stringify({ schema: 1, source: 'Binance Spot DEMO', symbol, automatic: EXECUTION_AUTHORIZED,
+    statusAtExport: get('entry-decision').textContent, records }),
+    'application/json', 'pudosky-decisiones-vivo-demo.json');
+};
+
+get('export-candles').onclick = () => {
+  if (historicalCandles) downloadFile(JSON.stringify(historicalCandles), 'application/json', 'pudosky-velas-originales-demo.json');
+};
+
 get('export').onclick = () => exportTrades(ledger.trades, 'pudosky-v93-simulacion.csv');
 get('export-history').onclick = () => exportTrades(historicalTrades, 'pudosky-v93-evaluacion.csv');
 get('export-audit').onclick = () =>
@@ -309,6 +330,12 @@ function renderLab() {
     }
   }
   rows('lab-rows', comparison, structural ? 12 : 10, 'Sin resultados para esta selección.');
+  get('horizon-panel').hidden = !structural;
+  if (structural) rows('horizon-rows', labReport.models.map(model => {
+    const pair = segment.runs[model.key].horizons;
+    return [model.name, model.interval, pair.count, pair.excludedAtCutoff,
+      pair.count ? fmt(pair['1h'].net) : '—', pair.count ? fmt(pair['4h'].net) : '—'];
+  }), 6, 'Sin entradas comparables.');
 }
 
 for (const id of ['lab-segment', 'lab-side', 'lab-regime']) get(id).onchange = renderLab;
@@ -343,6 +370,8 @@ function runHistory(laboratory, structural = false, archiveSearch) {
   get('lab-run').disabled = true;
   get('research-run').disabled = true;
   get('archive-run').disabled = true;
+  get('export-candles').disabled = true;
+  historicalCandles = null;
   if (laboratory) {
     get('lab-panel').hidden = true;
     labReport = null;
@@ -374,6 +403,8 @@ function runHistory(laboratory, structural = false, archiveSearch) {
         finishHistory(data.error);
         return;
       }
+      historicalCandles = data.candles;
+      get('export-candles').disabled = !historicalCandles;
       if (data.labReport) {
         labReport = data.labReport;
         get('lab-segment').replaceChildren(...labReport.segments.map((part, index) => new Option(part.id, index)));

@@ -3,9 +3,10 @@ import { candle, validateSeries, MINUTE, PERIODS, SYMBOLS, WARMUP } from './anal
 const REST = 'https://demo-api.binance.com';
 const STREAM = 'wss://demo-stream.binance.com';
 export const DEMO_STREAM_PROBE = STREAM + '/ws/btcusdt@kline_1m';
-const MAX_DELAY = 8_000;
+export const MAX_DELAY = 8_000;
 const MAX_SILENCE = 15_000;
 const HISTORY = 120;
+const contextHistory = interval => interval === '1h' ? 4 * HISTORY + 3 : HISTORY;
 
 export async function demoGet(path, params = {}, signal) {
   if (path !== '/api/v3/time' && path !== '/api/v3/klines') throw new Error('Ruta DEMO no habilitada');
@@ -47,6 +48,7 @@ export function parseKline(message, now) {
     throw new Error('Canal WebSocket incoherente');
   }
   const bar = candle([k.t, k.o, k.h, k.l, k.c, k.v, k.T], k.i);
+  bar.original = { transport: 'websocket', data: message };
   return { symbol: data.s, interval: k.i, eventTime: data.E, final: k.x, bar };
 }
 
@@ -66,7 +68,7 @@ export function applyKline(slot, update) {
   slot.eventTime = eventTime;
   if (final) {
     slot.closed.push(bar);
-    if (slot.closed.length > HISTORY) slot.closed.shift();
+    if (slot.closed.length > (slot.limit ?? HISTORY)) slot.closed.shift();
     slot.live = null;
   } else {
     slot.live = bar;
@@ -77,7 +79,7 @@ export function applyKline(slot, update) {
 function emptySlots() {
   return Object.fromEntries(SYMBOLS.map(symbol => [
     symbol, Object.fromEntries(Object.keys(PERIODS).map(interval => [
-      interval, { closed: [], live: null, eventTime: -1 },
+      interval, { closed: [], live: null, eventTime: -1, limit: contextHistory(interval) },
     ])),
   ]));
 }
@@ -167,8 +169,10 @@ export class DemoFeed {
       // Limit fetch concurrency and retain arriving socket updates until the baseline is complete.
       for (let index = 0; index < pairs.length; index += 4) {
         await Promise.all(pairs.slice(index, index + 4).map(async ([symbol, interval]) => {
-          const rows = await this.request('/api/v3/klines', { symbol, interval, limit: HISTORY + 1 }, signal);
-          const closed = rows.map(row => candle(row, interval)).filter(bar => bar.closeTime < cutoff).slice(-HISTORY);
+          const limit = contextHistory(interval);
+          const rows = await this.request('/api/v3/klines', { symbol, interval, limit: limit + 1 }, signal);
+          const closed = rows.map(row => ({ ...candle(row, interval), original: { transport: 'rest', data: row } }))
+            .filter(bar => bar.closeTime < cutoff).slice(-limit);
           validateSeries(closed, interval);
           if (closed.length < WARMUP || cutoff - closed.at(-1).closeTime > PERIODS[interval] + MAX_DELAY) {
             throw new Error('Historial DEMO incompleto o atrasado');
@@ -257,6 +261,16 @@ export class DemoFeed {
     const { clock } = this.session;
     return { delay: Math.max(0, Math.round(clock.now() - slot.eventTime)), rtt: Math.round(clock.rtt) };
   }
+
+  entryQuote(symbol) {
+    const session = this.session;
+    if (!session?.ready || !this.healthy(symbol)) return null;
+    const { live, eventTime } = this.slots[symbol]['1m'];
+    const now = session.clock.now();
+    if (!live || live.openTime > now || now > live.closeTime || eventTime < live.openTime ||
+        now - eventTime > MAX_DELAY || eventTime - now > 2_000) return null;
+    return { price: live.close, openTime: live.openTime, eventTime, checkedAt: now, original: live.original };
+  }
 }
 
 export const HISTORY_DAYS = Object.freeze([2, 3, 7, 30, 90]);
@@ -270,7 +284,7 @@ export class HistoryCoverageError extends Error {
 }
 
 export async function historicalDemo(symbol, days, {
-  endDate, onProgress, signal, request = demoGet, warmupDays = days >= 30 ? 5 : 0, earliestEvaluation,
+  endDate, onProgress, signal, request = demoGet, warmupDays = days >= 30 ? 5 : 0, earliestEvaluation, retainOriginal = false,
 } = {}) {
   if (!SYMBOLS.includes(symbol) || !HISTORY_DAYS.includes(days)) {
     throw new Error('Selecciona un periodo DEMO de 2, 3, 7, 30 o 90 días');
@@ -290,6 +304,7 @@ export async function historicalDemo(symbol, days, {
   const start = evaluatedFrom - warmupDays * DAY;
   if (start < 0) throw new Error('Fecha de corte demasiado antigua para este periodo');
   const bars = [];
+  const originalRows = retainOriginal ? [] : null;
   let cursor = start;
   while (cursor < end) {
     const rows = await request('/api/v3/klines', {
@@ -306,8 +321,9 @@ export async function historicalDemo(symbol, days, {
       if (page[index].openTime < expected) throw new Error('Historial con duplicados o velas fuera de orden');
     }
     bars.push(...page);
+    originalRows?.push(...rows);
     cursor = page.at(-1).closeTime + 1;
     onProgress?.(bars.length, (end - start) / MINUTE);
   }
-  return { bars, evaluatedFrom, end };
+  return { bars, evaluatedFrom, end, ...(originalRows ? { originalRows } : {}) };
 }

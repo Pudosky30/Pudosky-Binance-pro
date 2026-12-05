@@ -88,6 +88,7 @@ export async function findHistoricalArchive(symbol, days, records, {
       try {
         const history = await historicalDemo(symbol, days, {
           endDate: new Date(until).toISOString().slice(0, 10), warmupDays: STUDY_WARMUP_DAYS, signal, request,
+          retainOriginal: true,
           onProgress: (downloaded, total) => onProgress?.({ downloaded, total }),
         });
         return { history, archive: { cutoff: ARCHIVE_CUTOFF, scanStart: LOOKUP_FROM, firstOpen,

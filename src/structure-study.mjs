@@ -79,10 +79,22 @@ export function structuralSignals(frame, context, interval, regime, time, archiv
   const obstacle = barriers.length ? Math.min(...barriers) : Infinity;
   const target = Math.min(cap, obstacle);
   return Object.entries(confirmed).filter(([, accepted]) => accepted).map(([strategy]) => {
-    const stop = Math.min((strategy === 'support' ? support : last.low) - rule.stopBufferATR * atr,
+    const anchor = {
+      support, reversal: last.low, pullback: last.low,
+      breakout: resistance, retest: archivePrior?.resistance, trend: last.low, volume: last.low,
+    }[strategy];
+    const confirmationPrice = {
+      support: support + rule.reclaimATR * atr, reversal: support + rule.reclaimATR * atr,
+      pullback: priorFast + rule.reclaimATR * atr, breakout: resistance + ARCHIVE_RULES.breakoutATR * atr,
+      retest: archivePrior?.resistance + rule.reclaimATR * atr, trend: frame.fast,
+      volume: Math.max(previous.close, last.open + ARCHIVE_RULES.impulseBodyATR * atr),
+    }[strategy];
+    const stop = Math.min(anchor - rule.stopBufferATR * atr,
       last.close - rule.minimumStopATR * atr);
     return { strategy, side: 1, interval, time, regime, atr, maxBars: MAX_BARS * PERIODS[interval] / MINUTE,
-      plan: { stop, target, targetSource: target === obstacle ? 'resistencia previa' : 'límite ATR',
+      plan: { stop, stopAnchor: anchor, target, confirmationPrice,
+        confirmationCeiling: strategy === 'support' || strategy === 'reversal' ? resistance : null,
+        targetSource: target === obstacle ? 'resistencia previa' : 'límite ATR',
         signalClose: last.close, support, resistance, contextResistance: context.resistance,
         volumeRelative: relativeVolume, ...(strategy === 'retest' ? { priorResistance: archivePrior.resistance } : {}) } };
   });

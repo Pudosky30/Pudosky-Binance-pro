@@ -4,6 +4,7 @@ export const SLIPPAGE = 0.0002;
 export const STOP_ATR = 1.5;
 export const TARGET_ATR = 3;
 export const MAX_BARS = 20;
+export const MIN_NET_REWARD_RISK = 2;
 
 export function levels(open, side, atr) {
   const entry = open * (1 + side * SLIPPAGE);
@@ -38,6 +39,22 @@ export function structuralEntry(open, plan) {
     stressedBreakEvenMoveBps: 10_000 * ((1 + COST_STRESS.slippage) *
       (1 + COST_STRESS.feeRate) / (1 - COST_STRESS.feeRate) - 1),
   };
+}
+
+export function reviewEntry(price, plan) {
+  if (!Number.isFinite(plan?.confirmationPrice)) {
+    return { allowed: false, reason: 'plan sin nivel de confirmación' };
+  }
+  const prices = structuralEntry(price, plan);
+  if (!prices) return { allowed: false, reason: 'precio fuera del stop y objetivo' };
+  if (price < plan.confirmationPrice || (plan.confirmationCeiling != null && price >= plan.confirmationCeiling)) {
+    return { allowed: false, reason: 'nivel de confirmación perdido', prices };
+  }
+  if (prices.netRewardRisk < MIN_NET_REWARD_RISK - 1e-10) {
+    return { allowed: false, reason: 'beneficio/riesgo neto inferior a 2:1', prices };
+  }
+  if (prices.stressedTargetNet <= 0) return { allowed: false, reason: 'objetivo insuficiente con costes elevados', prices };
+  return { allowed: true, prices };
 }
 
 export function measureLongFill(position, referenceExit, exit, marketExit) {

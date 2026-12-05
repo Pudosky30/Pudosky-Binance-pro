@@ -5,6 +5,7 @@ import { DAY } from '../src/feed.mjs';
 import { ARCHIVE_CUTOFF, findHistoricalArchive, rangeFromReport, rangesFromText, unusedGaps } from '../src/historical-windows.mjs';
 import { ARCHIVE_MODELS, STUDY_WARMUP_DAYS, structuralSignals } from '../src/structure-study.mjs';
 import { runStrategyLab } from '../src/strategy-lab.mjs';
+import { replayStudy } from '../src/replay-study.mjs';
 
 const MARKET = 'BTCUSDT';
 const FIRST = Date.UTC(2026, 0, 1);
@@ -63,6 +64,13 @@ test('selecciona el hueco más próximo que incluye el calentamiento sin solapam
   assert.ok(results.segments.every(window => window.until <= ARCHIVE_CUTOFF));
   assert.deepEqual(results.archive.declaredRanges, records);
   assert.equal(results.warmupDays, STUDY_WARMUP_DAYS);
+  const original = { source: results.source, interval: '1m', symbol: MARKET,
+    start: results.start, end: results.end, inputSha256: results.inputSha256, rows: history.originalRows };
+  assert.equal((await replayStudy(JSON.parse(JSON.stringify(results)), original)).matched, true);
+  const modified = [...original.rows];
+  modified[0] = [...modified[0]];
+  modified[0][5] += 1;
+  await assert.rejects(replayStudy(results, { ...original, rows: modified }), /SHA-256/);
   await assert.rejects(runStrategyLab(MARKET, history, 30, {
     archive: { ...archive, declaredRanges: [...records, { from: archive.selected.from, until: archive.selected.until }] },
   }), /ventana DEMO libre/);
