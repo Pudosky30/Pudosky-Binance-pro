@@ -1,0 +1,24 @@
+PUDOSKY TRADING PRO INTELIGENTE | SIMULACIÓN EXPLORATORIA DEMO
+2026-12-08 14:58:57 UTC | Motor en ejecución | Datos DEMO sin pulso reciente
+Saldo disponible sin dato vigente | Patrimonio virtual estimado sin dato vigente
+Resultado cerrado +0.0000 USDT | Comisiones cerradas +0.0000 USDT | Cierres 0
+Modo local: piloto autónomo
+Posiciones virtuales
+  Sin posiciones reportadas
+Últimas ventas virtuales
+  Sin ventas registradas
+
+Ctrl+C detiene el piloto | piloto-motor.log conserva el detalle
+PUDOSKY TRADING PRO INTELIGENTE | SIMULACIÓN EXPLORATORIA DEMO
+2026-12-08 14:58:59 UTC | Motor detenido por HTTP 451 | Datos DEMO sin pulso reciente
+Saldo disponible sin dato vigente | Patrimonio virtual estimado sin dato vigente
+Resultado cerrado +0.0000 USDT | Comisiones cerradas +0.0000 USDT | Cierres 0
+Modo local: piloto autónomo
+Posiciones virtuales
+  Sin posiciones reportadas
+Últimas ventas virtuales
+  Sin ventas registradas
+
+Ctrl+C detiene el piloto | piloto-motor.log conserva el detalle
+
+El servicio restringió la ubicación. El piloto quedó detenido.

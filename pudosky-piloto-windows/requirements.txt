@@ -1,0 +1,4 @@
+freqtrade==2026.11
+ccxt==4.5.96
+pandas==3.1.2
+numpy==2.5.5

@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+estado-demo/
+laboratorio/datos/
+laboratorio/resultados/
+
+estado-rotacion-exploratoria/

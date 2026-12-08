@@ -1,0 +1,1 @@
+83 wheels descargadas y todas sus dependencias resueltas con los marcadores AMD64, Windows 10 17763 y CPython 3.12.10. La instalación del ejecutable no se probó en un host Windows.

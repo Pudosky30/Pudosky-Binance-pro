@@ -1,0 +1,14 @@
+test_frozen_ignores_partial_and_requires_each_market (test_exploracion.Pilot.test_frozen_ignores_partial_and_requires_each_market) ... ok
+test_official_engine_virtual_cycle_and_audit (test_exploracion.Pilot.test_official_engine_virtual_cycle_and_audit) ... 2026-12-08 14:58:19,205 - freqtrade.loggers - INFO - Enabling colorized output.
+test_state_cannot_adopt_other_database (test_exploracion.Pilot.test_state_cannot_adopt_other_database) ... ok
+test_contexto_cerrado_y_dia_incompleto (test_integracion.Guards.test_contexto_cerrado_y_dia_incompleto) ... ok
+test_fecha_reservada_offset_y_pausa (test_integracion.Guards.test_fecha_reservada_offset_y_pausa) ... ok
+test_http_and_approval_fail_closed (test_integracion.Guards.test_http_and_approval_fail_closed) ... ok
+test_memoria_persistente_deduplicada (test_integracion.Guards.test_memoria_persistente_deduplicada) ... ok
+test_real_freqtrade_bot_configuration_and_orders (test_integracion.OfficialEngine.test_real_freqtrade_bot_configuration_and_orders) ... 2026-12-08 14:58:19,645 - freqtrade.configuration.load_config - INFO - Using config: /tmp/tmpjnv4bk9b/config.json ...
+test_exit_451_never_restarts (test_panel_piloto.Panel.test_exit_451_never_restarts) ... ok
+test_pnl_marked_to_bid_and_virtual_equity (test_panel_piloto.Panel.test_pnl_marked_to_bid_and_virtual_equity) ... ok
+test_quote_unavailable_is_not_zero_pnl (test_panel_piloto.Panel.test_quote_unavailable_is_not_zero_pnl) ... ok
+test_retry_after_transient_worker_exit (test_panel_piloto.Panel.test_retry_after_transient_worker_exit) ... ok
+Ran 12 tests in 1.710s
+OK

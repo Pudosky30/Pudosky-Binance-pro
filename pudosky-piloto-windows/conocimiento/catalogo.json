@@ -1,0 +1,114 @@
+{
+  "fuentes": [
+    {
+      "origen": "pudosky-quant-pro/variantes.csv",
+      "sha256": "932b79331e361af7b799bc6689a866ea7b65af62ab607c63c2d583091c29160f"
+    },
+    {
+      "origen": "pudosky-quant-pro/indicadores.csv",
+      "sha256": "f7d919ee37ab0cfc27dbe52b4ec87509aaa81484139432baa25ab60c692d21ee"
+    },
+    {
+      "origen": "pudosky-quant-pro/walk-forward.csv",
+      "sha256": "aaab8b6d11d5a1b16200fea54ba5f9e1395ca58682782df859e685a8171fb27f"
+    },
+    {
+      "origen": "pudosky-horizontes/resultados/cartera-final.csv",
+      "sha256": "6e1f856d9d052e573a1591e0d5d80c8cb39ed8cc66927152d138c6ed467882a6"
+    },
+    {
+      "origen": "pudosky-horizontes/resultados/walk-forward.csv",
+      "sha256": "f6321eaf116fa15e95e16895df91007d07cdefb55fa8e390d8460f83893fe7a6"
+    },
+    {
+      "origen": "auditoria-pudosky-v934/diagnostico.md",
+      "sha256": "5730939846a1985f70fb8fd24a7bf513608dca9ab1262b2fe265fd998fd7f2c8"
+    },
+    {
+      "origen": "auditoria-pudosky-v934/integridad.json",
+      "sha256": "b4851844a9dc44736f4b246ffe6613f5e2e52d80231a8e9d237b573ccc50b901"
+    },
+    {
+      "origen": "auditoria-pudosky-v935/diagnostico.md",
+      "sha256": "da40600eaf1b4e9759d467ea2aa7bede46a73e57d5f91c10712c9bbe56adbd95"
+    },
+    {
+      "origen": "auditoria-pudosky-v935/verificacion.json",
+      "sha256": "2a87620815036e9f1987627c9e228ca5adc66f6909a881e915e12fe3fffd8ce7"
+    },
+    {
+      "origen": "predictividad-cuatro-mercados/resultados.json",
+      "sha256": "450dff4bfacd7e7e43adf3b36f560dea70cf865b1982a6f532bad1bb823fc353"
+    },
+    {
+      "origen": "predictividad-cuatro-mercados/informe.md",
+      "sha256": "2130556b7704456990221b3d7775a760bdf54e00f6ea05222935a6697933aa54"
+    },
+    {
+      "origen": "retroceso-60m/resultados.json",
+      "sha256": "d8833433dfd376c1125ff68f91963f78ffac26f106b2272eb17dfd6d5db1f03e"
+    },
+    {
+      "origen": "retroceso-60m/informe.md",
+      "sha256": "03a0d1843fec43443ca6d6f6d71198541b66349550705563c66ac3176da828d0"
+    },
+    {
+      "origen": "auditoria-observacion-v937/informe.md",
+      "sha256": "51025520654f53ffd37498a7e2c9eeda6d1554498bdcac74ad8af8283142f723"
+    },
+    {
+      "origen": "pudosky-prueba-demo-v939/diagnostico.md",
+      "sha256": "117244097c7b227b3cb84b5068a0b948eb1748a95484d9fb7962463befc59cba"
+    },
+    {
+      "origen": "pudosky-quant-pro/informe.md",
+      "sha256": "b59e29ba79919e04c2e2f046a9fa02e87e400923d6275edf0741f3b0626482f1"
+    },
+    {
+      "origen": "pudosky-horizontes/informe.md",
+      "sha256": "c03ce7689e6dbf6c4fd6b6a865d853a36c9693ff0ad69d3c6c3a493d28ff4f96"
+    },
+    {
+      "origen": "Pudosky-V9.3-Windows.zip",
+      "sha256": "093654fd9469d7cc0f7eee1ea8dfb9e8b8089c57dcf458bc3d1f350396b3b0cd"
+    },
+    {
+      "origen": "Pudosky-V9.3.6-Windows.zip",
+      "sha256": "18b1c6de6441ba626060b1fcd53d24217480057ab1157c98a23b151d14410823"
+    },
+    {
+      "origen": "Pudosky-V9.3.7-Windows.zip",
+      "sha256": "892ce392b9eda9f94118ca8fe328b6bc9ad532f6c9ff551e16eed887509f264b"
+    },
+    {
+      "origen": "Pudosky-V9.3.8-Windows.zip",
+      "sha256": "21add871322beda20a8d72fc90724797cbb0b6c46cb4683ad779cea5d48515ff"
+    },
+    {
+      "origen": "Pudosky-V9.3.9-Windows.zip",
+      "sha256": "c5ee4457a80ba14cc5e348da0f20d5ba821b63c838eb44d7995e577c47c13a3b"
+    }
+  ],
+  "versiones_git": [
+    "8b1b3e38ca6a365ca409f36cf4bce6e6589bc564\tActualiza el ZIP V9.3.9 DEMO con la exportación de diagnóstico",
+    "f94ffa505ed1fdd924804e674308e0a0fda35fdc\tPublica el paquete Windows V9.3.9 DEMO",
+    "11572078e298e924ee41ddebfc32c2e76c67fbc7\tPublica el paquete Windows V9.3.8 DEMO",
+    "ba4073018f544e40ce3314348269f3c8e1bf899d\tPublica el paquete Windows V9.3.7 DEMO",
+    "0cf2d15b5815bfd011cc3d791b03756d10962579\tPublica el paquete Windows V9.3.6 DEMO",
+    "abedea7653799a41f7971018495b4c1c823346fd\tRevalida planes DEMO y compara horizontes con velas originales",
+    "b0addb416c701a3a6331ee8b85b542248b861041\tBusca ventanas DEMO anteriores sin reutilizar periodos",
+    "a44a4c097be5e0a8aaf929637660545bebfc4e6e\tInvestiga estructuras DEMO de 15m y 1h en periodos nuevos",
+    "dc1c129d5d5fc3ae410f18b582ea6e245842838e\tAgrega laboratorio DEMO de estrategias con validacion independiente",
+    "9b677407f56d2df0ae2a0c8f68c94e1c74482113\tPublica V9.3.1 con inicio aislado de versiones anteriores",
+    "9b14244b9e8417e89acf364a2fd3500fd7156e63\tAudita estrategias DEMO y separa la validacion historica",
+    "a1a72faf67a6dfb5de203c92a90897dce555a858\tPrepara PUDOSKY V9.3 DEMO para Windows y distribucion",
+    "fb56ceec9a11a46343eb6d3f50661189c2124be3\tAdd files via upload",
+    "77c0cab8dd9fb1ab75ec2060abdfccbc97b47a47\tAdd files via upload",
+    "ded08ba60d3b6c1ec7b30884fabef0bd3420c8c5\tInitial commit"
+  ],
+  "descartadas": {
+    "variantes_cortas": 240,
+    "horizontes": 36,
+    "aprobadas": 0
+  }
+}

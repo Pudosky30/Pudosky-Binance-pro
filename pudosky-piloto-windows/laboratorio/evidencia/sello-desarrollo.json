@@ -1,0 +1,71 @@
+{
+  "huellas": {
+    "protocolo.md": "0e8fbb2bc6a478c90591a5e2f1318e34096d2e722b6e6358430533d2b22e2716",
+    "estudio.py": "99a9a921968152cc17f12a2a3f3761340c21a9707c039ba57aaa716c9592d120",
+    "mercado.py": "185a488c7a3c2d6261a3b1aa8e5358e435067470f71be612922923f826c54f7e"
+  },
+  "seleccion": {
+    "rotacion_semanal_v1": false,
+    "compresion_diaria_v1": false
+  },
+  "desarrollo": {
+    "rotacion_semanal_v1": {
+      "base": {
+        "operaciones": 18,
+        "ganancias": 7,
+        "perdidas": 11,
+        "neto": 9.262040893305402,
+        "bruto": 9.852879115871247,
+        "comisiones": 0.36927167220587087,
+        "pf": 2.8159443039751655,
+        "comprar_mantener": 10.747044704376208,
+        "efectivo": 0.0,
+        "drawdown": 3.542924759658664,
+        "neto_operacion": 0.5145578274058557
+      },
+      "estres": {
+        "operaciones": 18,
+        "ganancias": 6,
+        "perdidas": 12,
+        "neto": 8.581921295861301,
+        "bruto": 9.835182475257305,
+        "comisiones": 0.7372011190813825,
+        "pf": 2.561824909719213,
+        "comprar_mantener": 10.672489491794249,
+        "efectivo": 0.0,
+        "drawdown": 3.8536112075650593,
+        "neto_operacion": 0.47677340532562784,
+        "p_ajustada": 1.0
+      }
+    },
+    "compresion_diaria_v1": {
+      "base": {
+        "operaciones": 13,
+        "ganancias": 8,
+        "perdidas": 5,
+        "neto": 3.4763820171656548,
+        "bruto": 3.8979516154351006,
+        "comisiones": 0.2634801218793047,
+        "pf": 2.807514604555848,
+        "comprar_mantener": 42.98817881750483,
+        "efectivo": 0.0,
+        "drawdown": 2.333657898559082,
+        "neto_operacion": 0.26741400132043497
+      },
+      "estres": {
+        "operaciones": 13,
+        "ganancias": 8,
+        "perdidas": 5,
+        "neto": 2.996730087083236,
+        "bruto": 3.8909505502583466,
+        "comisiones": 0.5260075511247193,
+        "pf": 2.429697191276826,
+        "comprar_mantener": 42.689957967176994,
+        "efectivo": 0.0,
+        "drawdown": 2.3252718193270834,
+        "neto_operacion": 0.2305176990064028,
+        "p_ajustada": 1.0
+      }
+    }
+  }
+}

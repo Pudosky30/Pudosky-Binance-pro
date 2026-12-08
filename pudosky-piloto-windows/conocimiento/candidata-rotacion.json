@@ -1,0 +1,18 @@
+{
+  "id": "momentum_efectivo",
+  "prioridad": "candidata_principal",
+  "aprobada": false,
+  "reglas": "rotacion_congelada.py",
+  "estudio_previo": {
+    "operaciones": 102,
+    "neto_estres_usdt": 46.92251291326292,
+    "drawdown_estres_usdt": 7.346061657591726
+  },
+  "validacion_ampliada": {
+    "operaciones": 265,
+    "semanas_distintas": 164,
+    "supera_cesta_en_estres": false,
+    "p_frente_a_ambas_referencias": 0.5231
+  },
+  "piloto": "dry-run aislado. Excluido de la evidencia estadística."
+}
