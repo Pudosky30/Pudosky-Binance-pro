@@ -88,7 +88,9 @@ def main():
             return 1
     check_state(STATE,create=a.modo!='estado')
     if a.modo=='estado':
+        from panel_piloto import diagnostico
         snapshot=pudosky.status(STATE)
+        snapshot['evaluacion_semanal']=diagnostico(STATE,datetime.now(timezone.utc))
         snapshot.update(politica='piloto exploratorio aislado',participantes=ASSETS,
                         candidata='fuerza relativa, momentum y efectivo',cuenta='virtual DEMO')
         print(json.dumps(snapshot,indent=2,ensure_ascii=False))

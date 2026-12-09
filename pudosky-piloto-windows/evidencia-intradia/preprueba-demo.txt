@@ -1,0 +1,15 @@
+{
+  "reloj": {
+    "http": 451,
+    "ok": false
+  },
+  "mercados": {
+    "http": 451,
+    "ok": false
+  },
+  "velas": {
+    "http": 451,
+    "ok": false
+  }
+}
+Código preprueba: 2

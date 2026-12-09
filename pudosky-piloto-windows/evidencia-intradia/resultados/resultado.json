@@ -1,0 +1,449 @@
+{
+  "desarrollo": {
+    "inmediata": {
+      "base": {
+        "n": 49,
+        "dias_distintos": 29,
+        "semanas_distintas": 9,
+        "aciertos": 7,
+        "perdidas": 42,
+        "profit_factor": 0.328684927100186,
+        "neto": -1.7700544403040936,
+        "cesta": 3.6912795801853076,
+        "media_ganancia": 0.12380608028307627,
+        "media_perdida": -0.06277850005441996,
+        "drawdown": 1.8706867856001708,
+        "comisiones": 0.9782291537344094,
+        "p_efectivo": 1.0,
+        "p_cesta": 0.9892578125,
+        "mensual": {
+          "2026-07-01": -0.7404969585574293,
+          "2026-08-01": -1.0295574817466644
+        },
+        "regimen_cartera": {
+          "alcista": -1.4518706121582596,
+          "bajista": -0.020541029913175635,
+          "lateral": -0.2976427982326584
+        },
+        "neto_sin_cinco_mejores": -2.499293283206894,
+        "neto_sin_mejor_activo": -1.8931593142819985,
+        "por_activo": {
+          "BTC": 0,
+          "ETH": -0.059893799342091825,
+          "SOL": -0.21592988118571377,
+          "XRP": 0.12310487397790482,
+          "BNB": -0.0979705326977367,
+          "ADA": -0.6514194706787553,
+          "LINK": -0.32272464388089617,
+          "DOGE": -0.5452209864968154
+        },
+        "por_hora_bogota": {
+          "21": 2,
+          "11": 2,
+          "12": 2,
+          "19": 7,
+          "2": 1,
+          "3": 3,
+          "22": 2,
+          "23": 1,
+          "7": 5,
+          "13": 2,
+          "14": 2,
+          "17": 3,
+          "5": 3,
+          "8": 3,
+          "20": 2,
+          "0": 2,
+          "4": 2,
+          "9": 1,
+          "1": 2,
+          "10": 1,
+          "15": 1
+        },
+        "rechazos": {
+          "resistencia_antes_del_objetivo": 245,
+          "stop_demasiado_lejano": 18,
+          "tres_perdidas_consecutivas": 3
+        }
+      },
+      "estres": {
+        "n": 13,
+        "dias_distintos": 10,
+        "semanas_distintas": 6,
+        "aciertos": 2,
+        "perdidas": 11,
+        "profit_factor": 0.20165604759379982,
+        "neto": -0.8732615161872417,
+        "cesta": 3.642079500165986,
+        "media_ganancia": 0.11028984771496919,
+        "media_perdida": -0.09944011014701847,
+        "drawdown": 0.8732615161872417,
+        "comisiones": 0.5182520569297885,
+        "p_efectivo": 1.0,
+        "p_cesta": 0.9453125,
+        "mensual": {
+          "2026-07-01": -0.3648576189547299,
+          "2026-08-01": -0.5084038972325118
+        },
+        "regimen_cartera": {
+          "alcista": -0.5703443539849502,
+          "bajista": -0.20408934302115256,
+          "lateral": -0.09882781918113892
+        },
+        "neto_sin_cinco_mejores": -1.09384121161718,
+        "neto_sin_mejor_activo": -0.8732615161872417,
+        "por_activo": {
+          "BTC": 0,
+          "ETH": 0,
+          "SOL": -0.016002222663876964,
+          "XRP": 0,
+          "BNB": -0.08950203269967716,
+          "ADA": -0.6469229529300051,
+          "LINK": -0.12083430789370553,
+          "DOGE": 0
+        },
+        "por_hora_bogota": {
+          "16": 1,
+          "3": 1,
+          "17": 1,
+          "8": 2,
+          "19": 2,
+          "0": 1,
+          "2": 1,
+          "15": 1,
+          "20": 1,
+          "12": 1,
+          "1": 1
+        },
+        "rechazos": {
+          "resistencia_antes_del_objetivo": 313,
+          "stop_demasiado_lejano": 18
+        }
+      }
+    },
+    "confirmada": {
+      "base": {
+        "n": 8,
+        "dias_distintos": 6,
+        "semanas_distintas": 6,
+        "aciertos": 1,
+        "perdidas": 7,
+        "profit_factor": 0.04927131218173281,
+        "neto": -0.438235038008969,
+        "cesta": 3.6912795801853076,
+        "media_ganancia": 0.02271143770391859,
+        "media_perdida": -0.06584949653041074,
+        "drawdown": 0.438235038008969,
+        "comisiones": 0.15956148628843933,
+        "p_efectivo": 0.984375,
+        "p_cesta": 0.828125,
+        "mensual": {
+          "2026-07-01": -0.3028599452150047,
+          "2026-08-01": -0.1353750927939643
+        },
+        "regimen_cartera": {
+          "alcista": -0.32588558583054805,
+          "bajista": 0.002834964847792776,
+          "lateral": -0.11518441702621374
+        },
+        "neto_sin_cinco_mejores": -0.4609464757128876,
+        "neto_sin_mejor_activo": -0.438235038008969,
+        "por_activo": {
+          "BTC": 0,
+          "ETH": 0,
+          "SOL": -0.14850100774508768,
+          "XRP": -0.055468424176860154,
+          "BNB": -0.04608672255051793,
+          "ADA": -0.030092353038609687,
+          "LINK": -0.15808653049788113,
+          "DOGE": 0
+        },
+        "por_hora_bogota": {
+          "11": 2,
+          "12": 1,
+          "19": 1,
+          "14": 1,
+          "17": 1,
+          "0": 1,
+          "9": 1
+        },
+        "rechazos": {
+          "confirmacion_fallida": 198,
+          "precio_desplazado": 79,
+          "resistencia_antes_del_objetivo": 47,
+          "stop_demasiado_lejano": 6
+        }
+      },
+      "estres": {
+        "n": 2,
+        "dias_distintos": 2,
+        "semanas_distintas": 2,
+        "aciertos": 0,
+        "perdidas": 2,
+        "profit_factor": 0.0,
+        "neto": -0.1018548971057669,
+        "cesta": 3.642079500165986,
+        "media_ganancia": null,
+        "media_perdida": -0.05092744855288789,
+        "drawdown": 0.17568137343724288,
+        "comisiones": 0.0797962019710079,
+        "p_efectivo": 1.0,
+        "p_cesta": 0.828125,
+        "mensual": {
+          "2026-07-01": -0.0885493795019272,
+          "2026-08-01": -0.01330551760383969
+        },
+        "regimen_cartera": {
+          "alcista": -0.06874433342875363,
+          "bajista": -0.03311056367701326,
+          "lateral": 0.0
+        },
+        "neto_sin_cinco_mejores": -0.1018548971057669,
+        "neto_sin_mejor_activo": -0.1018548971057669,
+        "por_activo": {
+          "BTC": 0,
+          "ETH": 0,
+          "SOL": 0,
+          "XRP": 0,
+          "BNB": 0,
+          "ADA": -0.10185489710577578,
+          "LINK": 0,
+          "DOGE": 0
+        },
+        "por_hora_bogota": {
+          "17": 1,
+          "0": 1
+        },
+        "rechazos": {
+          "confirmacion_fallida": 204,
+          "precio_desplazado": 79,
+          "resistencia_antes_del_objetivo": 54,
+          "stop_demasiado_lejano": 6
+        }
+      }
+    }
+  },
+  "fuera_muestra": {
+    "inmediata": {
+      "base": {
+        "n": 45,
+        "dias_distintos": 30,
+        "semanas_distintas": 12,
+        "aciertos": 5,
+        "perdidas": 40,
+        "profit_factor": 0.26167133617077376,
+        "neto": -1.6979337473903797,
+        "cesta": -2.6454131345618643,
+        "media_ganancia": 0.12035306610061128,
+        "media_perdida": -0.057492476947334434,
+        "drawdown": 1.6979337473903797,
+        "comisiones": 0.898301266620129,
+        "p_efectivo": 0.996826171875,
+        "p_cesta": 0.395263671875,
+        "mensual": {
+          "2026-09-01": -1.0815283618856313,
+          "2026-10-01": 0.0056606816283277794,
+          "2026-11-01": -0.6220660671330762
+        },
+        "regimen_cartera": {
+          "alcista": -1.3671722660103427,
+          "bajista": -0.12295484644337762,
+          "lateral": -0.2078066349366594
+        },
+        "neto_sin_cinco_mejores": -2.299699077893436,
+        "neto_sin_mejor_activo": -1.7104162522664232,
+        "por_activo": {
+          "BTC": -0.09257723841322374,
+          "ETH": -0.1847305117323046,
+          "SOL": -0.37998778540541167,
+          "XRP": -0.3399414431181107,
+          "BNB": -0.21936069720328,
+          "ADA": -0.3449315527495731,
+          "LINK": 0.012482504876043521,
+          "DOGE": -0.14888702364446083
+        },
+        "por_hora_bogota": {
+          "22": 2,
+          "3": 3,
+          "6": 5,
+          "5": 2,
+          "18": 3,
+          "0": 3,
+          "19": 2,
+          "15": 3,
+          "21": 1,
+          "16": 5,
+          "20": 3,
+          "8": 3,
+          "7": 1,
+          "23": 1,
+          "13": 2,
+          "1": 1,
+          "14": 1,
+          "10": 1,
+          "9": 1,
+          "4": 1,
+          "2": 1
+        },
+        "rechazos": {
+          "resistencia_antes_del_objetivo": 191,
+          "stop_demasiado_lejano": 6,
+          "tres_perdidas_consecutivas": 1
+        }
+      },
+      "estres": {
+        "n": 9,
+        "dias_distintos": 7,
+        "semanas_distintas": 6,
+        "aciertos": 0,
+        "perdidas": 9,
+        "profit_factor": 0.0,
+        "neto": -0.8963694231924393,
+        "cesta": -2.671842093240956,
+        "media_ganancia": null,
+        "media_perdida": -0.09959660257693789,
+        "drawdown": 0.8963694231924393,
+        "comisiones": 0.35820510849635634,
+        "p_efectivo": 1.0,
+        "p_cesta": 0.395263671875,
+        "mensual": {
+          "2026-09-01": -0.5296851354968339,
+          "2026-10-01": -0.08575157282942314,
+          "2026-11-01": -0.2809327148661822
+        },
+        "regimen_cartera": {
+          "alcista": -0.7098890940770133,
+          "bajista": -0.10365355103571972,
+          "lateral": -0.08282677807970629
+        },
+        "neto_sin_cinco_mejores": -0.8963694231924393,
+        "neto_sin_mejor_activo": -0.8963694231924393,
+        "por_activo": {
+          "BTC": 0,
+          "ETH": 0,
+          "SOL": -0.19681696796017611,
+          "XRP": -0.19514226373665977,
+          "BNB": 0,
+          "ADA": -0.22787357544863163,
+          "LINK": -0.1907850432175433,
+          "DOGE": -0.08575157282943024
+        },
+        "por_hora_bogota": {
+          "16": 2,
+          "20": 2,
+          "7": 1,
+          "23": 1,
+          "1": 1,
+          "18": 1,
+          "0": 1
+        },
+        "rechazos": {
+          "resistencia_antes_del_objetivo": 253,
+          "stop_demasiado_lejano": 8
+        }
+      }
+    },
+    "confirmada": {
+      "base": {
+        "n": 7,
+        "dias_distintos": 7,
+        "semanas_distintas": 6,
+        "aciertos": 0,
+        "perdidas": 7,
+        "profit_factor": 0.0,
+        "neto": -0.38025386890937796,
+        "cesta": -2.6454131345618643,
+        "media_ganancia": null,
+        "media_perdida": -0.054321981272768535,
+        "drawdown": 0.38025386890937796,
+        "comisiones": 0.13961950549672722,
+        "p_efectivo": 1.0,
+        "p_cesta": 0.395263671875,
+        "mensual": {
+          "2026-09-01": -0.2508164085781317,
+          "2026-10-01": -0.03142991630512881,
+          "2026-11-01": -0.09800754402611744
+        },
+        "regimen_cartera": {
+          "alcista": -0.3728252210749474,
+          "bajista": -0.00778419517969553,
+          "lateral": 0.0003555473452649949
+        },
+        "neto_sin_cinco_mejores": -0.38025386890937796,
+        "neto_sin_mejor_activo": -0.38025386890937796,
+        "por_activo": {
+          "BTC": -0.04290499752345056,
+          "ETH": -0.09376219657393392,
+          "SOL": -0.07134074487183639,
+          "XRP": -0.08423940522168039,
+          "BNB": -0.03142991630512704,
+          "ADA": 0,
+          "LINK": 0,
+          "DOGE": -0.05657660841335144
+        },
+        "por_hora_bogota": {
+          "22": 1,
+          "21": 1,
+          "23": 1,
+          "8": 1,
+          "5": 1,
+          "17": 1,
+          "15": 1
+        },
+        "rechazos": {
+          "resistencia_antes_del_objetivo": 45,
+          "precio_desplazado": 65,
+          "confirmacion_fallida": 150,
+          "stop_demasiado_lejano": 2
+        }
+      },
+      "estres": {
+        "n": 1,
+        "dias_distintos": 1,
+        "semanas_distintas": 1,
+        "aciertos": 0,
+        "perdidas": 1,
+        "profit_factor": 0.0,
+        "neto": -0.11987202902855643,
+        "cesta": -2.671842093240956,
+        "media_ganancia": null,
+        "media_perdida": -0.1198720290285582,
+        "drawdown": 0.11987202902855643,
+        "comisiones": 0.03975993549356873,
+        "p_efectivo": 1.0,
+        "p_cesta": 0.395263671875,
+        "mensual": {
+          "2026-09-01": -0.11987202902855643,
+          "2026-10-01": 0.0,
+          "2026-11-01": 0.0
+        },
+        "regimen_cartera": {
+          "alcista": -0.11987202902855643,
+          "bajista": 0.0,
+          "lateral": 0.0
+        },
+        "neto_sin_cinco_mejores": -0.11987202902855643,
+        "neto_sin_mejor_activo": -0.11987202902855643,
+        "por_activo": {
+          "BTC": 0,
+          "ETH": 0,
+          "SOL": 0,
+          "XRP": -0.1198720290285582,
+          "BNB": 0,
+          "ADA": 0,
+          "LINK": 0,
+          "DOGE": 0
+        },
+        "por_hora_bogota": {
+          "23": 1
+        },
+        "rechazos": {
+          "resistencia_antes_del_objetivo": 51,
+          "precio_desplazado": 67,
+          "confirmacion_fallida": 155,
+          "stop_demasiado_lejano": 2
+        }
+      }
+    }
+  }
+}

@@ -9,6 +9,7 @@ from freqtrade.enums import RunMode
 from freqtrade.persistence import Trade
 from freqtrade.strategy import IStrategy
 
+from diagnostico_piloto import WINDOW, lunes
 from exploracion_rotacion import ASSETS, MARK, check_state
 from memoria import Memory
 from panel_piloto import Monitor
@@ -17,31 +18,58 @@ from rotacion_congelada import elegir
 from transporte import assert_config
 
 BAR=timedelta(minutes=5)
-WINDOW=timedelta(minutes=15)
 TAG='rotacion_congelada'
 BTC='BTC'
 logger=logging.getLogger(__name__)
 
 
-def lunes(t):
-    return t.replace(hour=0,minute=0,second=0,microsecond=0)-timedelta(days=t.weekday())
-
-
-def closed_prices(data, decision):
+def auditar_cierres(data, decision):
     want=pd.date_range(decision-timedelta(days=30),periods=30,freq='1D',tz='UTC')
     series={}
+    missing=[]
     for s in (BTC,*ASSETS):
         d=data[s]
         if 'date' not in d or 'close' not in d or d.date.duplicated().any():
-            return None,'velas_no_verificadas'
+            missing.append(s)
+            continue
         close=d.set_index('date').close.reindex(want)
         if len(close)!=30 or not all(isfinite(x) and x>0 for x in close):
-            return None,'velas_no_verificadas'
+            missing.append(s)
+            continue
         series[s]=close
+    if missing:
+        details={s+'/USDT':dict(motivo='velas_no_verificadas' if s in missing else 'contexto_incompleto',
+                                series_invalidas=missing) for s in ASSETS}
+        return None,'velas_no_verificadas',details
     p=pd.DataFrame(series)
     r28=p.iloc[-1]/p.iloc[-29]-1
     r7=p.iloc[-1]/p.iloc[-8]-1
-    return elegir(ASSETS,r28,r7,bool(p.BTC.iloc[-1]>p.BTC.mean()),r28.BTC)
+    btc_trend=bool(p.BTC.iloc[-1]>p.BTC.mean())
+    selected,why=elegir(ASSETS,r28,r7,btc_trend,r28.BTC)
+    leader=max(ASSETS,key=lambda s:r28[s])
+    details={}
+    for s in ASSETS:
+        if why=='BTC_bajo_SMA30':
+            reason=why
+        elif s!=leader:
+            reason='no_es_lider_28d'
+        elif why=='efectivo_por_momentum':
+            failed=[]
+            if r7[s]<=0:
+                failed.append('lider_7d_no_positivo')
+            if r28.BTC<=0:
+                failed.append('BTC_28d_no_positivo')
+            reason=' / '.join(failed)
+        else:
+            reason='lider_seleccionado' if selected else why
+        details[s+'/USDT']=dict(motivo=reason,retorno_28d=float(r28[s]),retorno_7d=float(r7[s]),
+                                lider_28d=leader,btc_28d=float(r28.BTC),btc_sobre_sma30=btc_trend)
+    return selected,why,details
+
+
+def closed_prices(data, decision):
+    selected,why,_=auditar_cierres(data,decision)
+    return selected,why
 
 
 class RotacionExploratoria(IStrategy):
@@ -90,12 +118,13 @@ class RotacionExploratoria(IStrategy):
             return
         if (self.state/'PAUSA').exists():
             result='pausa_manual'
+            details={s+'/USDT':{'motivo':result} for s in ASSETS}
         else:
             frames={s:self.dp.get_pair_dataframe(pair=s+'/USDT',timeframe='1d') for s in (BTC,*ASSETS)}
-            self.selected,result=closed_prices(frames,week)
+            self.selected,result,details=auditar_cierres(frames,week)
         self.journal.record('decision_piloto',f'{week}:{result}',current_time,self.selected,result,
             {'semana':week.isoformat(),'solapa_fecha_reservada':is_reserved(week),
-             'solo_tecnico':True})
+             'solo_tecnico':True,'por_mercado':details})
 
     def populate_indicators(self,dataframe,metadata):
         return dataframe

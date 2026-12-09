@@ -1,0 +1,1 @@
+Segunda ejecución independiente del script: todos los CSV, el sello y resultado.json coincidieron byte a byte.

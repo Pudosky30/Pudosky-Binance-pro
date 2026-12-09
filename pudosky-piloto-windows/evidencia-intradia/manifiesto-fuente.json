@@ -1,0 +1,3138 @@
+[
+  {
+    "activo": "BTC",
+    "start": 1781481600000,
+    "end": 1781781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1781481600000&endTime=1781781599999&limit=1000",
+    "sha256": "45188241fdd995cc2266391106b89cdc9694c12368e18394098a01c503a22575"
+  },
+  {
+    "activo": "BTC",
+    "start": 1781781600000,
+    "end": 1782081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1781781600000&endTime=1782081599999&limit=1000",
+    "sha256": "5ad3bbb2fbf6dd0bb31958cb29db163aba4e1b293b7b1f5389d27e30d9d0b9c7"
+  },
+  {
+    "activo": "BTC",
+    "start": 1782081600000,
+    "end": 1782381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1782081600000&endTime=1782381599999&limit=1000",
+    "sha256": "39f6711ef6483905ab803a2c2455611c4f1072662f5ee75d0d4e8014b85eee4a"
+  },
+  {
+    "activo": "BTC",
+    "start": 1782381600000,
+    "end": 1782681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1782381600000&endTime=1782681599999&limit=1000",
+    "sha256": "bf309b80c094f6cf9e95fd1d33df1c0fa77168d53fc13b7ca29415118bd85f68"
+  },
+  {
+    "activo": "BTC",
+    "start": 1782681600000,
+    "end": 1782981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1782681600000&endTime=1782981599999&limit=1000",
+    "sha256": "90d26ace1b0e9e40e3a9d242d8c762ac66f7dee2ba1f64349f2f4d1f8e7863e0"
+  },
+  {
+    "activo": "BTC",
+    "start": 1782981600000,
+    "end": 1783281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1782981600000&endTime=1783281599999&limit=1000",
+    "sha256": "4193cceaec25e82c42f78f7de2bbb431d450da09b5e77a5049c3179b8ac716c0"
+  },
+  {
+    "activo": "BTC",
+    "start": 1783281600000,
+    "end": 1783581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1783281600000&endTime=1783581599999&limit=1000",
+    "sha256": "b281559cc94a968ec6d4d50eeb57b4e3da4c08f908181d02c8c3bf5d273d5a2b"
+  },
+  {
+    "activo": "BTC",
+    "start": 1783581600000,
+    "end": 1783881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1783581600000&endTime=1783881599999&limit=1000",
+    "sha256": "52cb3d57cbdd647f647fc174503af961cbf2809423e20c164ee86271c644b728"
+  },
+  {
+    "activo": "BTC",
+    "start": 1783881600000,
+    "end": 1784181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1783881600000&endTime=1784181599999&limit=1000",
+    "sha256": "2510caf6691b321a56fd4c4cf02875503cdc76ce683dba6a12ba79b612b8eb02"
+  },
+  {
+    "activo": "BTC",
+    "start": 1784181600000,
+    "end": 1784481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1784181600000&endTime=1784481599999&limit=1000",
+    "sha256": "c928283e05f795cea0f1ea2933537dd13ef98c2d13ee508c47884c38cbd8d6a0"
+  },
+  {
+    "activo": "BTC",
+    "start": 1784481600000,
+    "end": 1784781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1784481600000&endTime=1784781599999&limit=1000",
+    "sha256": "f2d1dcf872af1e7ce51dbdd69c28728c20aaf041d38d0172dcb97da096e034f2"
+  },
+  {
+    "activo": "BTC",
+    "start": 1784781600000,
+    "end": 1785081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1784781600000&endTime=1785081599999&limit=1000",
+    "sha256": "8f8c02812d8b413d97a4cbf0ff4df25a9500a5603e70088b5f0ab1cf83675359"
+  },
+  {
+    "activo": "BTC",
+    "start": 1785081600000,
+    "end": 1785381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1785081600000&endTime=1785381599999&limit=1000",
+    "sha256": "59eb06050e24fc917e937e8556fcd5ccf718b2ef9613cf1272648e1085f24351"
+  },
+  {
+    "activo": "BTC",
+    "start": 1785381600000,
+    "end": 1785681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1785381600000&endTime=1785681599999&limit=1000",
+    "sha256": "c7ab644dea89976d59832114533fad8da6ed32f6d3138c727de862562b55d974"
+  },
+  {
+    "activo": "BTC",
+    "start": 1785681600000,
+    "end": 1785981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1785681600000&endTime=1785981599999&limit=1000",
+    "sha256": "ae6c8307ba7fcb9c2d1126d550741fd88e0bd79ba04e4e5381a19b26ba7fac3f"
+  },
+  {
+    "activo": "BTC",
+    "start": 1785981600000,
+    "end": 1786281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1785981600000&endTime=1786281599999&limit=1000",
+    "sha256": "3e7659b33a79ab9580e35ba070964aed286be0e23c4830696174c4360ad07a89"
+  },
+  {
+    "activo": "BTC",
+    "start": 1786281600000,
+    "end": 1786581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1786281600000&endTime=1786581599999&limit=1000",
+    "sha256": "2ed0567ef8512d70b6d47cefc66fb993f35165b8521ad4b26aa33ffe0de79727"
+  },
+  {
+    "activo": "BTC",
+    "start": 1786581600000,
+    "end": 1786881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1786581600000&endTime=1786881599999&limit=1000",
+    "sha256": "52b365294fc4e5a7faf1ee0649966a871989495a894d4032f38426528bec235f"
+  },
+  {
+    "activo": "BTC",
+    "start": 1786881600000,
+    "end": 1787181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1786881600000&endTime=1787181599999&limit=1000",
+    "sha256": "426acd076791c8f285c178b3ff96f2994710f968dbdf26d8e430eb42a1e57aad"
+  },
+  {
+    "activo": "BTC",
+    "start": 1787181600000,
+    "end": 1787481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1787181600000&endTime=1787481599999&limit=1000",
+    "sha256": "5c86b572a904ccb01d0519a9862c404bc996f351a6d1f78ddc86f8afe9277d69"
+  },
+  {
+    "activo": "BTC",
+    "start": 1787481600000,
+    "end": 1787781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1787481600000&endTime=1787781599999&limit=1000",
+    "sha256": "b2754641a2eefd733811d45953b09b2855f39c95933d2d8c2b793c7cfc5dcdec"
+  },
+  {
+    "activo": "BTC",
+    "start": 1787781600000,
+    "end": 1788081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1787781600000&endTime=1788081599999&limit=1000",
+    "sha256": "163467cf36aa7d93b67510d49f50fc3ff2a29e27acc8b3a3fa4bdd8f2355892e"
+  },
+  {
+    "activo": "BTC",
+    "start": 1788081600000,
+    "end": 1788381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1788081600000&endTime=1788381599999&limit=1000",
+    "sha256": "d07c3705c43d5081dd0e59ec7ded6120f377e566cf1cb0bfcd6b8683643c3ae2"
+  },
+  {
+    "activo": "BTC",
+    "start": 1788381600000,
+    "end": 1788681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1788381600000&endTime=1788681599999&limit=1000",
+    "sha256": "cc01cbcd72e868af862fa996712e6b035d316e62ae94ac83b4034e1ea0275225"
+  },
+  {
+    "activo": "BTC",
+    "start": 1788681600000,
+    "end": 1788981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1788681600000&endTime=1788981599999&limit=1000",
+    "sha256": "f8790d9b78ed69a28e03a48c0c587e3bee39fd8ef53311f6e136831f74a2be00"
+  },
+  {
+    "activo": "BTC",
+    "start": 1788981600000,
+    "end": 1789281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1788981600000&endTime=1789281599999&limit=1000",
+    "sha256": "89c6f1cbaa9fc29127db19f44c33db672c21ab3697a1a4b632c63f58f01a6df9"
+  },
+  {
+    "activo": "BTC",
+    "start": 1789281600000,
+    "end": 1789581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1789281600000&endTime=1789581599999&limit=1000",
+    "sha256": "8d60050ee4971f2a2cff16d3c1cac22fecc7e5a260dbb5394496e5bba904c70c"
+  },
+  {
+    "activo": "BTC",
+    "start": 1789581600000,
+    "end": 1789881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1789581600000&endTime=1789881599999&limit=1000",
+    "sha256": "f8464de76ebeff63bd92fbc025ebf0233c1957917fa532ba49086d12175aa143"
+  },
+  {
+    "activo": "BTC",
+    "start": 1789881600000,
+    "end": 1790181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1789881600000&endTime=1790181599999&limit=1000",
+    "sha256": "79e69df6cf05f0f6d7c2e4c176ac14ddb47e63c26d70efdc2a932865fbbb96df"
+  },
+  {
+    "activo": "BTC",
+    "start": 1790181600000,
+    "end": 1790481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1790181600000&endTime=1790481599999&limit=1000",
+    "sha256": "192ba5fe5e3df231690f2b9504eb06022add875dc856448fa435196d116b97d1"
+  },
+  {
+    "activo": "BTC",
+    "start": 1790481600000,
+    "end": 1790781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1790481600000&endTime=1790781599999&limit=1000",
+    "sha256": "a7636aa720fa7257c0c54bb0c3f9f4ec4fa563e0e9a0a577cab1c8a1c28ba737"
+  },
+  {
+    "activo": "BTC",
+    "start": 1790781600000,
+    "end": 1791081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1790781600000&endTime=1791081599999&limit=1000",
+    "sha256": "626248e3c5de0b8b13c51bb697026fdc8a47f774aa29d41a79dddc5b6ce8f866"
+  },
+  {
+    "activo": "BTC",
+    "start": 1791081600000,
+    "end": 1791381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1791081600000&endTime=1791381599999&limit=1000",
+    "sha256": "0f47cb951c7f3cb56a2172c43de8780723865b1da36b7b3929b28c9398acb551"
+  },
+  {
+    "activo": "BTC",
+    "start": 1791381600000,
+    "end": 1791681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1791381600000&endTime=1791681599999&limit=1000",
+    "sha256": "162431751cb0f741d909d11b39610168f80711bc2bba20b7f55aca47d3c99015"
+  },
+  {
+    "activo": "BTC",
+    "start": 1791681600000,
+    "end": 1791981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1791681600000&endTime=1791981599999&limit=1000",
+    "sha256": "d4a44db3a66f4cf749ecbde6f977ba09ddd1158bb578dfdc2863155240a5ee6c"
+  },
+  {
+    "activo": "BTC",
+    "start": 1791981600000,
+    "end": 1792281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1791981600000&endTime=1792281599999&limit=1000",
+    "sha256": "34a3e264fdcd4681942f5f570875934dd4d08d0e67afa1479635810b98eb82ec"
+  },
+  {
+    "activo": "BTC",
+    "start": 1792281600000,
+    "end": 1792581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1792281600000&endTime=1792581599999&limit=1000",
+    "sha256": "2dac15f65a9966fbd275fe9237388988e01550d6728e39a6edc88325b5ecadbb"
+  },
+  {
+    "activo": "BTC",
+    "start": 1792581600000,
+    "end": 1792881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1792581600000&endTime=1792881599999&limit=1000",
+    "sha256": "2a313240919bffafdb4b0576f0391799ef6445303eeb06c990e076f1af3c7e7b"
+  },
+  {
+    "activo": "BTC",
+    "start": 1792881600000,
+    "end": 1793181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1792881600000&endTime=1793181599999&limit=1000",
+    "sha256": "bbf408a10a6b330c2e552612a7af17cb5a84786e408c1f3bd23381cba41ce995"
+  },
+  {
+    "activo": "BTC",
+    "start": 1793181600000,
+    "end": 1793481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1793181600000&endTime=1793481599999&limit=1000",
+    "sha256": "2fd53d4c11bed62e3b1d30aae1cf41831307bebdddc0e36e471283b98aac4d6b"
+  },
+  {
+    "activo": "BTC",
+    "start": 1793481600000,
+    "end": 1793781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1793481600000&endTime=1793781599999&limit=1000",
+    "sha256": "3d0f59b3036a6fbf727a6f329a29dcffde41fb29026e518234442906592ef9dd"
+  },
+  {
+    "activo": "BTC",
+    "start": 1793781600000,
+    "end": 1794081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1793781600000&endTime=1794081599999&limit=1000",
+    "sha256": "e3476fd50a372eb0506f18257e50cb03d8bcf7ea3672d396a73a9a703f6146e1"
+  },
+  {
+    "activo": "BTC",
+    "start": 1794081600000,
+    "end": 1794381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1794081600000&endTime=1794381599999&limit=1000",
+    "sha256": "70a5803f1ee107804bbbc047364946ad1546a18ebb04a10a61d8fda3939c255c"
+  },
+  {
+    "activo": "BTC",
+    "start": 1794381600000,
+    "end": 1794681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1794381600000&endTime=1794681599999&limit=1000",
+    "sha256": "e5025906c3c6b9c8e5f37cf722f67428a495ff6618ebbb2fe64ac84937827ebc"
+  },
+  {
+    "activo": "BTC",
+    "start": 1794681600000,
+    "end": 1794981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1794681600000&endTime=1794981599999&limit=1000",
+    "sha256": "546b6f8778a5135ec1f4e6114b81e50e7ad7cf7607f032a4c38dafcc5ddb8221"
+  },
+  {
+    "activo": "BTC",
+    "start": 1794981600000,
+    "end": 1795281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1794981600000&endTime=1795281599999&limit=1000",
+    "sha256": "344391428c20fd3ce37d3bb693cc8da91f197368d99a824308160912b251a6ee"
+  },
+  {
+    "activo": "BTC",
+    "start": 1795281600000,
+    "end": 1795581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1795281600000&endTime=1795581599999&limit=1000",
+    "sha256": "d3ba903c19a91ac7484a239feefe203f07533f978884c4812e5d7b5a95003bde"
+  },
+  {
+    "activo": "BTC",
+    "start": 1795581600000,
+    "end": 1795881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1795581600000&endTime=1795881599999&limit=1000",
+    "sha256": "91bcb6ab9fd0a4899eaeafa19b640e2f810634b85e126259cb34940e23642dd8"
+  },
+  {
+    "activo": "BTC",
+    "start": 1795881600000,
+    "end": 1796083200000,
+    "filas": 672,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1795881600000&endTime=1796083199999&limit=1000",
+    "sha256": "a0ee45f2cd94507f803001f9cc5bbda9bf7c9adc85a542948f36e7bdead19ef3"
+  },
+  {
+    "activo": "ETH",
+    "start": 1781481600000,
+    "end": 1781781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1781481600000&endTime=1781781599999&limit=1000",
+    "sha256": "18477332046d3b8f0b837b7013cd38d20e7befedf6bb2d80c0c3c0518be410df"
+  },
+  {
+    "activo": "ETH",
+    "start": 1781781600000,
+    "end": 1782081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1781781600000&endTime=1782081599999&limit=1000",
+    "sha256": "04e9bf9fd5002aeb458a0ad1d3c5665d197ce50401914de7dee751341fb2d0c0"
+  },
+  {
+    "activo": "ETH",
+    "start": 1782081600000,
+    "end": 1782381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1782081600000&endTime=1782381599999&limit=1000",
+    "sha256": "eb9e4a7f159e5e265656262e1eee1bcef61dfeb6de37daffbbb820d87348ef6a"
+  },
+  {
+    "activo": "ETH",
+    "start": 1782381600000,
+    "end": 1782681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1782381600000&endTime=1782681599999&limit=1000",
+    "sha256": "8b70f7d29e592a229fa63637c3f149106219885fb108d0644885aa04d61ea177"
+  },
+  {
+    "activo": "ETH",
+    "start": 1782681600000,
+    "end": 1782981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1782681600000&endTime=1782981599999&limit=1000",
+    "sha256": "47d502c62be12764022e98a951591142b6092c10a4770cf22c2705839a312bb2"
+  },
+  {
+    "activo": "ETH",
+    "start": 1782981600000,
+    "end": 1783281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1782981600000&endTime=1783281599999&limit=1000",
+    "sha256": "70db502dfc702be5c8292276ce16d527a8a6054a7b10b876c7ed0e3e386b4fa0"
+  },
+  {
+    "activo": "ETH",
+    "start": 1783281600000,
+    "end": 1783581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1783281600000&endTime=1783581599999&limit=1000",
+    "sha256": "9a04ad2704e9678ba7eda19569d3c5a364c2070632baebd120fe129fad24da50"
+  },
+  {
+    "activo": "ETH",
+    "start": 1783581600000,
+    "end": 1783881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1783581600000&endTime=1783881599999&limit=1000",
+    "sha256": "3da51a65bf77abf410f7f54fdac6a286c450d6ab8f58321d013fd70b188c322a"
+  },
+  {
+    "activo": "ETH",
+    "start": 1783881600000,
+    "end": 1784181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1783881600000&endTime=1784181599999&limit=1000",
+    "sha256": "3868c02b4b5ac39a93075091b0c362a484031ed4ff673f0ed6bd86a23226064f"
+  },
+  {
+    "activo": "ETH",
+    "start": 1784181600000,
+    "end": 1784481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1784181600000&endTime=1784481599999&limit=1000",
+    "sha256": "d86f44b66ff862a8e7a765caf4ff0ad227f28dfd0e4c3e114e6c06f0c2b29c50"
+  },
+  {
+    "activo": "ETH",
+    "start": 1784481600000,
+    "end": 1784781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1784481600000&endTime=1784781599999&limit=1000",
+    "sha256": "efd6c154a3f7e747e9f9f070d2e2174dd0691aa35a97b48120303e16a53039e2"
+  },
+  {
+    "activo": "ETH",
+    "start": 1784781600000,
+    "end": 1785081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1784781600000&endTime=1785081599999&limit=1000",
+    "sha256": "2341d41dbb2e62393954f7557b570c981efe2e1149d582db6ad232252b65981b"
+  },
+  {
+    "activo": "ETH",
+    "start": 1785081600000,
+    "end": 1785381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1785081600000&endTime=1785381599999&limit=1000",
+    "sha256": "e700b01775c33e87a4a478f2ae9df0204aeaf8ffeb0768101eada60d9ed18f6a"
+  },
+  {
+    "activo": "ETH",
+    "start": 1785381600000,
+    "end": 1785681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1785381600000&endTime=1785681599999&limit=1000",
+    "sha256": "a97d7bcbc6908114ca2e25152efac62a2cb58754e81e61c4ed5b3181bfecf21e"
+  },
+  {
+    "activo": "ETH",
+    "start": 1785681600000,
+    "end": 1785981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1785681600000&endTime=1785981599999&limit=1000",
+    "sha256": "8dbfc5b805a860296c5f178ca66a8c2244f427bba170235801c6c3ee26c71560"
+  },
+  {
+    "activo": "ETH",
+    "start": 1785981600000,
+    "end": 1786281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1785981600000&endTime=1786281599999&limit=1000",
+    "sha256": "b4eec0fec6d04d72190f088fe47e1b15e37c1e0f3dd237c526b6b6c13bf7fe95"
+  },
+  {
+    "activo": "ETH",
+    "start": 1786281600000,
+    "end": 1786581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1786281600000&endTime=1786581599999&limit=1000",
+    "sha256": "01dc26d8c38099853cf9016c1143a28653290dd4a406543d0b53938d026163b7"
+  },
+  {
+    "activo": "ETH",
+    "start": 1786581600000,
+    "end": 1786881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1786581600000&endTime=1786881599999&limit=1000",
+    "sha256": "cc9308cafd8e73bf7ceb4aa65a83e1e0381ba14929122945623f82ab096d5ac7"
+  },
+  {
+    "activo": "ETH",
+    "start": 1786881600000,
+    "end": 1787181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1786881600000&endTime=1787181599999&limit=1000",
+    "sha256": "47a8b2843bd21297e0fdc2aaa6077bf31cdf0ae0641467d9cb8807342ba6245b"
+  },
+  {
+    "activo": "ETH",
+    "start": 1787181600000,
+    "end": 1787481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1787181600000&endTime=1787481599999&limit=1000",
+    "sha256": "9420cb591d5a8835c6dda6572faf48e1ad6ff7f4b1e237ae4ea7e9a5d0a44100"
+  },
+  {
+    "activo": "ETH",
+    "start": 1787481600000,
+    "end": 1787781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1787481600000&endTime=1787781599999&limit=1000",
+    "sha256": "02325c13f1e4ce0f6ef4db1d0e6b2d9dbad1d018f04a3af842b64c9d08f37af4"
+  },
+  {
+    "activo": "ETH",
+    "start": 1787781600000,
+    "end": 1788081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1787781600000&endTime=1788081599999&limit=1000",
+    "sha256": "407089b8c44e69a9df983d8fdada918d74114fd06705e94c65dd0465fcbf5e20"
+  },
+  {
+    "activo": "ETH",
+    "start": 1788081600000,
+    "end": 1788381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1788081600000&endTime=1788381599999&limit=1000",
+    "sha256": "07d97e33b84db795820952e83c4dfc07cbdbf17607aea45f2a8f45f3095f9369"
+  },
+  {
+    "activo": "ETH",
+    "start": 1788381600000,
+    "end": 1788681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1788381600000&endTime=1788681599999&limit=1000",
+    "sha256": "818d924796a678cf9b1d6d68e9106512666ecea460c07c1f7c75a70ca672d081"
+  },
+  {
+    "activo": "ETH",
+    "start": 1788681600000,
+    "end": 1788981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1788681600000&endTime=1788981599999&limit=1000",
+    "sha256": "6cef2bdc68841131dd526257312901bdd8b0d98d104263ae133a5f3fa478523e"
+  },
+  {
+    "activo": "ETH",
+    "start": 1788981600000,
+    "end": 1789281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1788981600000&endTime=1789281599999&limit=1000",
+    "sha256": "f515b483c146a1b85aac8b8e2604f62483e457661157374ed4b2911eb9d02014"
+  },
+  {
+    "activo": "ETH",
+    "start": 1789281600000,
+    "end": 1789581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1789281600000&endTime=1789581599999&limit=1000",
+    "sha256": "c8f38b9ec05207b5714d0805a01ff7a600b7f00ff8db57224e57e557a1f59b65"
+  },
+  {
+    "activo": "ETH",
+    "start": 1789581600000,
+    "end": 1789881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1789581600000&endTime=1789881599999&limit=1000",
+    "sha256": "31548907fc09c6298e1465e8227fabc556e62ca32b4bd970405c54c260ad9823"
+  },
+  {
+    "activo": "ETH",
+    "start": 1789881600000,
+    "end": 1790181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1789881600000&endTime=1790181599999&limit=1000",
+    "sha256": "e93b11c00733c6045f74a88be83bc352fa6643cd50d9fa10d3fe4da59098a14e"
+  },
+  {
+    "activo": "ETH",
+    "start": 1790181600000,
+    "end": 1790481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1790181600000&endTime=1790481599999&limit=1000",
+    "sha256": "04c4bc3796ea1b00739497ce7c7dc9a6512a03efe55c43c351e4bc92dd4af4a2"
+  },
+  {
+    "activo": "ETH",
+    "start": 1790481600000,
+    "end": 1790781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1790481600000&endTime=1790781599999&limit=1000",
+    "sha256": "3ddf4e28d603217dd19d6067ac1948fdfdf3c94b7274faad27048dde33399ce1"
+  },
+  {
+    "activo": "ETH",
+    "start": 1790781600000,
+    "end": 1791081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1790781600000&endTime=1791081599999&limit=1000",
+    "sha256": "81f7b299bea4c5d45c3bd6bcf70675d1ea482c9e0bf1351b6bb5db9dc6d82470"
+  },
+  {
+    "activo": "ETH",
+    "start": 1791081600000,
+    "end": 1791381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1791081600000&endTime=1791381599999&limit=1000",
+    "sha256": "3879ae74b3bec0156774258ca53f7c40b99f59fc42849ad17baeb084006c384a"
+  },
+  {
+    "activo": "ETH",
+    "start": 1791381600000,
+    "end": 1791681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1791381600000&endTime=1791681599999&limit=1000",
+    "sha256": "b15ee4488779ff64b8011cb1ee7e9a1da417e34cbce132ee897bced30f440d9c"
+  },
+  {
+    "activo": "ETH",
+    "start": 1791681600000,
+    "end": 1791981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1791681600000&endTime=1791981599999&limit=1000",
+    "sha256": "97ae99681851a2373c1519d260dbada530539c847a76b9697ec3ff0f9728e9b2"
+  },
+  {
+    "activo": "ETH",
+    "start": 1791981600000,
+    "end": 1792281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1791981600000&endTime=1792281599999&limit=1000",
+    "sha256": "770def496d3281fc1b71862c9897f9039245e162888ecdc248508f7fea76db7a"
+  },
+  {
+    "activo": "ETH",
+    "start": 1792281600000,
+    "end": 1792581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1792281600000&endTime=1792581599999&limit=1000",
+    "sha256": "c621193f3173e4da9ce1befe69cb11c5491033548afd13c06059f5b6c5227377"
+  },
+  {
+    "activo": "ETH",
+    "start": 1792581600000,
+    "end": 1792881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1792581600000&endTime=1792881599999&limit=1000",
+    "sha256": "2ca9d00516ad9ffa023a0639d5a1ab27ea917b099f1f709db1480bdb422dc466"
+  },
+  {
+    "activo": "ETH",
+    "start": 1792881600000,
+    "end": 1793181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1792881600000&endTime=1793181599999&limit=1000",
+    "sha256": "1a2e22bfd4b67869c5322eb44959e658bc5e2174999b5b27d974e2a429a6983c"
+  },
+  {
+    "activo": "ETH",
+    "start": 1793181600000,
+    "end": 1793481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1793181600000&endTime=1793481599999&limit=1000",
+    "sha256": "b4fed27c211c654a92ab76f8b6ec20987163d1198a9911a417cb1b0e86190d0f"
+  },
+  {
+    "activo": "ETH",
+    "start": 1793481600000,
+    "end": 1793781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1793481600000&endTime=1793781599999&limit=1000",
+    "sha256": "d6c52ee4a45c345d3fd78bfbe786bfe2534c940494e2de63767d2ef0ef0402f4"
+  },
+  {
+    "activo": "ETH",
+    "start": 1793781600000,
+    "end": 1794081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1793781600000&endTime=1794081599999&limit=1000",
+    "sha256": "e64184ccfb00472e8646984e749fed7924bc974e3c7438249139caa7efd88373"
+  },
+  {
+    "activo": "ETH",
+    "start": 1794081600000,
+    "end": 1794381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1794081600000&endTime=1794381599999&limit=1000",
+    "sha256": "adf483c5234527229b49540ca5137c7ef082a6829fccc1be8a45bfbc6c3ba7f1"
+  },
+  {
+    "activo": "ETH",
+    "start": 1794381600000,
+    "end": 1794681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1794381600000&endTime=1794681599999&limit=1000",
+    "sha256": "f6cc89e7b7ab6b972859dc4ee86cd0bcf51a85135e0f2a137d1ddf161e40053a"
+  },
+  {
+    "activo": "ETH",
+    "start": 1794681600000,
+    "end": 1794981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1794681600000&endTime=1794981599999&limit=1000",
+    "sha256": "41d75daa21d6ebfff9437fb680dc36ea4109af5d71cc315247b120ca2b33201b"
+  },
+  {
+    "activo": "ETH",
+    "start": 1794981600000,
+    "end": 1795281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1794981600000&endTime=1795281599999&limit=1000",
+    "sha256": "a6097ca6cd858e9f31dfe4a0fb24762b7fdb5df49bb0ed89abe03e4b500f3e13"
+  },
+  {
+    "activo": "ETH",
+    "start": 1795281600000,
+    "end": 1795581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1795281600000&endTime=1795581599999&limit=1000",
+    "sha256": "0baaacdce3d021b28fc5f82ee565da8fccb59d61aece4ae4d8d84ef88ccd73ef"
+  },
+  {
+    "activo": "ETH",
+    "start": 1795581600000,
+    "end": 1795881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1795581600000&endTime=1795881599999&limit=1000",
+    "sha256": "e938b01a6fa890e76c62ae2e9b7e4fd2d719854aaf99c1ac3480ca4f4bec5cc0"
+  },
+  {
+    "activo": "ETH",
+    "start": 1795881600000,
+    "end": 1796083200000,
+    "filas": 672,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&startTime=1795881600000&endTime=1796083199999&limit=1000",
+    "sha256": "4329f4f12f6157edd0949428a05c851ccaa13c7e637f027fa68f7c02ac11dccb"
+  },
+  {
+    "activo": "SOL",
+    "start": 1781481600000,
+    "end": 1781781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1781481600000&endTime=1781781599999&limit=1000",
+    "sha256": "1b4c642a2f87daa8594e16224de390e5d41d2a248bfe0574d210eb7a81044b45"
+  },
+  {
+    "activo": "SOL",
+    "start": 1781781600000,
+    "end": 1782081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1781781600000&endTime=1782081599999&limit=1000",
+    "sha256": "65e4280729b14b6c8a37e044053d9358d5efe143ce934f9153817dd55268984d"
+  },
+  {
+    "activo": "SOL",
+    "start": 1782081600000,
+    "end": 1782381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1782081600000&endTime=1782381599999&limit=1000",
+    "sha256": "708938fe45ef40d861f215b1813f0a5d7412179646ab312b71f5c7c676cb95d6"
+  },
+  {
+    "activo": "SOL",
+    "start": 1782381600000,
+    "end": 1782681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1782381600000&endTime=1782681599999&limit=1000",
+    "sha256": "8e78fe5b7fd1e94c154550c94ecdbbb2a4ea5fc9c5be2afb24c33b9f70bdab7f"
+  },
+  {
+    "activo": "SOL",
+    "start": 1782681600000,
+    "end": 1782981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1782681600000&endTime=1782981599999&limit=1000",
+    "sha256": "ee2cad22f4d13b7c734969f9bdcb69e557b9deaac00311e17227e3774264d6e2"
+  },
+  {
+    "activo": "SOL",
+    "start": 1782981600000,
+    "end": 1783281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1782981600000&endTime=1783281599999&limit=1000",
+    "sha256": "1af58ec6aeace0b44d7b931b21c003ee99b72da6e4f40d93b17ef2c8ffc786fd"
+  },
+  {
+    "activo": "SOL",
+    "start": 1783281600000,
+    "end": 1783581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1783281600000&endTime=1783581599999&limit=1000",
+    "sha256": "c967474ce8bd5d3eea05e473545d3891e022ca0491266a75ac318d0a332d8227"
+  },
+  {
+    "activo": "SOL",
+    "start": 1783581600000,
+    "end": 1783881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1783581600000&endTime=1783881599999&limit=1000",
+    "sha256": "e70644d08609e3b2aeee7264b920a9d8987b51d6ce240f9b0918d6b13825831a"
+  },
+  {
+    "activo": "SOL",
+    "start": 1783881600000,
+    "end": 1784181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1783881600000&endTime=1784181599999&limit=1000",
+    "sha256": "ac016d6226b4ccfab0bed796c2b754230ae40c18ab828c9261025a27d716ac97"
+  },
+  {
+    "activo": "SOL",
+    "start": 1784181600000,
+    "end": 1784481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1784181600000&endTime=1784481599999&limit=1000",
+    "sha256": "f1bf2e1f3492f7f2692e1c4ea520cf2c02e270a834003f7d479319190fd7f4c4"
+  },
+  {
+    "activo": "SOL",
+    "start": 1784481600000,
+    "end": 1784781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1784481600000&endTime=1784781599999&limit=1000",
+    "sha256": "3e790fdc2423ede7acfef0ed77cd72e55c544a9aa2c77c62d8ccedb5901a7303"
+  },
+  {
+    "activo": "SOL",
+    "start": 1784781600000,
+    "end": 1785081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1784781600000&endTime=1785081599999&limit=1000",
+    "sha256": "116c13b2c747fa3c27dd8dde0078d936b81ae010b0e331bb1ebc47e27ba6537c"
+  },
+  {
+    "activo": "SOL",
+    "start": 1785081600000,
+    "end": 1785381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1785081600000&endTime=1785381599999&limit=1000",
+    "sha256": "c6dce4eb7e4c8c7c0ccf1c0ce40b758630937273c18648bbda4df8f5775d0de7"
+  },
+  {
+    "activo": "SOL",
+    "start": 1785381600000,
+    "end": 1785681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1785381600000&endTime=1785681599999&limit=1000",
+    "sha256": "fa0f7c1b9d433f6a0adf2c2baab0232e00532bb83c3075857b36c6391d4890e6"
+  },
+  {
+    "activo": "SOL",
+    "start": 1785681600000,
+    "end": 1785981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1785681600000&endTime=1785981599999&limit=1000",
+    "sha256": "e29fbbde218d90ab179106ff2cc5d91357a1997e5491fcbebd3487b306662979"
+  },
+  {
+    "activo": "SOL",
+    "start": 1785981600000,
+    "end": 1786281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1785981600000&endTime=1786281599999&limit=1000",
+    "sha256": "68ba59bb66d586298accc52c31103e52657dd2e3b62f05dae34bb90a8228019d"
+  },
+  {
+    "activo": "SOL",
+    "start": 1786281600000,
+    "end": 1786581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1786281600000&endTime=1786581599999&limit=1000",
+    "sha256": "7f341732e6a24c86d6dbe93be094b56761be7d606135021ce44e1573fd904789"
+  },
+  {
+    "activo": "SOL",
+    "start": 1786581600000,
+    "end": 1786881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1786581600000&endTime=1786881599999&limit=1000",
+    "sha256": "a0f0992b85fb864a1d1ed708a59b71e50f0d3ba07e6c88c39ea60851e625858b"
+  },
+  {
+    "activo": "SOL",
+    "start": 1786881600000,
+    "end": 1787181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1786881600000&endTime=1787181599999&limit=1000",
+    "sha256": "21fd4119e7a0b1486151c903eae3bfd61c2289a973c120c1efe34564dc79831c"
+  },
+  {
+    "activo": "SOL",
+    "start": 1787181600000,
+    "end": 1787481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1787181600000&endTime=1787481599999&limit=1000",
+    "sha256": "e6a77e2830fa9d7b3d7ba5d479943969abd13fc846621abebdc89dc6185c8024"
+  },
+  {
+    "activo": "SOL",
+    "start": 1787481600000,
+    "end": 1787781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1787481600000&endTime=1787781599999&limit=1000",
+    "sha256": "8eef3e322e2d3454cab975e887c5e335b3a6eedf5b960e1b9d8811820d491145"
+  },
+  {
+    "activo": "SOL",
+    "start": 1787781600000,
+    "end": 1788081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1787781600000&endTime=1788081599999&limit=1000",
+    "sha256": "bd3884adf74daff724adf4ad4a017892ba8197642ffb258ebdbf86ad87278483"
+  },
+  {
+    "activo": "SOL",
+    "start": 1788081600000,
+    "end": 1788381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1788081600000&endTime=1788381599999&limit=1000",
+    "sha256": "2de0f5b26690c7cffad2a1e834454078cd3ede331abc71a38d3339edf9f9bdc0"
+  },
+  {
+    "activo": "SOL",
+    "start": 1788381600000,
+    "end": 1788681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1788381600000&endTime=1788681599999&limit=1000",
+    "sha256": "ab5866c23cf86a7ac75e9ce2bd187aa3879c5cf0d3991d3e6be37fe3018c7423"
+  },
+  {
+    "activo": "SOL",
+    "start": 1788681600000,
+    "end": 1788981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1788681600000&endTime=1788981599999&limit=1000",
+    "sha256": "04a55cef37ec2fce0505d212d0d89364d8788ccf60196e5577e454f4caac3375"
+  },
+  {
+    "activo": "SOL",
+    "start": 1788981600000,
+    "end": 1789281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1788981600000&endTime=1789281599999&limit=1000",
+    "sha256": "dc34a3654929c52ba417c0ff06149f26e3d81b7371b77cdaeff206e1ad21f667"
+  },
+  {
+    "activo": "SOL",
+    "start": 1789281600000,
+    "end": 1789581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1789281600000&endTime=1789581599999&limit=1000",
+    "sha256": "12be4d5b9f8a593dab75720b9162fc7c7bfab60d8ab631e8cd3e068cfa3b156d"
+  },
+  {
+    "activo": "SOL",
+    "start": 1789581600000,
+    "end": 1789881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1789581600000&endTime=1789881599999&limit=1000",
+    "sha256": "76b7f3f66df3359ad90b3353490e02ed486648533f3009a16481d994ef325330"
+  },
+  {
+    "activo": "SOL",
+    "start": 1789881600000,
+    "end": 1790181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1789881600000&endTime=1790181599999&limit=1000",
+    "sha256": "63722f0b654f60c1913bbaf7251ea9e27f52a04ff95240757a0698972de672fb"
+  },
+  {
+    "activo": "SOL",
+    "start": 1790181600000,
+    "end": 1790481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1790181600000&endTime=1790481599999&limit=1000",
+    "sha256": "94574446b09f9f5574d103c5677b2c521b8f854828c56a1811dcfbb17ff25cbc"
+  },
+  {
+    "activo": "SOL",
+    "start": 1790481600000,
+    "end": 1790781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1790481600000&endTime=1790781599999&limit=1000",
+    "sha256": "a607a0d72dfe8cb8f9698195d4702facdc6aa511a08015b979f7c4fd0c784a4f"
+  },
+  {
+    "activo": "SOL",
+    "start": 1790781600000,
+    "end": 1791081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1790781600000&endTime=1791081599999&limit=1000",
+    "sha256": "2d4690a5029c4075b22550980f8be180bb351e9759f7f4715fbb84dde719ea0e"
+  },
+  {
+    "activo": "SOL",
+    "start": 1791081600000,
+    "end": 1791381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1791081600000&endTime=1791381599999&limit=1000",
+    "sha256": "59e752dd0c49cd62671f66477a55b7460c2f268ba0486dc7340ff99844e495f4"
+  },
+  {
+    "activo": "SOL",
+    "start": 1791381600000,
+    "end": 1791681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1791381600000&endTime=1791681599999&limit=1000",
+    "sha256": "8b6dbb4ca0ba9b6d3ab54efb9840dccb5e7075f4db200973d717f5e9243100c1"
+  },
+  {
+    "activo": "SOL",
+    "start": 1791681600000,
+    "end": 1791981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1791681600000&endTime=1791981599999&limit=1000",
+    "sha256": "0eb5723f5bedf446d61ee6c1257150ae4313e1d2191bffe4e9caf9f299c4fde5"
+  },
+  {
+    "activo": "SOL",
+    "start": 1791981600000,
+    "end": 1792281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1791981600000&endTime=1792281599999&limit=1000",
+    "sha256": "9b60bf68c43ad1db32f90da2f9fc94c97bec0b15cdf319129b4022e582221c18"
+  },
+  {
+    "activo": "SOL",
+    "start": 1792281600000,
+    "end": 1792581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1792281600000&endTime=1792581599999&limit=1000",
+    "sha256": "ceb41e8d282aad5a853497482fe5bb78b87f57b2276f56f4326c396416499b57"
+  },
+  {
+    "activo": "SOL",
+    "start": 1792581600000,
+    "end": 1792881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1792581600000&endTime=1792881599999&limit=1000",
+    "sha256": "03a11122b938e8138535f9a0d6d622d7e1628e3c7798829b7e6d5e37259b3e59"
+  },
+  {
+    "activo": "SOL",
+    "start": 1792881600000,
+    "end": 1793181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1792881600000&endTime=1793181599999&limit=1000",
+    "sha256": "a3c2e1cf382417ec2c67d1cf34015501ee0b578a3360474288f121370571b240"
+  },
+  {
+    "activo": "SOL",
+    "start": 1793181600000,
+    "end": 1793481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1793181600000&endTime=1793481599999&limit=1000",
+    "sha256": "6d0ae506152199d47206cd672a8cf6e2696881ab013d1a0509c58e8d2279ace6"
+  },
+  {
+    "activo": "SOL",
+    "start": 1793481600000,
+    "end": 1793781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1793481600000&endTime=1793781599999&limit=1000",
+    "sha256": "ae8b5a16bea432cf08445e25417168a7fb994245de40add1fca7bad67574bae5"
+  },
+  {
+    "activo": "SOL",
+    "start": 1793781600000,
+    "end": 1794081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1793781600000&endTime=1794081599999&limit=1000",
+    "sha256": "421536b5fc89095ea38856c3406625e4a8b15e5049298fd80c1a12d05aa5911e"
+  },
+  {
+    "activo": "SOL",
+    "start": 1794081600000,
+    "end": 1794381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1794081600000&endTime=1794381599999&limit=1000",
+    "sha256": "6d226adb5afec042333b6014950cc9ef5c1974f40e73982ccab90521bda65849"
+  },
+  {
+    "activo": "SOL",
+    "start": 1794381600000,
+    "end": 1794681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1794381600000&endTime=1794681599999&limit=1000",
+    "sha256": "5c0d73021a732b5a077e91db04164f70e396ea650ca12005595d0fbbadfe021f"
+  },
+  {
+    "activo": "SOL",
+    "start": 1794681600000,
+    "end": 1794981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1794681600000&endTime=1794981599999&limit=1000",
+    "sha256": "7127b75df5a2887290d95aaf6612df58d86e1b299cb312c7ebab4da81850d1f5"
+  },
+  {
+    "activo": "SOL",
+    "start": 1794981600000,
+    "end": 1795281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1794981600000&endTime=1795281599999&limit=1000",
+    "sha256": "053f78f0e375d7fa58f7402594e62f5b6c4153815529b186688eada86a6355b3"
+  },
+  {
+    "activo": "SOL",
+    "start": 1795281600000,
+    "end": 1795581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1795281600000&endTime=1795581599999&limit=1000",
+    "sha256": "55bf5ba776f8348954338e207d0597ec2a390b9b6b4ef0ce58b52beb2429841a"
+  },
+  {
+    "activo": "SOL",
+    "start": 1795581600000,
+    "end": 1795881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1795581600000&endTime=1795881599999&limit=1000",
+    "sha256": "65718fd6b5dcb32e5890da752d79cfbbe368b5c471318e07b6481eae78998b9a"
+  },
+  {
+    "activo": "SOL",
+    "start": 1795881600000,
+    "end": 1796083200000,
+    "filas": 672,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=5m&startTime=1795881600000&endTime=1796083199999&limit=1000",
+    "sha256": "2c6326a0602dc64c690a1448a42f5709ded7706c94d1078ae20080ca21e226f5"
+  },
+  {
+    "activo": "XRP",
+    "start": 1781481600000,
+    "end": 1781781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1781481600000&endTime=1781781599999&limit=1000",
+    "sha256": "e743f9c4ba69624d00a25cfaa93840da4f3558047c809afbc5bf61f997edb2b5"
+  },
+  {
+    "activo": "XRP",
+    "start": 1781781600000,
+    "end": 1782081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1781781600000&endTime=1782081599999&limit=1000",
+    "sha256": "f08cbd9e059f369b3f0ba98e4ca7be6b738a795a03a845c4f1eeee91fcd4d9c0"
+  },
+  {
+    "activo": "XRP",
+    "start": 1782081600000,
+    "end": 1782381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1782081600000&endTime=1782381599999&limit=1000",
+    "sha256": "a3b2e00d2bf509ae14a5206ef5cfb407042b96ba83f6a167ebd2279a78043a9c"
+  },
+  {
+    "activo": "XRP",
+    "start": 1782381600000,
+    "end": 1782681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1782381600000&endTime=1782681599999&limit=1000",
+    "sha256": "0aeb87e09566e37dd523a74be04dd8e1b8f1bb7c19bed0201c22617561a92cad"
+  },
+  {
+    "activo": "XRP",
+    "start": 1782681600000,
+    "end": 1782981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1782681600000&endTime=1782981599999&limit=1000",
+    "sha256": "c88b7763d32bd2621b36f6adf58c0587113456de56818900f9b500929b49be01"
+  },
+  {
+    "activo": "XRP",
+    "start": 1782981600000,
+    "end": 1783281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1782981600000&endTime=1783281599999&limit=1000",
+    "sha256": "bc4d32daf6cf80984b38f2eab3fb55d138bd3652e5b4127625786fcb80162a7a"
+  },
+  {
+    "activo": "XRP",
+    "start": 1783281600000,
+    "end": 1783581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1783281600000&endTime=1783581599999&limit=1000",
+    "sha256": "fb2ee11537f142f598513b9a95a7921e1f600ca6511b60adb145326cbf911641"
+  },
+  {
+    "activo": "XRP",
+    "start": 1783581600000,
+    "end": 1783881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1783581600000&endTime=1783881599999&limit=1000",
+    "sha256": "f980456e7107dce99f406af56424c1cffb7fc294eb4df8fff0051e275f058780"
+  },
+  {
+    "activo": "XRP",
+    "start": 1783881600000,
+    "end": 1784181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1783881600000&endTime=1784181599999&limit=1000",
+    "sha256": "f3cee2a3ed993a0d5e4ae5d6ed4689ec1d66bd3a25511b9ca0e371e09fbb038c"
+  },
+  {
+    "activo": "XRP",
+    "start": 1784181600000,
+    "end": 1784481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1784181600000&endTime=1784481599999&limit=1000",
+    "sha256": "ed7bbca70c7e23015443d7fe38f7709f1aa538df4ba3b5b69fb017da1b4377dc"
+  },
+  {
+    "activo": "XRP",
+    "start": 1784481600000,
+    "end": 1784781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1784481600000&endTime=1784781599999&limit=1000",
+    "sha256": "87755a458e6ac7a2b75b8f37da52d2fdc21aec4537a122fb639c7284ac8b81dd"
+  },
+  {
+    "activo": "XRP",
+    "start": 1784781600000,
+    "end": 1785081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1784781600000&endTime=1785081599999&limit=1000",
+    "sha256": "f6ae1a51bc481dc51046eb567831e8567320f2f0181789e3311e7203842f3030"
+  },
+  {
+    "activo": "XRP",
+    "start": 1785081600000,
+    "end": 1785381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1785081600000&endTime=1785381599999&limit=1000",
+    "sha256": "f4ecf1549cf633c47ed8bd0295d9d00f46a4061b4fb0345642a73c3510fb76cc"
+  },
+  {
+    "activo": "XRP",
+    "start": 1785381600000,
+    "end": 1785681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1785381600000&endTime=1785681599999&limit=1000",
+    "sha256": "14b88ebf3cd86d6de7ac7275eb74a34663ffb2743d82e2158a38d5432a8e2ae2"
+  },
+  {
+    "activo": "XRP",
+    "start": 1785681600000,
+    "end": 1785981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1785681600000&endTime=1785981599999&limit=1000",
+    "sha256": "a5060cbcdb3c87aa764b85f73337dac2a65708e0fa8a78e37ebfdbd0fed1c0f1"
+  },
+  {
+    "activo": "XRP",
+    "start": 1785981600000,
+    "end": 1786281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1785981600000&endTime=1786281599999&limit=1000",
+    "sha256": "b19fe9b21df782b88407030fb984bdaac79ed9015bdfdc43f3c6fafdcccede83"
+  },
+  {
+    "activo": "XRP",
+    "start": 1786281600000,
+    "end": 1786581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1786281600000&endTime=1786581599999&limit=1000",
+    "sha256": "944bae6399aa7a26fd479eb2d0acb8bdd1b9f10be41e9c70213557a58608101f"
+  },
+  {
+    "activo": "XRP",
+    "start": 1786581600000,
+    "end": 1786881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1786581600000&endTime=1786881599999&limit=1000",
+    "sha256": "2884bc01b459ebf0172531b9095705d295ba7d51b62e62221d6acaf65476738d"
+  },
+  {
+    "activo": "XRP",
+    "start": 1786881600000,
+    "end": 1787181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1786881600000&endTime=1787181599999&limit=1000",
+    "sha256": "425787d59a4b003d46f4078bae4ad8e32e2dddfbc114f4ec2dfe0f8326d2ecfb"
+  },
+  {
+    "activo": "XRP",
+    "start": 1787181600000,
+    "end": 1787481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1787181600000&endTime=1787481599999&limit=1000",
+    "sha256": "96924ceeafb388c20e631c35b233e241c248eae9c9a24a9b2fe31c1a231feac2"
+  },
+  {
+    "activo": "XRP",
+    "start": 1787481600000,
+    "end": 1787781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1787481600000&endTime=1787781599999&limit=1000",
+    "sha256": "2f169477cfd9ecca5f40ff351b15a51518461ab61855462efb8d339ac73ecc64"
+  },
+  {
+    "activo": "XRP",
+    "start": 1787781600000,
+    "end": 1788081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1787781600000&endTime=1788081599999&limit=1000",
+    "sha256": "57e6ccfafe73c7601df151c024b67850bfb2a34c0650b373c674381e8aebf272"
+  },
+  {
+    "activo": "XRP",
+    "start": 1788081600000,
+    "end": 1788381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1788081600000&endTime=1788381599999&limit=1000",
+    "sha256": "83cbe12c9816a1cd5f4b28c11f6bac779c508361c995080aa9b5a1a526183699"
+  },
+  {
+    "activo": "XRP",
+    "start": 1788381600000,
+    "end": 1788681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1788381600000&endTime=1788681599999&limit=1000",
+    "sha256": "40d99ef11a7c8eaf689d4a2064c4978735ff6d5016460fc1cabb55f4d3320d9e"
+  },
+  {
+    "activo": "XRP",
+    "start": 1788681600000,
+    "end": 1788981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1788681600000&endTime=1788981599999&limit=1000",
+    "sha256": "8aa7d558fd2f5866d7c83f2a3752a61393042ee718d0cff004466c5cf5c7ca6a"
+  },
+  {
+    "activo": "XRP",
+    "start": 1788981600000,
+    "end": 1789281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1788981600000&endTime=1789281599999&limit=1000",
+    "sha256": "b749a83f08c2e4e0b4407e134da47d1b83d0db6103e5f6aab535bf9b69d06038"
+  },
+  {
+    "activo": "XRP",
+    "start": 1789281600000,
+    "end": 1789581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1789281600000&endTime=1789581599999&limit=1000",
+    "sha256": "cedd78ffe6c8cd4b0401b1a4269cb54482006e96f02a7e1257a6809e1fcced29"
+  },
+  {
+    "activo": "XRP",
+    "start": 1789581600000,
+    "end": 1789881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1789581600000&endTime=1789881599999&limit=1000",
+    "sha256": "b333d7022c93652d59b904b377eac4aa97982ff77d23040e3d8d70f98f2fb78a"
+  },
+  {
+    "activo": "XRP",
+    "start": 1789881600000,
+    "end": 1790181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1789881600000&endTime=1790181599999&limit=1000",
+    "sha256": "be050b8089729b165da915a0551a9cf66187176d62944c1ee58dfb70e0434bc9"
+  },
+  {
+    "activo": "XRP",
+    "start": 1790181600000,
+    "end": 1790481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1790181600000&endTime=1790481599999&limit=1000",
+    "sha256": "14cff6708b55c5d09a1e63360f32319b71062aee5516283117cd8e8b911cb7ed"
+  },
+  {
+    "activo": "XRP",
+    "start": 1790481600000,
+    "end": 1790781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1790481600000&endTime=1790781599999&limit=1000",
+    "sha256": "b39f1abc32f870fac4babafaa0ef910c62ad92f762a6aed0c0acf5b56edf2620"
+  },
+  {
+    "activo": "XRP",
+    "start": 1790781600000,
+    "end": 1791081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1790781600000&endTime=1791081599999&limit=1000",
+    "sha256": "b341a2f3f9b46a74537573e0e200ebf24688450e07a562e441dc9db3b85f6a9e"
+  },
+  {
+    "activo": "XRP",
+    "start": 1791081600000,
+    "end": 1791381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1791081600000&endTime=1791381599999&limit=1000",
+    "sha256": "ee1d9bda5b18751749e0c1f6fef87c164c81ebffb45ce3ebc424486717a50458"
+  },
+  {
+    "activo": "XRP",
+    "start": 1791381600000,
+    "end": 1791681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1791381600000&endTime=1791681599999&limit=1000",
+    "sha256": "b1fc81c42be93db1f33290a44c39122d375f9b552a7faecae31afe20a97446c0"
+  },
+  {
+    "activo": "XRP",
+    "start": 1791681600000,
+    "end": 1791981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1791681600000&endTime=1791981599999&limit=1000",
+    "sha256": "29964a48143f84099d0400cfa0f28b33e9c380db1cbe0038c67a9acf73834088"
+  },
+  {
+    "activo": "XRP",
+    "start": 1791981600000,
+    "end": 1792281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1791981600000&endTime=1792281599999&limit=1000",
+    "sha256": "9266e2b30614afb9a90284396a46fc298529eb8282f107f577f8c470e632c2a1"
+  },
+  {
+    "activo": "XRP",
+    "start": 1792281600000,
+    "end": 1792581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1792281600000&endTime=1792581599999&limit=1000",
+    "sha256": "999e6a9c04b9a508fe84c1f2e79b15047b38efa70e547dcc3160eb3dfa533a0f"
+  },
+  {
+    "activo": "XRP",
+    "start": 1792581600000,
+    "end": 1792881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1792581600000&endTime=1792881599999&limit=1000",
+    "sha256": "3e74454727e5df63537bb264d466cee70d91df473abd36c25daf959adcb542d1"
+  },
+  {
+    "activo": "XRP",
+    "start": 1792881600000,
+    "end": 1793181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1792881600000&endTime=1793181599999&limit=1000",
+    "sha256": "809a2c3a0c6e857ea56e5341da5ca6aba4da509d5a6c958f81c0083a49e33f1d"
+  },
+  {
+    "activo": "XRP",
+    "start": 1793181600000,
+    "end": 1793481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1793181600000&endTime=1793481599999&limit=1000",
+    "sha256": "35b260e97bc92e1eac63060eb9f6ee202053e3435e4a66c75323997c019fede8"
+  },
+  {
+    "activo": "XRP",
+    "start": 1793481600000,
+    "end": 1793781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1793481600000&endTime=1793781599999&limit=1000",
+    "sha256": "b58809b14c133522f68aa885248a25185571ab2810c0a71943e3b370f49ebee3"
+  },
+  {
+    "activo": "XRP",
+    "start": 1793781600000,
+    "end": 1794081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1793781600000&endTime=1794081599999&limit=1000",
+    "sha256": "f329c745a6924cb737d344b9ed3297b5320952e2c472b1e5683eb1ec85a8739f"
+  },
+  {
+    "activo": "XRP",
+    "start": 1794081600000,
+    "end": 1794381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1794081600000&endTime=1794381599999&limit=1000",
+    "sha256": "0b5565af2cc5ef73c1df2fc428769f589e3dd509dbbb038ebfae7ef8ccfd5d9a"
+  },
+  {
+    "activo": "XRP",
+    "start": 1794381600000,
+    "end": 1794681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1794381600000&endTime=1794681599999&limit=1000",
+    "sha256": "b5be03e657f3260cea4d2c8f03e79fd71552ac9eb9cc144febe2b9c03e41dd3b"
+  },
+  {
+    "activo": "XRP",
+    "start": 1794681600000,
+    "end": 1794981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1794681600000&endTime=1794981599999&limit=1000",
+    "sha256": "4a260a921e316678257bfce2410dce47de7e07c2445d0957597b6cb1620ab7c3"
+  },
+  {
+    "activo": "XRP",
+    "start": 1794981600000,
+    "end": 1795281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1794981600000&endTime=1795281599999&limit=1000",
+    "sha256": "f9cbde6f4d4944b500fd23bee1daf147e87a9c1c39f7550d7c13faead5244c01"
+  },
+  {
+    "activo": "XRP",
+    "start": 1795281600000,
+    "end": 1795581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1795281600000&endTime=1795581599999&limit=1000",
+    "sha256": "8b8c07ad4b8adc65b5d4d9d7a377c9b9bec0fe60d778b817d8a5d65897f2ad91"
+  },
+  {
+    "activo": "XRP",
+    "start": 1795581600000,
+    "end": 1795881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1795581600000&endTime=1795881599999&limit=1000",
+    "sha256": "4613c709d4958377096fdae5da8b85c32d9fca99cfbf30862b7b2864855b6358"
+  },
+  {
+    "activo": "XRP",
+    "start": 1795881600000,
+    "end": 1796083200000,
+    "filas": 672,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=5m&startTime=1795881600000&endTime=1796083199999&limit=1000",
+    "sha256": "d2f3f6ae0b9434398acc6104fc59ebb27faebb2a141fc15d219ffba3a30dcfe0"
+  },
+  {
+    "activo": "BNB",
+    "start": 1781481600000,
+    "end": 1781781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1781481600000&endTime=1781781599999&limit=1000",
+    "sha256": "ad9687982ad1d288105749fbf79dd8660da9bf3f45dcb51ac4d6d1d286304040"
+  },
+  {
+    "activo": "BNB",
+    "start": 1781781600000,
+    "end": 1782081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1781781600000&endTime=1782081599999&limit=1000",
+    "sha256": "1845c65ed6c53194505ff03febf8dd6aefbe06f69cabc9f7d56443189156c7a2"
+  },
+  {
+    "activo": "BNB",
+    "start": 1782081600000,
+    "end": 1782381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1782081600000&endTime=1782381599999&limit=1000",
+    "sha256": "600ef92f9980c18e1bec06b6a57a18e1d7491c81a065aec2f69e1887d8de829f"
+  },
+  {
+    "activo": "BNB",
+    "start": 1782381600000,
+    "end": 1782681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1782381600000&endTime=1782681599999&limit=1000",
+    "sha256": "94c15d2390d3e803968752374ff7a73328d16298ed3216d2b81a409b66ed7133"
+  },
+  {
+    "activo": "BNB",
+    "start": 1782681600000,
+    "end": 1782981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1782681600000&endTime=1782981599999&limit=1000",
+    "sha256": "d6d31806134f556dc11a333e9efe8dd604fd7378a4a244e3e1bce28b082e1dda"
+  },
+  {
+    "activo": "BNB",
+    "start": 1782981600000,
+    "end": 1783281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1782981600000&endTime=1783281599999&limit=1000",
+    "sha256": "a2602d94e7f37a840d8cecaa2a11160fd8b58c2c48e926d73ce1109dfa5d0c54"
+  },
+  {
+    "activo": "BNB",
+    "start": 1783281600000,
+    "end": 1783581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1783281600000&endTime=1783581599999&limit=1000",
+    "sha256": "9e6757f29bf6ce140cc6ca2b5a96b01c9a8fb98ddfd6e668f019dd09158ce350"
+  },
+  {
+    "activo": "BNB",
+    "start": 1783581600000,
+    "end": 1783881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1783581600000&endTime=1783881599999&limit=1000",
+    "sha256": "5859adbe84cf279b2dca992322ac4aa814cf0ecddede423681211ba43bfd1146"
+  },
+  {
+    "activo": "BNB",
+    "start": 1783881600000,
+    "end": 1784181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1783881600000&endTime=1784181599999&limit=1000",
+    "sha256": "d23732f010f68bb8b525c90b005fa05470a63806217323b2b50eb19b9e659966"
+  },
+  {
+    "activo": "BNB",
+    "start": 1784181600000,
+    "end": 1784481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1784181600000&endTime=1784481599999&limit=1000",
+    "sha256": "cf0c22be7cfc300f454bfb0b5c45b91b34a831121ed22da844d6faf173f96801"
+  },
+  {
+    "activo": "BNB",
+    "start": 1784481600000,
+    "end": 1784781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1784481600000&endTime=1784781599999&limit=1000",
+    "sha256": "b159a7e52672bdec2203865f0d2584f56bfa56e18e79e93546015a768acef26b"
+  },
+  {
+    "activo": "BNB",
+    "start": 1784781600000,
+    "end": 1785081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1784781600000&endTime=1785081599999&limit=1000",
+    "sha256": "3a0d5a9abc3de1187d4a3ec158051b9a1dc74ff774296398d6dea7db9db9ac8e"
+  },
+  {
+    "activo": "BNB",
+    "start": 1785081600000,
+    "end": 1785381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1785081600000&endTime=1785381599999&limit=1000",
+    "sha256": "42534e8d9e1f8a932f01ec8ddd6091c6f7eabbb06feaea009337ee0d093488ab"
+  },
+  {
+    "activo": "BNB",
+    "start": 1785381600000,
+    "end": 1785681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1785381600000&endTime=1785681599999&limit=1000",
+    "sha256": "f6ffa962365ef396e07bb8c27039482baa48ceba7a6ce7b236155190db64dd55"
+  },
+  {
+    "activo": "BNB",
+    "start": 1785681600000,
+    "end": 1785981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1785681600000&endTime=1785981599999&limit=1000",
+    "sha256": "d12c9464b87d529d4224a8747644a1c0ffeab3dc758a6e57d474f3db4772990d"
+  },
+  {
+    "activo": "BNB",
+    "start": 1785981600000,
+    "end": 1786281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1785981600000&endTime=1786281599999&limit=1000",
+    "sha256": "56be2793db8575d55cc47927fbe258b599674eb3b51fa0434eb8f95c85d975ec"
+  },
+  {
+    "activo": "BNB",
+    "start": 1786281600000,
+    "end": 1786581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1786281600000&endTime=1786581599999&limit=1000",
+    "sha256": "e1da8dddd48e26f218b1d86dd2d2382f4c9ed8502449806e9b8f680c4a4bd4ed"
+  },
+  {
+    "activo": "BNB",
+    "start": 1786581600000,
+    "end": 1786881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1786581600000&endTime=1786881599999&limit=1000",
+    "sha256": "0f45c929aad7dc44f1a744076fe8dabee5f81eb4166c9b2ec895d20d88ad9bb1"
+  },
+  {
+    "activo": "BNB",
+    "start": 1786881600000,
+    "end": 1787181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1786881600000&endTime=1787181599999&limit=1000",
+    "sha256": "a743638a69d455b829114c22825259e09a5052818217f1bf9bf7ca103713070d"
+  },
+  {
+    "activo": "BNB",
+    "start": 1787181600000,
+    "end": 1787481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1787181600000&endTime=1787481599999&limit=1000",
+    "sha256": "c455611a5e8c7987fb651c412db23f11492c3f55ec80ecd4b5d348e7411437cd"
+  },
+  {
+    "activo": "BNB",
+    "start": 1787481600000,
+    "end": 1787781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1787481600000&endTime=1787781599999&limit=1000",
+    "sha256": "ea1b1cf2d0530b81440c925e6d73f66dfa591094c975895e18d8d26a2e43fcaf"
+  },
+  {
+    "activo": "BNB",
+    "start": 1787781600000,
+    "end": 1788081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1787781600000&endTime=1788081599999&limit=1000",
+    "sha256": "0d166bd6ae0415f4067c13d42acfb1642c8369c5ccdec86094b4bdd3c78329df"
+  },
+  {
+    "activo": "BNB",
+    "start": 1788081600000,
+    "end": 1788381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1788081600000&endTime=1788381599999&limit=1000",
+    "sha256": "5a243b9ff044fa187d5ef3d22612097c0b41985429c15d1b57f3f2cf8ea10eef"
+  },
+  {
+    "activo": "BNB",
+    "start": 1788381600000,
+    "end": 1788681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1788381600000&endTime=1788681599999&limit=1000",
+    "sha256": "7319dae435301c3cae4f4d5f8dfd95558b55b8d5e76bed6b6818f4b9e71e266c"
+  },
+  {
+    "activo": "BNB",
+    "start": 1788681600000,
+    "end": 1788981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1788681600000&endTime=1788981599999&limit=1000",
+    "sha256": "52a7403107e540eafcba03dc86f1d666170b002371bdf6127d7a4644b3b96b8e"
+  },
+  {
+    "activo": "BNB",
+    "start": 1788981600000,
+    "end": 1789281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1788981600000&endTime=1789281599999&limit=1000",
+    "sha256": "fe17dd19634f7ccaa293281cae1f9934b2be3fc29aeb08f4a1e3a7701a62f6d6"
+  },
+  {
+    "activo": "BNB",
+    "start": 1789281600000,
+    "end": 1789581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1789281600000&endTime=1789581599999&limit=1000",
+    "sha256": "9f7c6a5b31284bf1937fff9635db0c220c1efc7919e52bca7fc703ab8f76e9c4"
+  },
+  {
+    "activo": "BNB",
+    "start": 1789581600000,
+    "end": 1789881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1789581600000&endTime=1789881599999&limit=1000",
+    "sha256": "f8aec69d17ce6c4b9dec2c0465c3f7a7ec90bb5e681c0b61e5b73c69026dbe97"
+  },
+  {
+    "activo": "BNB",
+    "start": 1789881600000,
+    "end": 1790181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1789881600000&endTime=1790181599999&limit=1000",
+    "sha256": "f8fa5622b4eab8dbddc58d0529d9a09ce8db7d4d03daa5309535af9eee66eea6"
+  },
+  {
+    "activo": "BNB",
+    "start": 1790181600000,
+    "end": 1790481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1790181600000&endTime=1790481599999&limit=1000",
+    "sha256": "3e5fc475a3de1add87e6a27a5e45c048ce7839f003acd660ac48e4f8a9fdd269"
+  },
+  {
+    "activo": "BNB",
+    "start": 1790481600000,
+    "end": 1790781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1790481600000&endTime=1790781599999&limit=1000",
+    "sha256": "e92ad74cfd781d545d1a26c0ad4b2987dc4b49ed04884aeb90d73813e5a28eb5"
+  },
+  {
+    "activo": "BNB",
+    "start": 1790781600000,
+    "end": 1791081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1790781600000&endTime=1791081599999&limit=1000",
+    "sha256": "7e79f5f1a0ca51ce234309c6937537bd9ff119229aaa8e66a70a42ae74e382db"
+  },
+  {
+    "activo": "BNB",
+    "start": 1791081600000,
+    "end": 1791381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1791081600000&endTime=1791381599999&limit=1000",
+    "sha256": "63c3b552df9048ff26fcefd3c7959a9b59fa00aa877e4c541f671549d911cabc"
+  },
+  {
+    "activo": "BNB",
+    "start": 1791381600000,
+    "end": 1791681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1791381600000&endTime=1791681599999&limit=1000",
+    "sha256": "9c27c56bf9a8883be4ca990605efecf3e3d19fbf30910d64828b0c7709a57713"
+  },
+  {
+    "activo": "BNB",
+    "start": 1791681600000,
+    "end": 1791981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1791681600000&endTime=1791981599999&limit=1000",
+    "sha256": "bae1fbb4861f084221bd675dec71f34a3f6e74a6c7338c12ad51769605d9fb2a"
+  },
+  {
+    "activo": "BNB",
+    "start": 1791981600000,
+    "end": 1792281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1791981600000&endTime=1792281599999&limit=1000",
+    "sha256": "e7dbf2528ebc3c1df553be3c951a2b5fe08b6357ac6c3a76351e13d19f829ae3"
+  },
+  {
+    "activo": "BNB",
+    "start": 1792281600000,
+    "end": 1792581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1792281600000&endTime=1792581599999&limit=1000",
+    "sha256": "2fc99455d6bdde699dd0a2d0c3bf188e515ef901eabd9614f7867ca36ea67fb3"
+  },
+  {
+    "activo": "BNB",
+    "start": 1792581600000,
+    "end": 1792881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1792581600000&endTime=1792881599999&limit=1000",
+    "sha256": "9d89fd6fabad6ed65401a03a4e8191488ec7d0ccdea96b70310339a007b21f5f"
+  },
+  {
+    "activo": "BNB",
+    "start": 1792881600000,
+    "end": 1793181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1792881600000&endTime=1793181599999&limit=1000",
+    "sha256": "55c6c77776e7b51385bfc3a95e74aa3dfebd059105bb7f4312300cab05409068"
+  },
+  {
+    "activo": "BNB",
+    "start": 1793181600000,
+    "end": 1793481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1793181600000&endTime=1793481599999&limit=1000",
+    "sha256": "841ffe4e5337b39789534c5a4c2b243b321d76e7ebc28c6b6a3488fac7f17626"
+  },
+  {
+    "activo": "BNB",
+    "start": 1793481600000,
+    "end": 1793781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1793481600000&endTime=1793781599999&limit=1000",
+    "sha256": "fb11f780cef6e0edd52a8c3766e6265efa0ccd15989d287b0fa20facf0007276"
+  },
+  {
+    "activo": "BNB",
+    "start": 1793781600000,
+    "end": 1794081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1793781600000&endTime=1794081599999&limit=1000",
+    "sha256": "04b98154858fd510be3e706c62a53a9024a6159543c5736da673ecfc303e8eaf"
+  },
+  {
+    "activo": "BNB",
+    "start": 1794081600000,
+    "end": 1794381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1794081600000&endTime=1794381599999&limit=1000",
+    "sha256": "9ada46c6822074259da7652ab3c60431dbd7d5da4a0dba788846af8b21f601d4"
+  },
+  {
+    "activo": "BNB",
+    "start": 1794381600000,
+    "end": 1794681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1794381600000&endTime=1794681599999&limit=1000",
+    "sha256": "c8e9851011686b965a5be63c6d68e4f4cb169394f4e7b09f1aea1ad05d6e027f"
+  },
+  {
+    "activo": "BNB",
+    "start": 1794681600000,
+    "end": 1794981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1794681600000&endTime=1794981599999&limit=1000",
+    "sha256": "6403cf16756066ceaa4c94f396dc99d3cd2927a2f8a628b71a912d54a095a064"
+  },
+  {
+    "activo": "BNB",
+    "start": 1794981600000,
+    "end": 1795281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1794981600000&endTime=1795281599999&limit=1000",
+    "sha256": "3e091515a154b2857353b7106dd126df69fe72088cfe8168da2aa58d96998376"
+  },
+  {
+    "activo": "BNB",
+    "start": 1795281600000,
+    "end": 1795581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1795281600000&endTime=1795581599999&limit=1000",
+    "sha256": "7e48ce571a5bfa7c8e5c04d220dc528fc6d72a4d80c89a66c672959602a8250f"
+  },
+  {
+    "activo": "BNB",
+    "start": 1795581600000,
+    "end": 1795881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1795581600000&endTime=1795881599999&limit=1000",
+    "sha256": "a105cfee93211bce6fd6660d1b50684e02f994a9535bd72ad01ef94c12600909"
+  },
+  {
+    "activo": "BNB",
+    "start": 1795881600000,
+    "end": 1796083200000,
+    "filas": 672,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=5m&startTime=1795881600000&endTime=1796083199999&limit=1000",
+    "sha256": "85ebd94a8bce0dd04c724b2c8f241db1aebc28bf257e8008e4015d09214909d8"
+  },
+  {
+    "activo": "ADA",
+    "start": 1781481600000,
+    "end": 1781781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1781481600000&endTime=1781781599999&limit=1000",
+    "sha256": "5e6ea3e2cedb45c9dedd197792f71a92b339135b05371398d2be2a4c7b93e7fa"
+  },
+  {
+    "activo": "ADA",
+    "start": 1781781600000,
+    "end": 1782081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1781781600000&endTime=1782081599999&limit=1000",
+    "sha256": "c7d2d0fb3fdb495200aa3fb39d50cd98d67b789235f0dfe0fd61e6925b4375d2"
+  },
+  {
+    "activo": "ADA",
+    "start": 1782081600000,
+    "end": 1782381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1782081600000&endTime=1782381599999&limit=1000",
+    "sha256": "095c2267977acdd36a237c6cffbbea59188cea54dbc2338ee6c40f472f0719cd"
+  },
+  {
+    "activo": "ADA",
+    "start": 1782381600000,
+    "end": 1782681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1782381600000&endTime=1782681599999&limit=1000",
+    "sha256": "71b6e1505087b53d4b9448bc9716d0c1c834a78f0030d18b24fff5ccfa5499aa"
+  },
+  {
+    "activo": "ADA",
+    "start": 1782681600000,
+    "end": 1782981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1782681600000&endTime=1782981599999&limit=1000",
+    "sha256": "e03ddb0e0a0dd9572957a4398989e32c4fa2631cab56ee05e2227faf2c54ceef"
+  },
+  {
+    "activo": "ADA",
+    "start": 1782981600000,
+    "end": 1783281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1782981600000&endTime=1783281599999&limit=1000",
+    "sha256": "a905eedb1d9f81769a10d9211fd38a1687dd50d0cd4aa997fa482e80a88fe638"
+  },
+  {
+    "activo": "ADA",
+    "start": 1783281600000,
+    "end": 1783581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1783281600000&endTime=1783581599999&limit=1000",
+    "sha256": "17f70941661efee2579783af597fec10b9b156a9c548df907e13a8882358bd3a"
+  },
+  {
+    "activo": "ADA",
+    "start": 1783581600000,
+    "end": 1783881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1783581600000&endTime=1783881599999&limit=1000",
+    "sha256": "619095bffd4d671dd1592c7014933649dc5dd0ed10982a78e177e62073afd3fc"
+  },
+  {
+    "activo": "ADA",
+    "start": 1783881600000,
+    "end": 1784181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1783881600000&endTime=1784181599999&limit=1000",
+    "sha256": "09d9f218063db9c24361249579e0968cf6f2c57c8653dff72ddfa6bec5223cf5"
+  },
+  {
+    "activo": "ADA",
+    "start": 1784181600000,
+    "end": 1784481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1784181600000&endTime=1784481599999&limit=1000",
+    "sha256": "39830af796d7eb80f0c6112f2f33ceced05c354aaae96c4f53f23ce5cffbc75f"
+  },
+  {
+    "activo": "ADA",
+    "start": 1784481600000,
+    "end": 1784781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1784481600000&endTime=1784781599999&limit=1000",
+    "sha256": "d1ece9ad572fb5a0324114faadb658cce382388b724e194205bce886210973c4"
+  },
+  {
+    "activo": "ADA",
+    "start": 1784781600000,
+    "end": 1785081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1784781600000&endTime=1785081599999&limit=1000",
+    "sha256": "7456ed7cedf07a03ba57894a0700474949e6d859d7db26d5588fb2a68ff90fd9"
+  },
+  {
+    "activo": "ADA",
+    "start": 1785081600000,
+    "end": 1785381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1785081600000&endTime=1785381599999&limit=1000",
+    "sha256": "a95d1caf355ce6df8d94b435ebc876ec75dfc6158d07ef37e26a06d720dcfe44"
+  },
+  {
+    "activo": "ADA",
+    "start": 1785381600000,
+    "end": 1785681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1785381600000&endTime=1785681599999&limit=1000",
+    "sha256": "499793dea44174f578564b2227898087a47faef712a7ff75392e843ad5758908"
+  },
+  {
+    "activo": "ADA",
+    "start": 1785681600000,
+    "end": 1785981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1785681600000&endTime=1785981599999&limit=1000",
+    "sha256": "a7e6057046c244d44ff1d9a3b0f2d5daf8978f564f472ba0b4d4d4dea9c30723"
+  },
+  {
+    "activo": "ADA",
+    "start": 1785981600000,
+    "end": 1786281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1785981600000&endTime=1786281599999&limit=1000",
+    "sha256": "3b784a32d3042e78e4699da2a224267fb56e92a206492a7e1164fe3ed1b1254d"
+  },
+  {
+    "activo": "ADA",
+    "start": 1786281600000,
+    "end": 1786581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1786281600000&endTime=1786581599999&limit=1000",
+    "sha256": "f39f720318c5a76efc48462419fea15d4c346f7cacde49918d98fc7a3bbaca45"
+  },
+  {
+    "activo": "ADA",
+    "start": 1786581600000,
+    "end": 1786881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1786581600000&endTime=1786881599999&limit=1000",
+    "sha256": "c19c19c4c954cfef77f924f2f88146f683f0926fd1879d1725a11fcd92a39f5a"
+  },
+  {
+    "activo": "ADA",
+    "start": 1786881600000,
+    "end": 1787181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1786881600000&endTime=1787181599999&limit=1000",
+    "sha256": "6f15a1dad945b6918f454f71c639324590d245a4595af3fb47fd686b2b3c443e"
+  },
+  {
+    "activo": "ADA",
+    "start": 1787181600000,
+    "end": 1787481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1787181600000&endTime=1787481599999&limit=1000",
+    "sha256": "56b65fcb1eff8f69e2288ca83f9aa12dc951f851e717de31a9983b08c7a02608"
+  },
+  {
+    "activo": "ADA",
+    "start": 1787481600000,
+    "end": 1787781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1787481600000&endTime=1787781599999&limit=1000",
+    "sha256": "f1d789e9e52144cc102a0cee647b85f8a2272bad70d0d76b5bfdd64995111db6"
+  },
+  {
+    "activo": "ADA",
+    "start": 1787781600000,
+    "end": 1788081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1787781600000&endTime=1788081599999&limit=1000",
+    "sha256": "d575bc478202dbfa5fff66ac67e577725cb282d0d43f336e09baf6937d9847ab"
+  },
+  {
+    "activo": "ADA",
+    "start": 1788081600000,
+    "end": 1788381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1788081600000&endTime=1788381599999&limit=1000",
+    "sha256": "32a8f991e5485e3136440bb962a6b1e6285ccc3570a1321f8cc3256c6ae8fb6f"
+  },
+  {
+    "activo": "ADA",
+    "start": 1788381600000,
+    "end": 1788681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1788381600000&endTime=1788681599999&limit=1000",
+    "sha256": "4b7187d206c32cc3bbad12e6c51af38163ccae424897a6d1984d95945f41c35a"
+  },
+  {
+    "activo": "ADA",
+    "start": 1788681600000,
+    "end": 1788981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1788681600000&endTime=1788981599999&limit=1000",
+    "sha256": "22638617d067cf4fff308fcd42b268235e8fbbcca5255ec160f97ca5815b91f8"
+  },
+  {
+    "activo": "ADA",
+    "start": 1788981600000,
+    "end": 1789281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1788981600000&endTime=1789281599999&limit=1000",
+    "sha256": "06a0a47790d7915d062ae5b4c87313dba8e7dc53e4882de23a436131635c2bff"
+  },
+  {
+    "activo": "ADA",
+    "start": 1789281600000,
+    "end": 1789581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1789281600000&endTime=1789581599999&limit=1000",
+    "sha256": "32a5152e0d3d4c4af5996434bd2c6ac0df8891b13b080b9f83631dba9396a14d"
+  },
+  {
+    "activo": "ADA",
+    "start": 1789581600000,
+    "end": 1789881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1789581600000&endTime=1789881599999&limit=1000",
+    "sha256": "7627db0f513082220f348ef1a9c2348139641b8d609ca8e41f8412389125c633"
+  },
+  {
+    "activo": "ADA",
+    "start": 1789881600000,
+    "end": 1790181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1789881600000&endTime=1790181599999&limit=1000",
+    "sha256": "8e608d5e15557a06a8e259f428197302d0a95292dd9c168504981ba096b9ab9a"
+  },
+  {
+    "activo": "ADA",
+    "start": 1790181600000,
+    "end": 1790481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1790181600000&endTime=1790481599999&limit=1000",
+    "sha256": "f83d323b067a620b5dd44c164d80d8f6b0b6be64b51adf31c4f05cf3ba9aa55b"
+  },
+  {
+    "activo": "ADA",
+    "start": 1790481600000,
+    "end": 1790781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1790481600000&endTime=1790781599999&limit=1000",
+    "sha256": "3fd15125d58ad76b389e5aaa87d03ff19480f82fd9c0c5d5f50701cef47097d3"
+  },
+  {
+    "activo": "ADA",
+    "start": 1790781600000,
+    "end": 1791081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1790781600000&endTime=1791081599999&limit=1000",
+    "sha256": "ff34c1650b8d1b4d120a94d18b2b21530e4fe3952ddc5a8137991c732c028a64"
+  },
+  {
+    "activo": "ADA",
+    "start": 1791081600000,
+    "end": 1791381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1791081600000&endTime=1791381599999&limit=1000",
+    "sha256": "8377f47f642df928d07eecc036a6b2cb7aa7f97826c5b7596696f4c6f04e7785"
+  },
+  {
+    "activo": "ADA",
+    "start": 1791381600000,
+    "end": 1791681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1791381600000&endTime=1791681599999&limit=1000",
+    "sha256": "849796b496991721812d6f92368fd97e0cfc84b73146d56951d6cb874663d384"
+  },
+  {
+    "activo": "ADA",
+    "start": 1791681600000,
+    "end": 1791981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1791681600000&endTime=1791981599999&limit=1000",
+    "sha256": "32e01b851e7136fe2fcaabba2744ea9896aa3b7d36d42ec3de66ed9245b20183"
+  },
+  {
+    "activo": "ADA",
+    "start": 1791981600000,
+    "end": 1792281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1791981600000&endTime=1792281599999&limit=1000",
+    "sha256": "5a73c3fa141df16aeb371f4e068eb53bb39864a624156ec0dd8b910f0b5e4f96"
+  },
+  {
+    "activo": "ADA",
+    "start": 1792281600000,
+    "end": 1792581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1792281600000&endTime=1792581599999&limit=1000",
+    "sha256": "29ea2649ea289db6cb679ffbc9ee17cd7c6e4978004fa5176c5856a85537bf1d"
+  },
+  {
+    "activo": "ADA",
+    "start": 1792581600000,
+    "end": 1792881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1792581600000&endTime=1792881599999&limit=1000",
+    "sha256": "acf89bb86ebc361f6cb55367448a9249e7c43ae907cb224949e4ae7e7a374f6c"
+  },
+  {
+    "activo": "ADA",
+    "start": 1792881600000,
+    "end": 1793181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1792881600000&endTime=1793181599999&limit=1000",
+    "sha256": "637d89f8fd161650916b3d6d40c42bbfd033a4d375a0b651c76399ef7524bb95"
+  },
+  {
+    "activo": "ADA",
+    "start": 1793181600000,
+    "end": 1793481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1793181600000&endTime=1793481599999&limit=1000",
+    "sha256": "38462e8cae390579bcd052a9c7d4485cabbe7f55082d3d8d936095684adfae88"
+  },
+  {
+    "activo": "ADA",
+    "start": 1793481600000,
+    "end": 1793781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1793481600000&endTime=1793781599999&limit=1000",
+    "sha256": "7a7f494561b0f67ef5da14b4310ceee336146076f0ccc7e7b028487fc73da945"
+  },
+  {
+    "activo": "ADA",
+    "start": 1793781600000,
+    "end": 1794081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1793781600000&endTime=1794081599999&limit=1000",
+    "sha256": "15d6ebe03f0b62eb7444296c72aa87dc27322667e1cfbdfc9dba17d7dcb088ca"
+  },
+  {
+    "activo": "ADA",
+    "start": 1794081600000,
+    "end": 1794381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1794081600000&endTime=1794381599999&limit=1000",
+    "sha256": "01740432bce156947f39d2e6c3adb2ac86f61150e5b3f31e9cf0db5fe425b90f"
+  },
+  {
+    "activo": "ADA",
+    "start": 1794381600000,
+    "end": 1794681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1794381600000&endTime=1794681599999&limit=1000",
+    "sha256": "e2a67f1bfcfa289773095608aec6fe34de2a9fd55b1db38db09e4d24036bceac"
+  },
+  {
+    "activo": "ADA",
+    "start": 1794681600000,
+    "end": 1794981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1794681600000&endTime=1794981599999&limit=1000",
+    "sha256": "f3e57be85b35b4842b6405267de30c66fcf3bc80e39b38211c844549c110b300"
+  },
+  {
+    "activo": "ADA",
+    "start": 1794981600000,
+    "end": 1795281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1794981600000&endTime=1795281599999&limit=1000",
+    "sha256": "f9e21dfdff76455166ef4863431bb405223abd212fc9aab9e5b09153efdbff4f"
+  },
+  {
+    "activo": "ADA",
+    "start": 1795281600000,
+    "end": 1795581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1795281600000&endTime=1795581599999&limit=1000",
+    "sha256": "321015a3873331fe03035e3607dbe9b0e5b0a0d81a1a54fdba5115a8e13241bf"
+  },
+  {
+    "activo": "ADA",
+    "start": 1795581600000,
+    "end": 1795881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1795581600000&endTime=1795881599999&limit=1000",
+    "sha256": "727c9f2a88d2839e32c6cd862da92d525083fcf141e293026a6b602e530cc176"
+  },
+  {
+    "activo": "ADA",
+    "start": 1795881600000,
+    "end": 1796083200000,
+    "filas": 672,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=5m&startTime=1795881600000&endTime=1796083199999&limit=1000",
+    "sha256": "65252586fbede49dc8823e7b7679bfa6e19f9aeca7571c899755800808143d9a"
+  },
+  {
+    "activo": "LINK",
+    "start": 1781481600000,
+    "end": 1781781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1781481600000&endTime=1781781599999&limit=1000",
+    "sha256": "ffc868cea06c6bf0a40d81c081858fca4ae9ed127082ba6567b6e4620522042f"
+  },
+  {
+    "activo": "LINK",
+    "start": 1781781600000,
+    "end": 1782081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1781781600000&endTime=1782081599999&limit=1000",
+    "sha256": "2de973328b534c7d81198e3bb4e6c44a613e3004b84e7cd77ac17b2005392649"
+  },
+  {
+    "activo": "LINK",
+    "start": 1782081600000,
+    "end": 1782381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1782081600000&endTime=1782381599999&limit=1000",
+    "sha256": "9669ca56cf28300d0a957908cee4a3d006585d4222f9bb313708b0e7a232f881"
+  },
+  {
+    "activo": "LINK",
+    "start": 1782381600000,
+    "end": 1782681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1782381600000&endTime=1782681599999&limit=1000",
+    "sha256": "d931c2fcf17c6dde6ad975e625f2af923a7d859aaa24e748a10a27c7696f386e"
+  },
+  {
+    "activo": "LINK",
+    "start": 1782681600000,
+    "end": 1782981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1782681600000&endTime=1782981599999&limit=1000",
+    "sha256": "0ec63d9425cbbd3009a42a9eb68be1d0d0f8dd26898f0664bcb3c593478bf375"
+  },
+  {
+    "activo": "LINK",
+    "start": 1782981600000,
+    "end": 1783281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1782981600000&endTime=1783281599999&limit=1000",
+    "sha256": "b6ae287cf19d53ae91ebf01a0383846efe5f85f0fd488dbebc3a1c20824b613c"
+  },
+  {
+    "activo": "LINK",
+    "start": 1783281600000,
+    "end": 1783581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1783281600000&endTime=1783581599999&limit=1000",
+    "sha256": "e1ce3aa9a4e7160a81642d3d8e809c84ae6f142c2ba99a1e093b72d175f1dd3d"
+  },
+  {
+    "activo": "LINK",
+    "start": 1783581600000,
+    "end": 1783881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1783581600000&endTime=1783881599999&limit=1000",
+    "sha256": "7620c671e0ad7758edc9e847f6e973d43264d062a800bb93ca229659fbd3df2f"
+  },
+  {
+    "activo": "LINK",
+    "start": 1783881600000,
+    "end": 1784181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1783881600000&endTime=1784181599999&limit=1000",
+    "sha256": "c839289874f76f2ac9ee7c3f9e8a29a4ad4bd6bdb952bbac030f90fe0f5acfb8"
+  },
+  {
+    "activo": "LINK",
+    "start": 1784181600000,
+    "end": 1784481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1784181600000&endTime=1784481599999&limit=1000",
+    "sha256": "933e8ec0cbf0587ecc69842e96148dae2c41a8050afb3fce5ea88055181698ab"
+  },
+  {
+    "activo": "LINK",
+    "start": 1784481600000,
+    "end": 1784781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1784481600000&endTime=1784781599999&limit=1000",
+    "sha256": "c3e2655e32d48dbbf556ffb64952d4c2c76800f77340f7a9526774ec379d1d04"
+  },
+  {
+    "activo": "LINK",
+    "start": 1784781600000,
+    "end": 1785081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1784781600000&endTime=1785081599999&limit=1000",
+    "sha256": "7d1c403fb5ef1b3c1be4b57e35ac51cb7597d694af1126c598d6a8f522bca48f"
+  },
+  {
+    "activo": "LINK",
+    "start": 1785081600000,
+    "end": 1785381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1785081600000&endTime=1785381599999&limit=1000",
+    "sha256": "a5bb7b89a6d066344fc8e82ffc783c4ed144b216acecbf46dc0e3cdc005ed1cd"
+  },
+  {
+    "activo": "LINK",
+    "start": 1785381600000,
+    "end": 1785681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1785381600000&endTime=1785681599999&limit=1000",
+    "sha256": "3310f0a21b31c315911c506f2ca7065ab7abb836eb19f01ed4e2f28c9ab01646"
+  },
+  {
+    "activo": "LINK",
+    "start": 1785681600000,
+    "end": 1785981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1785681600000&endTime=1785981599999&limit=1000",
+    "sha256": "ac511251065146585cd80da29bb67b269bbba3b0276608599ec680d9d8c2258a"
+  },
+  {
+    "activo": "LINK",
+    "start": 1785981600000,
+    "end": 1786281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1785981600000&endTime=1786281599999&limit=1000",
+    "sha256": "58f12ad978f2d96330dfa50a460c1c73684314e06ad7423c929b26e20cb20762"
+  },
+  {
+    "activo": "LINK",
+    "start": 1786281600000,
+    "end": 1786581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1786281600000&endTime=1786581599999&limit=1000",
+    "sha256": "4ffcb5969580837ceb95f18bcd24c2d1fcb219e0db5989e030014e0443db85aa"
+  },
+  {
+    "activo": "LINK",
+    "start": 1786581600000,
+    "end": 1786881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1786581600000&endTime=1786881599999&limit=1000",
+    "sha256": "4515a6a2ac8b7f4ca8c3c97368bd037d632841d66cfd44616aabc41b99844e05"
+  },
+  {
+    "activo": "LINK",
+    "start": 1786881600000,
+    "end": 1787181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1786881600000&endTime=1787181599999&limit=1000",
+    "sha256": "4f0311e2daab24b16537db0415e6768c60ff4ef26f9242636cadc916c388c32a"
+  },
+  {
+    "activo": "LINK",
+    "start": 1787181600000,
+    "end": 1787481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1787181600000&endTime=1787481599999&limit=1000",
+    "sha256": "f44809d107c47cf9e7dbeb86ac876fb72424ad4b3616e739b0d8bdbab4fe8e67"
+  },
+  {
+    "activo": "LINK",
+    "start": 1787481600000,
+    "end": 1787781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1787481600000&endTime=1787781599999&limit=1000",
+    "sha256": "38b0b271a013a0fcf9631cd609cd0ff11195c9efbb211d2170b0c840995124e5"
+  },
+  {
+    "activo": "LINK",
+    "start": 1787781600000,
+    "end": 1788081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1787781600000&endTime=1788081599999&limit=1000",
+    "sha256": "ea1b32a57c836825035ea97f14048ca433a57ad9de9194ea2bd2440791e2b78f"
+  },
+  {
+    "activo": "LINK",
+    "start": 1788081600000,
+    "end": 1788381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1788081600000&endTime=1788381599999&limit=1000",
+    "sha256": "acbd44bfe2cce50d1e3415d00a1e2fb38ac28a9f5c5eae0a093db8d44dd36b5c"
+  },
+  {
+    "activo": "LINK",
+    "start": 1788381600000,
+    "end": 1788681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1788381600000&endTime=1788681599999&limit=1000",
+    "sha256": "a9b2494142c121caafb6a9d4d8ca50508ca5da5921b147126cec7ef79091ba58"
+  },
+  {
+    "activo": "LINK",
+    "start": 1788681600000,
+    "end": 1788981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1788681600000&endTime=1788981599999&limit=1000",
+    "sha256": "7f349260746b24b593f6fd166fb9cd76d8767b3b190c1c6850ea71b7275a25e4"
+  },
+  {
+    "activo": "LINK",
+    "start": 1788981600000,
+    "end": 1789281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1788981600000&endTime=1789281599999&limit=1000",
+    "sha256": "8afec11efa0665057a34abfd9ab6c56c957af297b31620bda0918bf4f6f6ac1b"
+  },
+  {
+    "activo": "LINK",
+    "start": 1789281600000,
+    "end": 1789581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1789281600000&endTime=1789581599999&limit=1000",
+    "sha256": "093830008a307d82079acae10472dacbd4e35d5670fe96000108dfe27d4f15bb"
+  },
+  {
+    "activo": "LINK",
+    "start": 1789581600000,
+    "end": 1789881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1789581600000&endTime=1789881599999&limit=1000",
+    "sha256": "d350b63fa5c9752b3dd171534df84504691f86ccc916dd1bf0b71719ead95ebd"
+  },
+  {
+    "activo": "LINK",
+    "start": 1789881600000,
+    "end": 1790181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1789881600000&endTime=1790181599999&limit=1000",
+    "sha256": "7004a19c6322ae41b772855470edf410cfd035fca1e2b25ac7e3b68082d0d888"
+  },
+  {
+    "activo": "LINK",
+    "start": 1790181600000,
+    "end": 1790481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1790181600000&endTime=1790481599999&limit=1000",
+    "sha256": "b5b55ede6e9b2abba0e3b33e5052890489251f238cc3f32daa4f6969c6c49c49"
+  },
+  {
+    "activo": "LINK",
+    "start": 1790481600000,
+    "end": 1790781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1790481600000&endTime=1790781599999&limit=1000",
+    "sha256": "2dca57bd6b75fe437a6986971fdc084a7676491d68adc272a450aa8552c33c06"
+  },
+  {
+    "activo": "LINK",
+    "start": 1790781600000,
+    "end": 1791081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1790781600000&endTime=1791081599999&limit=1000",
+    "sha256": "4de66b34da887dec1720af691da9a72c126938a974b6ddeda47f8815d49cc159"
+  },
+  {
+    "activo": "LINK",
+    "start": 1791081600000,
+    "end": 1791381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1791081600000&endTime=1791381599999&limit=1000",
+    "sha256": "57f91f3fbe98aaf45e009ed01a192454b7224461b988ed4ca3abf3ee93558ab7"
+  },
+  {
+    "activo": "LINK",
+    "start": 1791381600000,
+    "end": 1791681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1791381600000&endTime=1791681599999&limit=1000",
+    "sha256": "4a5909daa76cdaada9859f0e19ab73ef107a1aced1b3288f365a7e1187f7b5ab"
+  },
+  {
+    "activo": "LINK",
+    "start": 1791681600000,
+    "end": 1791981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1791681600000&endTime=1791981599999&limit=1000",
+    "sha256": "98672fe672c1ebd80b45fb492754577cfdbc37b7747391e19d84cd7ff0099533"
+  },
+  {
+    "activo": "LINK",
+    "start": 1791981600000,
+    "end": 1792281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1791981600000&endTime=1792281599999&limit=1000",
+    "sha256": "1a5b50b6342f2a3d9b5f2eb8c6786650f786050e2b00fe653ae5b19f18b3dde2"
+  },
+  {
+    "activo": "LINK",
+    "start": 1792281600000,
+    "end": 1792581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1792281600000&endTime=1792581599999&limit=1000",
+    "sha256": "6402db2a0f78278414a3058a05c2f570c2e0ada7ea9199d9c24bb8db2624d1be"
+  },
+  {
+    "activo": "LINK",
+    "start": 1792581600000,
+    "end": 1792881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1792581600000&endTime=1792881599999&limit=1000",
+    "sha256": "d4e1863231155613fc20e8e445a6ce7b7bff8e0f8a95e6b3eeebda7ee89ae467"
+  },
+  {
+    "activo": "LINK",
+    "start": 1792881600000,
+    "end": 1793181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1792881600000&endTime=1793181599999&limit=1000",
+    "sha256": "459cf14ca49b8db73a47e1fd29ebbdecb8f0a9b143bc3816d1d5f62bd6f33ed7"
+  },
+  {
+    "activo": "LINK",
+    "start": 1793181600000,
+    "end": 1793481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1793181600000&endTime=1793481599999&limit=1000",
+    "sha256": "04077f83394ab9583a0d1f2680a57533fdaa2f5c4636a6384eaf1c74dce436e4"
+  },
+  {
+    "activo": "LINK",
+    "start": 1793481600000,
+    "end": 1793781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1793481600000&endTime=1793781599999&limit=1000",
+    "sha256": "0fa44c131b1c433bdd081ddf8fda2510f0d670fda5aec1870b28cf62036a526a"
+  },
+  {
+    "activo": "LINK",
+    "start": 1793781600000,
+    "end": 1794081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1793781600000&endTime=1794081599999&limit=1000",
+    "sha256": "1b5de00e22424c9f7e2d2b44e1e8b743e34e1d2c38fc71321facf828485e55ce"
+  },
+  {
+    "activo": "LINK",
+    "start": 1794081600000,
+    "end": 1794381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1794081600000&endTime=1794381599999&limit=1000",
+    "sha256": "989d43b6505c4b7902b94f3b768b7d8dc52b2437a49baca66f4563978cad1dc3"
+  },
+  {
+    "activo": "LINK",
+    "start": 1794381600000,
+    "end": 1794681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1794381600000&endTime=1794681599999&limit=1000",
+    "sha256": "fd8524437bf1a13453f9a81f09ec6a1c2a338d0f094dd24058045534efc2117f"
+  },
+  {
+    "activo": "LINK",
+    "start": 1794681600000,
+    "end": 1794981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1794681600000&endTime=1794981599999&limit=1000",
+    "sha256": "9763c01c3b5313af9dd8714eed40372390e4f021d7a6ad0104b3a6c1a6ca752b"
+  },
+  {
+    "activo": "LINK",
+    "start": 1794981600000,
+    "end": 1795281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1794981600000&endTime=1795281599999&limit=1000",
+    "sha256": "794e5c2075f89b74bb0707e224fd2aec9c23b19350a00176e19912e9ef88edb8"
+  },
+  {
+    "activo": "LINK",
+    "start": 1795281600000,
+    "end": 1795581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1795281600000&endTime=1795581599999&limit=1000",
+    "sha256": "28b001e12a242c281b2ea2997708a233dce6931cbfb8b713fe3445b6272b05f8"
+  },
+  {
+    "activo": "LINK",
+    "start": 1795581600000,
+    "end": 1795881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1795581600000&endTime=1795881599999&limit=1000",
+    "sha256": "69b666387a6ae2d7bed98ec9d6bb9b956df8d5140bb6c3953002fd9ee20407d1"
+  },
+  {
+    "activo": "LINK",
+    "start": 1795881600000,
+    "end": 1796083200000,
+    "filas": 672,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=5m&startTime=1795881600000&endTime=1796083199999&limit=1000",
+    "sha256": "2cb2bc920a392adb4bbbc3807bf7a96d08585d44418e13566dc9206e2e59b159"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1781481600000,
+    "end": 1781781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1781481600000&endTime=1781781599999&limit=1000",
+    "sha256": "0ce2c40feaf169aa661195e671612ddc34da033999aa7267b5f33bd01571c955"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1781781600000,
+    "end": 1782081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1781781600000&endTime=1782081599999&limit=1000",
+    "sha256": "74b6841e16d91fb6555a399b4b4f4acc0b4672ca0c3df50aa6008c92a14f541c"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1782081600000,
+    "end": 1782381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1782081600000&endTime=1782381599999&limit=1000",
+    "sha256": "74f07db80c88d07b82bc443c8e5f19dcc3fd82f497532ed649679e04495f7d68"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1782381600000,
+    "end": 1782681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1782381600000&endTime=1782681599999&limit=1000",
+    "sha256": "80f006604d54b4fa559b75c2204f052a3ae4c497ebc2a7d1045a97dc23deafbc"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1782681600000,
+    "end": 1782981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1782681600000&endTime=1782981599999&limit=1000",
+    "sha256": "3889fc630169ddf839e3fb9df8b03f903f0b67979c99c20256ab30138a34b308"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1782981600000,
+    "end": 1783281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1782981600000&endTime=1783281599999&limit=1000",
+    "sha256": "c0d3f6509196ccaa39fa6726fb19759284fae4304fa6a10d9cb21e29ff0bbbbf"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1783281600000,
+    "end": 1783581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1783281600000&endTime=1783581599999&limit=1000",
+    "sha256": "efbcbaf556f2fcc0f63d08b71a8cb6338428537ed2426425afd24a41528b920c"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1783581600000,
+    "end": 1783881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1783581600000&endTime=1783881599999&limit=1000",
+    "sha256": "6c7de8f71557a71ae775bc9104bfeb869735a53e149f9d6a58349f0a272cdff3"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1783881600000,
+    "end": 1784181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1783881600000&endTime=1784181599999&limit=1000",
+    "sha256": "f7ccdf438a4477983f90a76084e26dadb8632a78467df8a9cdd2e0a9904f17c1"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1784181600000,
+    "end": 1784481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1784181600000&endTime=1784481599999&limit=1000",
+    "sha256": "b528b899a1bfcdaf09a83689b0813c9ea633f7d37b8bd33d59a2c6ced1dce79a"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1784481600000,
+    "end": 1784781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1784481600000&endTime=1784781599999&limit=1000",
+    "sha256": "6371316568f0836641fc499ef86cdbf9fba84a2a37d3a637eeb5692a785f2c85"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1784781600000,
+    "end": 1785081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1784781600000&endTime=1785081599999&limit=1000",
+    "sha256": "1b233e334c38fd87542f400bb4f8eb752a549888232a1971afe0ec4bd4d3d8cc"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1785081600000,
+    "end": 1785381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1785081600000&endTime=1785381599999&limit=1000",
+    "sha256": "11ff4b36de7ea9a6d3a915a07f85dfc46a6342824603b47d9ea3eddc79b97d0e"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1785381600000,
+    "end": 1785681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1785381600000&endTime=1785681599999&limit=1000",
+    "sha256": "67ebf8dcd8c251cc0ca2b822d95d4b97c70316cd30ce43a7646546cc71ece790"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1785681600000,
+    "end": 1785981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1785681600000&endTime=1785981599999&limit=1000",
+    "sha256": "5504fe8520010c97f8e42041deb9333c83267f3ce86fc7d349089acc14c67b2f"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1785981600000,
+    "end": 1786281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1785981600000&endTime=1786281599999&limit=1000",
+    "sha256": "96d1fd2ce1d0ae53c997dc3aa935b691874bcf3371f0349618161f6d19cec61d"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1786281600000,
+    "end": 1786581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1786281600000&endTime=1786581599999&limit=1000",
+    "sha256": "a1af98ca2873497ee7c714a15cc49eadd9ed1832ff4494748f5c40f523fa4182"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1786581600000,
+    "end": 1786881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1786581600000&endTime=1786881599999&limit=1000",
+    "sha256": "fad5f6932d629fdf0dde80a80b734672385f5069b2b20bb02cfa8095fcaf0e76"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1786881600000,
+    "end": 1787181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1786881600000&endTime=1787181599999&limit=1000",
+    "sha256": "2aa97e5f0b969e49a4ec004ea67c33a08ea998f77d0ba60f8a29ebcba1ee9c61"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1787181600000,
+    "end": 1787481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1787181600000&endTime=1787481599999&limit=1000",
+    "sha256": "ce22e09474f81ea6cf5c41930c14761feca2c75c5e527d54a68278c4b298c348"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1787481600000,
+    "end": 1787781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1787481600000&endTime=1787781599999&limit=1000",
+    "sha256": "07883d7e563dd77454e9f44f1922a55fc60cdea65228fac6bfb5441005983662"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1787781600000,
+    "end": 1788081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1787781600000&endTime=1788081599999&limit=1000",
+    "sha256": "3698c55b7d231f59a9f22fb52e797828adda001d1d7bb16992b7f734d33b03e9"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1788081600000,
+    "end": 1788381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1788081600000&endTime=1788381599999&limit=1000",
+    "sha256": "615ae3aab5f862dbd01a4b964171d536ad27cbbaa80e24554ae066bd1d4d88aa"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1788381600000,
+    "end": 1788681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1788381600000&endTime=1788681599999&limit=1000",
+    "sha256": "961a435f8874d1d5b93d516af153c6a00e729f0866271a9759dbb1a2d2ac6de9"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1788681600000,
+    "end": 1788981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1788681600000&endTime=1788981599999&limit=1000",
+    "sha256": "b24e1165d483f39d22b13a4055d936e77c5da9f7f441b593fae816b64830e6e6"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1788981600000,
+    "end": 1789281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1788981600000&endTime=1789281599999&limit=1000",
+    "sha256": "275e91fcef8b3ea25c086995e882224505bad1c6dc7ac3c5b34eb7e3f8af3f02"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1789281600000,
+    "end": 1789581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1789281600000&endTime=1789581599999&limit=1000",
+    "sha256": "07a3bd234e2f66b17eb54978591492c49fb9672b8af7726018d3df498e5a6ef8"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1789581600000,
+    "end": 1789881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1789581600000&endTime=1789881599999&limit=1000",
+    "sha256": "37cc55a02451c1b2867825dc3ae6e09bc2ed358f16f4ad98650833849c3ba476"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1789881600000,
+    "end": 1790181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1789881600000&endTime=1790181599999&limit=1000",
+    "sha256": "0208ae00674698d54a91b34433242aa7035dbc9b7603692ebc4ba8162270d6ba"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1790181600000,
+    "end": 1790481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1790181600000&endTime=1790481599999&limit=1000",
+    "sha256": "a44d368cb085df8337ba973a9e55938cf735b19eaf3ff5ac1a431f943bba3144"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1790481600000,
+    "end": 1790781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1790481600000&endTime=1790781599999&limit=1000",
+    "sha256": "9728ed7128f5745069c6f302086d0c2e575146b750e69bc2acf35bbbdccbb827"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1790781600000,
+    "end": 1791081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1790781600000&endTime=1791081599999&limit=1000",
+    "sha256": "c327653fe16990432a82645d39b41c0d44162083b60508aecf6a22d5d92ee262"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1791081600000,
+    "end": 1791381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1791081600000&endTime=1791381599999&limit=1000",
+    "sha256": "72e4cc91f098abf43b5a09700c44ce0e4196d077b159ce5993fa2a74e82e0330"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1791381600000,
+    "end": 1791681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1791381600000&endTime=1791681599999&limit=1000",
+    "sha256": "f4773f23c126812e2bcba6c6ce6fc3738b972e29be448a3eb00a55cc4d2005b7"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1791681600000,
+    "end": 1791981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1791681600000&endTime=1791981599999&limit=1000",
+    "sha256": "bbf400bdf143fec44cfb45ac9c96bf6018e40adfc7a693f85dee931a3bfac57b"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1791981600000,
+    "end": 1792281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1791981600000&endTime=1792281599999&limit=1000",
+    "sha256": "7fafd6f4a627317fe986c1c205a18bc07f0d6cb447ee0ab642fdd0385e07f629"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1792281600000,
+    "end": 1792581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1792281600000&endTime=1792581599999&limit=1000",
+    "sha256": "5019ffca5a3966b59f4a650b7571a42bb1665a69d827f67fd476784fb7832eba"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1792581600000,
+    "end": 1792881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1792581600000&endTime=1792881599999&limit=1000",
+    "sha256": "ab80365cbc5fe9e126d6df08e53dbb2339c425cebd566617a185b887ac142eca"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1792881600000,
+    "end": 1793181600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1792881600000&endTime=1793181599999&limit=1000",
+    "sha256": "3bc65b42589119d69e3fa16bbbf942ec7ba4de91ed44cbbbd44348f297f6dbdd"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1793181600000,
+    "end": 1793481600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1793181600000&endTime=1793481599999&limit=1000",
+    "sha256": "3f30eed0039ef87e855c5d1e378a6eeb39ac96bd5d400dab9554725e7b7e0644"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1793481600000,
+    "end": 1793781600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1793481600000&endTime=1793781599999&limit=1000",
+    "sha256": "521b80678e45bd3dd3f5d9aa2916a432e459bd107b7ec3ab444424b7206bb812"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1793781600000,
+    "end": 1794081600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1793781600000&endTime=1794081599999&limit=1000",
+    "sha256": "0cd4dd1a97f050c498721f1bee4fc34136df756ca52a31b8c553ae6620ad9afd"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1794081600000,
+    "end": 1794381600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1794081600000&endTime=1794381599999&limit=1000",
+    "sha256": "634423e4d9c59b589b5da0db1a8bc8df71fecfb8a0c2a3f116cb8c0561a5e3c3"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1794381600000,
+    "end": 1794681600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1794381600000&endTime=1794681599999&limit=1000",
+    "sha256": "699495e1c4b5b6266c7f143dbf399d8c6ba867f3feb79d5239bdeceb88eca406"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1794681600000,
+    "end": 1794981600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1794681600000&endTime=1794981599999&limit=1000",
+    "sha256": "99b82b9c4eeb64b7d9ffd8eab61ffe2978cb575772e4bc6072a87f51032321bf"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1794981600000,
+    "end": 1795281600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1794981600000&endTime=1795281599999&limit=1000",
+    "sha256": "23d495d176baacee59252aa541b3661ea2ec574262a47fd50cea9d272e8c3c4b"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1795281600000,
+    "end": 1795581600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1795281600000&endTime=1795581599999&limit=1000",
+    "sha256": "ac7ac83687d9ad79f6d9951a7303db705de8d7723a2e6585246e6f48298bfd81"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1795581600000,
+    "end": 1795881600000,
+    "filas": 1000,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1795581600000&endTime=1795881599999&limit=1000",
+    "sha256": "555468895017b54d809c577a79b1a2da3b3b22579081f80506ad5de3ef5d133e"
+  },
+  {
+    "activo": "DOGE",
+    "start": 1795881600000,
+    "end": 1796083200000,
+    "filas": 672,
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=5m&startTime=1795881600000&endTime=1796083199999&limit=1000",
+    "sha256": "e41f992ec4b75517cf7819f67144cad78e964313e0c3fc5165fa8ec7f4738988"
+  }
+]

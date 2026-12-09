@@ -1,0 +1,22 @@
+test_detalle_mismo_lider_que_el_kernel_y_series_faltantes (test_diagnostico_piloto.Diagnostico.test_detalle_mismo_lider_que_el_kernel_y_series_faltantes) ... ok
+test_dia_del_log_y_limites_de_ventana (test_diagnostico_piloto.Diagnostico.test_dia_del_log_y_limites_de_ventana) ... ok
+test_el_lider_debil_no_se_sustituye_por_el_segundo (test_diagnostico_piloto.Diagnostico.test_el_lider_debil_no_se_sustituye_por_el_segundo) ... ok
+test_pulsos_y_reintentos_no_inflan_los_contadores (test_diagnostico_piloto.Diagnostico.test_pulsos_y_reintentos_no_inflan_los_contadores) ... ok
+test_frozen_ignores_partial_and_requires_each_market (test_exploracion.Pilot.test_frozen_ignores_partial_and_requires_each_market) ... ok
+test_official_engine_virtual_cycle_and_audit (test_exploracion.Pilot.test_official_engine_virtual_cycle_and_audit) ... 2026-12-09 06:48:42,171 - freqtrade.loggers - INFO - Enabling colorized output.
+test_state_cannot_adopt_other_database (test_exploracion.Pilot.test_state_cannot_adopt_other_database) ... ok
+test_contexto_cerrado_y_dia_incompleto (test_integracion.Guards.test_contexto_cerrado_y_dia_incompleto) ... ok
+test_fecha_reservada_offset_y_pausa (test_integracion.Guards.test_fecha_reservada_offset_y_pausa) ... ok
+test_http_and_approval_fail_closed (test_integracion.Guards.test_http_and_approval_fail_closed) ... ok
+test_memoria_persistente_deduplicada (test_integracion.Guards.test_memoria_persistente_deduplicada) ... ok
+test_real_freqtrade_bot_configuration_and_orders (test_integracion.OfficialEngine.test_real_freqtrade_bot_configuration_and_orders) ... 2026-12-09 06:48:42,717 - freqtrade.configuration.load_config - INFO - Using config: /tmp/tmp4txhl4t2/config.json ...
+test_paper_trade_scanner_pause_persistence (test_intradia.Motor.test_paper_trade_scanner_pause_persistence) ... 2026-12-09 06:48:44,130 - freqtrade.configuration.load_config - INFO - Using config: /tmp/tmp282nu03m/config.json ...
+test_clock_no_future_or_missing (test_intradia.Rules.test_clock_no_future_or_missing) ... ok
+test_loss_gate_and_local_reset (test_intradia.Rules.test_loss_gate_and_local_reset) ... ok
+test_stop_target_and_revalidation (test_intradia.Rules.test_stop_target_and_revalidation) ... ok
+test_exit_451_never_restarts (test_panel_piloto.Panel.test_exit_451_never_restarts) ... ok
+test_pnl_marked_to_bid_and_virtual_equity (test_panel_piloto.Panel.test_pnl_marked_to_bid_and_virtual_equity) ... ok
+test_quote_unavailable_is_not_zero_pnl (test_panel_piloto.Panel.test_quote_unavailable_is_not_zero_pnl) ... ok
+test_retry_after_transient_worker_exit (test_panel_piloto.Panel.test_retry_after_transient_worker_exit) ... ok
+Ran 20 tests in 3.555s
+OK

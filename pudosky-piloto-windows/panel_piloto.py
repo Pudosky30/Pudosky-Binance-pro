@@ -13,6 +13,7 @@ import time
 from urllib.error import HTTPError, URLError
 
 import transporte
+from diagnostico_piloto import resumen
 
 FRESH_SECONDS = 20
 
@@ -40,7 +41,7 @@ class Monitor:
         self.exchange = {}
         self.last = float('-inf')
 
-    def update(self, now, wallet, orders, book):
+    def update(self, now, wallet, orders, book, *, activity=None):
         tick = time.monotonic()
         if tick-self.last < 4.5:
             return
@@ -81,7 +82,7 @@ class Monitor:
             equity = free+sum(x['valor_liquidacion'] for x in positions)
         snapshot_now=datetime.now(timezone.utc)
         write_snapshot(self.state, dict(marca=snapshot_now.isoformat(),conexion=self.exchange,libre=free,
-            patrimonio_estimado=equity,pendientes=pending,posiciones=positions))
+            patrimonio_estimado=equity,pendientes=pending,posiciones=positions,actividad=activity))
 
 
 def read_rows(path, query):
@@ -102,6 +103,14 @@ def last_connection_failed(state):
     rows=read_rows(state/'memoria.sqlite',
         "SELECT datos FROM registro WHERE categoria='conexion' ORDER BY momento DESC LIMIT 1")
     return bool(rows and any(x.get('http')==451 for x in json.loads(rows[0]['datos']).values()))
+
+
+def diagnostico(state, now):
+    from exploracion_rotacion import ASSETS
+    rows=read_rows(state/'memoria.sqlite',
+        "SELECT categoria,momento,mercado,motivo,datos FROM registro WHERE categoria IN "
+        "('decision_piloto','entrada_piloto') ORDER BY momento,rowid")
+    return resumen(now,rows,ASSETS,(state/'PAUSA').exists())
 
 
 def render(state, worker):
@@ -143,6 +152,18 @@ def render(state, worker):
     if event:
         e=event[0]
         lines.append(f"Última decisión {e['momento']} | {e['mercado'] or 'efectivo'} | {e['motivo']}")
+    d=diagnostico(state,now)
+    lines.extend([
+        f"Ventana de evaluación: {d['apertura_bogota']} a {d['cierre_bogota']} (Bogotá)",
+        f"Evaluaciones semanales: {d['evaluaciones_semanales']} | "
+        f"Oportunidades rechazadas: {d['oportunidades_rechazadas']} | "
+        f"Semanas en efectivo por regla: {d['semanas_en_efectivo_por_regla']}",
+        'Motivos por mercado'])
+    for pair,info in d['por_mercado'].items():
+        entry=f" | rechazo registrado: {info['entrada']}" if 'entrada' in info else ''
+        metrics=(f" | 28d {info['retorno_28d']:+.2%}, 7d {info['retorno_7d']:+.2%}"
+                 if 'retorno_28d' in info else '')
+        lines.append(f"  {pair}: {info['motivo']}{metrics}{entry}")
     lines.append('Posiciones virtuales')
     for p in mark.get('posiciones',[]):
         lines.append(f"  {p['par']}  Compra {p['entrada']:.8g} | Bid {p['referencia_bid'] if fresh and p['referencia_bid'] else 'sin dato'}"
@@ -160,10 +181,10 @@ def render(state, worker):
     return '\n'.join(lines)
 
 
-def start_worker(root,state):
+def start_worker(root,state,module="exploracion_rotacion.py"):
     windows=os.name=='nt'
     with (state/'piloto-motor.log').open('ab') as log:
-        return subprocess.Popen([sys.executable,str(root/'exploracion_rotacion.py'),'iniciar'],
+        return subprocess.Popen([sys.executable,str(root/module),'iniciar'],
             cwd=root,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,
             creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if windows else 0,
             start_new_session=not windows)
@@ -184,7 +205,9 @@ def stop_worker(process):
             process.wait(timeout=5)
 
 
-def supervise(root,state,draw):
+def supervise(root,state,draw,*,start=None,renderer=None):
+    start = start or start_worker
+    renderer = renderer or render
     process=None
     delay=5
     retry_at=time.monotonic()
@@ -194,26 +217,26 @@ def supervise(root,state,draw):
             now=time.monotonic()
             if process is None and now>=retry_at:
                 (state/'panel.json').unlink(missing_ok=True)
-                process=start_worker(root,state)
+                process=start(root,state)
                 started=now
             if process is not None and (read_json(state/'panel.json') or {}).get('conexion',{}).get('http')==451:
-                draw(render(state,'detenido por HTTP 451'))
+                draw(renderer(state,'detenido por HTTP 451'))
                 print('\nEl servicio restringió la ubicación. El piloto quedó detenido.')
                 return 2
             code=process.poll() if process is not None else None
             if code is not None:
                 if last_connection_failed(state):
-                    draw(render(state,'detenido por HTTP 451'))
+                    draw(renderer(state,'detenido por HTTP 451'))
                     print('\nEl servicio restringió la ubicación. El piloto quedó detenido.')
                     return 2
                 if code==0:
-                    draw(render(state,'detenido'))
+                    draw(renderer(state,'detenido'))
                     return 0
                 process=None
                 delay=5 if now-started>60 else min(delay*2,120)
                 retry_at=now+delay
             label='en ejecución' if process is not None else f'reintento en {max(0,round(retry_at-now))} s'
-            draw(render(state,label))
+            draw(renderer(state,label))
             time.sleep(2)
     except KeyboardInterrupt:
         return 0
